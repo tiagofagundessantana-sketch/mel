@@ -1008,6 +1008,90 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- INTEGRAÇÃO COM CLOUD FIRESTORE (PROJETO: sistema-mel-aa4cd) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      addDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCM5sETwaBf925L__inJpW5POw0nuZSPSU",
+      authDomain: "sistema-mel-aa4cd.firebaseapp.com",
+      projectId: "sistema-mel-aa4cd",
+      storageBucket: "sistema-mel-aa4cd.firebasestorage.app",
+      messagingSenderId: "187208761271",
+      appId: "1:187208761271:web:d7f894ebb42d290588b232"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const estadoDocRef = doc(db, "sistema_mel", "estado_principal");
+    const suporteColRef = collection(db, "sistema_mel_suporte");
+
+    let ignorarProximoSnapshot = false;
+
+    window.firestoreSync = {
+      async salvarEstadoNuvem(estadoObj) {
+        try {
+          ignorarProximoSnapshot = true;
+          await setDoc(estadoDocRef, JSON.parse(JSON.stringify(estadoObj)));
+        } catch (err) {
+          ignorarProximoSnapshot = false;
+          console.error("Erro ao salvar no Firestore:", err);
+          if (typeof window.showToast === "function") {
+            window.showToast("Aviso: falha ao sincronizar com a nuvem.");
+          }
+        }
+      },
+
+      async registrarSuporteNuvem(dadosSuporte) {
+        try {
+          await addDoc(suporteColRef, {
+            ...dadosSuporte,
+            criadoEm: new Date().toISOString()
+          });
+        } catch (err) {
+          console.error("Erro ao salvar suporte no Firestore:", err);
+        }
+      },
+
+      iniciarSincronizacao() {
+        getDoc(estadoDocRef).then((snap) => {
+          if (snap.exists() && typeof window.aplicarEstadoRemoto === "function") {
+            window.aplicarEstadoRemoto(snap.data());
+          } else if (typeof window.obterEstadoAtual === "function") {
+            setDoc(estadoDocRef, JSON.parse(JSON.stringify(window.obterEstadoAtual()))).catch(() => {});
+          }
+        }).catch((err) => {
+          console.error("Erro na leitura inicial do Firestore:", err);
+        });
+
+        onSnapshot(estadoDocRef, (snap) => {
+          if (ignorarProximoSnapshot) {
+            ignorarProximoSnapshot = false;
+            return;
+          }
+          if (snap.exists() && typeof window.aplicarEstadoRemoto === "function") {
+            window.aplicarEstadoRemoto(snap.data());
+          }
+        }, (err) => {
+          console.error("Erro no listener em tempo real do Firestore:", err);
+        });
+      }
+    };
+
+    if (typeof window.iniciarApp === "function") {
+      window.iniciarApp();
+    }
+  </script>
+
   <script>
     const STORAGE_KEY = "carbomel_sistema_limpo_v3";
     const AUTH_KEY = "carbomel_adm_auth_v1";
@@ -1032,10 +1116,40 @@
       lancamentosFin: []
     });
 
+    function normalizarEstado(parsed) {
+      const base = dadosVazios();
+      if (!parsed || typeof parsed !== "object") return base;
+      return {
+        ...base,
+        ...parsed,
+        nextId: Number(parsed.nextId) || 1,
+        nextPedido: Number(parsed.nextPedido) || 1,
+        nextProdId: Number(parsed.nextProdId) || 1,
+        nextFinId: Number(parsed.nextFinId) || 1,
+        config: { ...base.config, ...(parsed.config || {}) },
+        produtos: Array.isArray(parsed.produtos) ? parsed.produtos : [],
+        clientes: Array.isArray(parsed.clientes) ? parsed.clientes : [],
+        afiliados: Array.isArray(parsed.afiliados) ? parsed.afiliados : [],
+        conversoes: Array.isArray(parsed.conversoes) ? parsed.conversoes : [],
+        lancamentosFin: Array.isArray(parsed.lancamentosFin) ? parsed.lancamentosFin : []
+      };
+    }
+
     let state = carregarEstado();
     let carrinho = [];
     let abaAtual = "Afiliados";
     let refDetectadoCodigo = "";
+    let cliqueRegistrado = false;
+
+    window.obterEstadoAtual = () => state;
+
+    window.aplicarEstadoRemoto = (dadosRemotos) => {
+      state = normalizarEstado(dadosRemotos);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      sincronizarCamposConfig();
+      registrarCliquePorQuery();
+      renderizarTudo();
+    };
 
     function verificarSessao() {
       const autenticado = sessionStorage.getItem(AUTH_KEY) === "1";
@@ -1093,26 +1207,27 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.afiliados) && Array.isArray(parsed.produtos)) {
-            return { ...dadosVazios(), ...parsed, config: { ...dadosVazios().config, ...(parsed.config || {}) } };
-          }
+          return normalizarEstado(JSON.parse(raw));
         }
       } catch (e) {}
       const inicial = dadosVazios();
-      salvarEstado(inicial);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(inicial));
       return inicial;
     }
 
-    function salvarEstado(s = state) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+    function salvarEstado(s = state, sincronizarNuvem = true) {
+      state = normalizarEstado(s);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (sincronizarNuvem && window.firestoreSync && typeof window.firestoreSync.salvarEstadoNuvem === "function") {
+        window.firestoreSync.salvarEstadoNuvem(state);
+      }
     }
 
     function limparTodosDados() {
       if (!confirm("Apagar todos os dados cadastrados para deixar o sistema completamente vazio?")) return;
       state = dadosVazios();
       carrinho = [];
-      salvarEstado();
+      salvarEstado(state, true);
       sincronizarCamposConfig();
       showToast("Todos os dados foram apagados.");
       renderizarTudo();
@@ -1134,6 +1249,7 @@
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2700);
     }
+    window.showToast = showToast;
 
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("mobile-open");
@@ -1166,14 +1282,16 @@
     }
 
     function registrarCliquePorQuery() {
+      if (cliqueRegistrado) return;
       const params = new URLSearchParams(window.location.search);
       const ref = params.get("ref");
       if (!ref) return;
       const af = state.afiliados.find((a) => a.codigo.toLowerCase() === ref.toLowerCase());
       if (af) {
+        cliqueRegistrado = true;
         refDetectadoCodigo = af.codigo;
         af.cliques = Number(af.cliques || 0) + 1;
-        salvarEstado();
+        salvarEstado(state, true);
         showToast(`Link de afiliado detectado: ${af.nomeCompleto} (${af.codigo})`);
       }
     }
@@ -1325,7 +1443,7 @@
         status: estoque === 0 ? "Baixo giro" : "Disponível"
       });
 
-      salvarEstado();
+      salvarEstado(state, true);
       e.target.reset();
       showToast("Item adicionado ao estoque!");
       renderizarTudo();
@@ -1335,7 +1453,7 @@
       const prod = state.produtos.find((p) => p.id === id);
       if (!prod) return;
       prod.estoque = Math.max(0, Number(prod.estoque || 0) + delta);
-      salvarEstado();
+      salvarEstado(state, true);
       renderizarTudo();
     }
 
@@ -1367,7 +1485,7 @@
       if (!cli) return;
       if (!confirm(`Excluir o cliente ${cli.nome}?`)) return;
       state.clientes.splice(idx, 1);
-      salvarEstado();
+      salvarEstado(state, true);
       showToast("Cliente excluído.");
       renderizarTudo();
     }
@@ -1376,7 +1494,7 @@
       if (state.clientes.length === 0) return;
       if (!confirm("Excluir toda a base de clientes?")) return;
       state.clientes = [];
-      salvarEstado();
+      salvarEstado(state, true);
       showToast("Base de clientes excluída.");
       renderizarTudo();
     }
@@ -1396,7 +1514,7 @@
         totalGasto: 0
       });
 
-      salvarEstado();
+      salvarEstado(state, true);
       e.target.reset();
       showToast("Cliente adicionado!");
       renderizarTudo();
@@ -1429,7 +1547,7 @@
     function excluirLancamentoFin(id) {
       if (!confirm("Excluir este lançamento financeiro?")) return;
       state.lancamentosFin = state.lancamentosFin.filter((l) => l.id !== id);
-      salvarEstado();
+      salvarEstado(state, true);
       showToast("Lançamento excluído.");
       renderizarTudo();
     }
@@ -1452,7 +1570,7 @@
         valor
       });
 
-      salvarEstado();
+      salvarEstado(state, true);
       e.target.reset();
       showToast("Dado adicionado no financeiro!");
       renderizarTudo();
@@ -1600,7 +1718,7 @@
       if (!confirm(`Excluir ${prod.nome}?`)) return;
       state.produtos = state.produtos.filter((p) => p.id !== id);
       carrinho = carrinho.filter((c) => c.produtoId !== id);
-      salvarEstado();
+      salvarEstado(state, true);
       showToast(`Item ${prod.nome} excluído.`);
       renderizarTudo();
     }
@@ -1626,7 +1744,7 @@
         status
       });
 
-      salvarEstado();
+      salvarEstado(state, true);
       e.target.reset();
       showToast(`Produto "${nome}" cadastrado!`);
       renderizarTudo();
@@ -1696,7 +1814,7 @@
       });
 
       carrinho = [];
-      salvarEstado();
+      salvarEstado(state, true);
       e.target.reset();
       showToast(`Pedido ${numPedido} registrado!`);
       abrirAba("Pedidos");
@@ -1790,7 +1908,7 @@
       if (!ped) return;
       if (!confirm(`Excluir o pedido ${ped.pedido}?`)) return;
       state.conversoes.splice(idx, 1);
-      salvarEstado();
+      salvarEstado(state, true);
       showToast(`Pedido ${ped.pedido} excluído.`);
       renderizarTudo();
     }
@@ -1799,7 +1917,7 @@
       if (state.conversoes.length === 0) return;
       if (!confirm("Excluir todos os pedidos realizados?")) return;
       state.conversoes = [];
-      salvarEstado();
+      salvarEstado(state, true);
       showToast("Todos os pedidos foram excluídos.");
       renderizarTudo();
     }
@@ -1813,7 +1931,7 @@
       const af = state.afiliados.find((a) => a.id === id);
       if (!af) return;
       af.status = af.status === "Ativo" ? "Pendente" : af.status === "Pendente" ? "Inativo" : "Ativo";
-      salvarEstado();
+      salvarEstado(state, true);
       showToast(`Status de ${af.nomeCompleto} alterado para ${af.status}.`);
       renderizarTudo();
     }
@@ -1823,7 +1941,7 @@
       if (!af) return;
       if (!confirm(`Deseja remover o afiliado ${af.nomeCompleto}?`)) return;
       state.afiliados = state.afiliados.filter((a) => a.id !== id);
-      salvarEstado();
+      salvarEstado(state, true);
       showToast(`Afiliado ${af.nomeCompleto} removido.`);
       renderizarTudo();
     }
@@ -1851,7 +1969,7 @@
         status: "Ativo"
       });
 
-      salvarEstado();
+      salvarEstado(state, true);
       e.target.reset();
       showToast("Afiliado cadastrado com sucesso!");
       renderizarTudo();
@@ -1867,13 +1985,18 @@
       state.config = { empresa, slogan, pix, comissaoPadrao };
       document.getElementById("sidebarSlogan").textContent = slogan;
       document.getElementById("percentualComissao").value = String(comissaoPadrao);
-      salvarEstado();
+      salvarEstado(state, true);
       atualizarInstrucaoPagamento();
       showToast("Configurações salvas!");
     });
 
     document.getElementById("formSuporte")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      const assunto = document.getElementById("supAssunto").value.trim();
+      const mensagem = document.getElementById("supMsg").value.trim();
+      if (window.firestoreSync && typeof window.firestoreSync.registrarSuporteNuvem === "function") {
+        window.firestoreSync.registrarSuporteNuvem({ assunto, mensagem });
+      }
       showToast("Mensagem registrada!");
       e.target.reset();
     });
@@ -1963,11 +2086,26 @@
     document.getElementById("statusSelect").addEventListener("change", renderizarAfiliados);
     document.getElementById("chkAfiliado").addEventListener("change", renderizarVitrineECarrinho);
 
-    atualizarData();
-    sincronizarCamposConfig();
-    registrarCliquePorQuery();
-    verificarSessao();
-    renderizarTudo();
+    let appIniciado = false;
+    function iniciarApp() {
+      if (appIniciado) return;
+      appIniciado = true;
+      atualizarData();
+      sincronizarCamposConfig();
+      registrarCliquePorQuery();
+      verificarSessao();
+      renderizarTudo();
+      if (window.firestoreSync && typeof window.firestoreSync.iniciarSincronizacao === "function") {
+        window.firestoreSync.iniciarSincronizacao();
+      }
+    }
+    window.iniciarApp = iniciarApp;
+
+    if (window.firestoreSync) {
+      iniciarApp();
+    } else {
+      window.addEventListener("DOMContentLoaded", iniciarApp);
+    }
   </script>
 </body>
 </html>
