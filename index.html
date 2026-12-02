@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CARBOMEL | Mel Puro — Sistema de Gestão v1.0</title>
+  <title>CARBOMEL | Mel Puro — Sistema de Gestão v1.1</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -27,7 +27,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); }
 
-    /* Tela de Login ADM */
+    /* Tela de Login / Acesso */
     .login-screen {
       position: fixed;
       inset: 0;
@@ -41,7 +41,7 @@
     .login-screen.hidden { display: none; }
     .login-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: #181b20;
       color: #f9fafb;
       border: 1px solid #2b303a;
@@ -52,8 +52,8 @@
       text-align: center;
     }
     .login-logo {
-      width: 104px;
-      height: 104px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 14px;
       border-radius: 50%;
       overflow: hidden;
@@ -69,18 +69,38 @@
     }
     .login-title { font-size: 21px; font-weight: 900; color: var(--gold); letter-spacing: 0.6px; }
     .login-sub { font-size: 12px; color: #fde68a; font-weight: 700; letter-spacing: 1px; margin-top: 2px; margin-bottom: 18px; }
-    .login-form { display: flex; flex-direction: column; gap: 12px; text-align: left; }
-    .login-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #e5e7eb; }
-    .login-form input {
-      background: #111316;
-      color: #fff;
-      border: 1px solid #323844;
+    .btn-google-login {
+      width: 100%;
+      background: #ffffff;
+      color: #111827;
+      border: none;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+    .btn-google-login:hover { background: #f3f4f6; }
+    .btn-vitrine-livre {
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-vitrine-livre:hover { background: #22262c; }
     .login-erro {
       display: none;
+      margin-top: 10px;
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid #ef4444;
       color: #fecaca;
@@ -115,8 +135,8 @@
       padding-bottom: 14px;
     }
     .brand-logo {
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
@@ -151,6 +171,7 @@
     }
     .menu-btn:hover { background: var(--sidebar-hover); color: #fff; }
     .menu-btn.active { background: var(--gold); color: #141619; font-weight: 700; }
+    .menu-btn.admin-only.hidden-role { display: none; }
 
     .sidebar-footer {
       border-top: 1px solid #262a30;
@@ -176,7 +197,7 @@
     .hamburger { background: none; border: none; font-size: 20px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
     .hamburger:hover { background: #f3f4f6; }
     .divider { color: #cbd5e1; font-weight: 300; }
-    .topbar-right { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 13px; flex-wrap: wrap; }
     .date-box { text-align: right; line-height: 1.25; }
     .date-box small { color: var(--muted); }
     .notif-btn {
@@ -196,13 +217,16 @@
       border-radius: 999px;
       margin-left: 3px;
     }
-    .admin-box {
+    .user-pill {
       background: #f3f4f6;
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .content { padding: 22px 24px; }
@@ -218,6 +242,7 @@
     .page-header h1 { font-size: 26px; display: flex; align-items: center; gap: 10px; }
     .page-header p { color: var(--muted); font-size: 14px; margin-top: 3px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .header-actions.hidden-role { display: none; }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
@@ -465,6 +490,16 @@
       color: #374151;
       line-height: 1.45;
     }
+    .auth-notice {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
 
     canvas { width: 100%; height: 220px; display: block; }
 
@@ -500,25 +535,22 @@
   </style>
 </head>
 <body>
-  <!-- TELA DE LOGIN DO ADMINISTRADOR -->
+  <!-- TELA DE LOGIN GOOGLE / ACESSO -->
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-logo">
         <img src="./logo.png" alt="Logo CARBOMEL Mel Puro" />
       </div>
       <div class="login-title">CARBOMEL</div>
-      <div class="login-sub">ACESSO DO ADMINISTRADOR</div>
+      <div class="login-sub">MEL PURO • ACESSO SEGURO</div>
 
-      <form class="login-form" id="formLogin">
-        <label>Login
-          <input type="text" id="loginUsuario" placeholder="Digite o login" autocomplete="username" required />
-        </label>
-        <label>Senha
-          <input type="password" id="loginSenha" placeholder="Digite a senha" autocomplete="current-password" required />
-        </label>
-        <div class="login-erro" id="loginErro">Login ou senha inválidos. Tente novamente.</div>
-        <button type="submit" class="btn-primary">🔐 Entrar no Sistema</button>
-      </form>
+      <button type="button" class="btn-google-login" id="btnLoginGoogleModal">
+        <span>G</span> Entrar com Conta Google
+      </button>
+      <button type="button" class="btn-vitrine-livre" onclick="entrarNaLojaSemLogin()">
+        🛍️ Ver Vitrine / Loja
+      </button>
+      <div class="login-erro" id="loginErro"></div>
     </div>
   </div>
 
@@ -535,24 +567,24 @@
           </div>
         </div>
         <nav class="menu" id="menuNav">
-          <button class="menu-btn" data-tab="Dashboard">🏠 Dashboard</button>
-          <button class="menu-btn" data-tab="Loja">🛍️ Loja / Vender</button>
-          <button class="menu-btn" data-tab="Pedidos">📦 Pedidos</button>
-          <button class="menu-btn" data-tab="Produtos">🍯 Produtos</button>
-          <button class="menu-btn" data-tab="Estoque">📋 Estoque</button>
-          <button class="menu-btn" data-tab="Clientes">👤 Clientes</button>
-          <button class="menu-btn" data-tab="Financeiro">💰 Financeiro</button>
-          <button class="menu-btn active" data-tab="Afiliados">👥 Afiliados</button>
-          <button class="menu-btn" data-tab="Relatórios">📊 Relatórios</button>
-          <button class="menu-btn" data-tab="Configurações">⚙️ Configurações</button>
-          <button class="menu-btn" data-tab="Suporte">🎧 Suporte</button>
-          <button class="menu-btn" data-tab="Sair">🚪 Sair</button>
+          <button class="menu-btn admin-only" data-tab="Dashboard">🏠 Dashboard</button>
+          <button class="menu-btn active" data-tab="Loja">🛍️ Loja / Comprar</button>
+          <button class="menu-btn admin-only" data-tab="Pedidos">📦 Pedidos</button>
+          <button class="menu-btn admin-only" data-tab="Produtos">🍯 Produtos</button>
+          <button class="menu-btn admin-only" data-tab="Estoque">📋 Estoque</button>
+          <button class="menu-btn admin-only" data-tab="Clientes">👤 Clientes</button>
+          <button class="menu-btn admin-only" data-tab="Financeiro">💰 Financeiro</button>
+          <button class="menu-btn admin-only" data-tab="Afiliados">👥 Afiliados</button>
+          <button class="menu-btn admin-only" data-tab="Relatórios">📊 Relatórios</button>
+          <button class="menu-btn admin-only" data-tab="Configurações">⚙️ Configurações</button>
+          <button class="menu-btn admin-only" data-tab="Suporte">🎧 Suporte</button>
+          <button class="menu-btn" data-tab="Sair">🚪 Conta / Sair</button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
         <p class="slogan" id="sidebarSlogan"></p>
-        <small>CARBOMEL - Mel Puro<br/>Sistema de Gestão v1.0</small>
+        <small>CARBOMEL - Mel Puro<br/>Sistema de Gestão v1.1</small>
       </div>
     </aside>
 
@@ -569,31 +601,34 @@
           <button class="notif-btn" onclick="abrirAba('Loja')" title="Abrir carrinho na Loja">
             🛍️<span class="notif-badge" id="badgeCarrinho">0</span>
           </button>
-          <button class="notif-btn" onclick="abrirAba('Financeiro')" title="Ver resumo financeiro">
+          <button class="notif-btn admin-only" id="btnAlertasTop" onclick="abrirAba('Financeiro')" title="Ver resumo financeiro">
             🔔<span class="notif-badge" id="badgeAlertas">0</span>
           </button>
-          <div class="admin-box" onclick="bloquearSessao()" style="cursor:pointer;" title="Clique para sair / bloquear">👤 ADM (MEL) • Sair</div>
+          <div class="user-pill">
+            <span id="statusUsuarioTop">Visitante</span>
+            <button type="button" class="btn btn-copy" id="btnTopAuth" onclick="acaoBotaoAuthTop()">Entrar Google</button>
+          </div>
         </div>
       </header>
 
       <section class="content">
         <div class="page-header">
           <div>
-            <h1 id="pageTitle">👥 Afiliados</h1>
-            <p id="pageSubtitle">Cadastre afiliados e acompanhe vendas e comissões reais.</p>
+            <h1 id="pageTitle">🛍️ Loja / Comprar</h1>
+            <p id="pageSubtitle">Escolha seus produtos de mel puro e finalize sua compra.</p>
           </div>
-          <div class="header-actions">
-            <button class="btn btn-edit" onclick="abrirAba('Loja')">🛍️ Nova Venda / Loja</button>
+          <div class="header-actions admin-only" id="headerAdminActions">
+            <button class="btn btn-edit" onclick="abrirAba('Produtos')">+ Cadastrar Produto</button>
             <button class="btn btn-reset" onclick="limparTodosDados()">🗑️ Limpar tudo</button>
           </div>
         </div>
 
         <!-- LOJA / COMPRA DIRETA E PAGAMENTO -->
-        <div class="view-section" id="view-Loja">
+        <div class="view-section active" id="view-Loja">
           <div class="grid-main">
             <div class="card">
               <div class="card-header">
-                <h2>🍯 Vitrine de Produtos — Venda / Compra</h2>
+                <h2>🍯 Vitrine de Produtos — Mel Puro</h2>
                 <span class="badge badge-ativo" id="refAtivoBadge">Venda direta</span>
               </div>
               <div class="vitrine-grid" id="vitrineProdutos"></div>
@@ -607,7 +642,14 @@
                 <span id="totalCarrinho">R$ 0,00</span>
               </div>
 
-              <form id="formCheckout" class="form">
+              <div class="auth-notice" id="avisoLoginCheckout">
+                Faça login com sua conta Google para confirmar a compra e vincular o pedido ao seu perfil.
+                <button type="button" class="btn btn-edit" style="margin-top:8px;width:100%;" onclick="loginComGoogle()">
+                  Entrar com Google
+                </button>
+              </div>
+
+              <form id="formCheckout" class="form" style="display:none;">
                 <label>Nome do Cliente *
                   <input type="text" id="chkClienteNome" placeholder="Nome completo do cliente" required />
                 </label>
@@ -615,8 +657,8 @@
                   <label>Telefone / WhatsApp
                     <input type="text" id="chkClienteFone" placeholder="(71) 90000-0000" />
                   </label>
-                  <label>Cidade
-                    <input type="text" id="chkClienteCidade" placeholder="Cidade - UF" />
+                  <label>Cidade / Endereço
+                    <input type="text" id="chkClienteCidade" placeholder="Cidade - UF ou endereço" />
                   </label>
                 </div>
                 <label>Afiliado (opcional)
@@ -635,12 +677,17 @@
                 <div class="pay-box" id="instrucaoPagamento"></div>
                 <button type="submit" class="btn-primary">✅ Confirmar Pagamento e Finalizar Pedido</button>
               </form>
+
+              <div id="meusPedidosClienteBox" style="display:none;margin-top:16px;border-top:1px solid #e5e7eb;padding-top:12px;">
+                <h3 style="font-size:14px;margin-bottom:8px;">📋 Meus Pedidos</h3>
+                <div id="listaMeusPedidosCliente" style="font-size:12px;color:#374151;"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- TELA 1: AFILIADOS -->
-        <div class="view-section active" id="view-Afiliados">
+        <!-- TELA: AFILIADOS -->
+        <div class="view-section" id="view-Afiliados">
           <div class="kpis">
             <div class="kpi-card">
               <div>
@@ -749,7 +796,7 @@
           </div>
         </div>
 
-        <!-- TELA 2: DASHBOARD -->
+        <!-- TELA: DASHBOARD -->
         <div class="view-section" id="view-Dashboard">
           <div class="kpis">
             <div class="kpi-card">
@@ -788,12 +835,12 @@
           <div class="card">
             <h2>Resumo Operacional — CARBOMEL | Mel Puro</h2>
             <p style="margin-top:8px;color:#4b5563;font-size:14px;">
-              Cadastre seus produtos em <strong>Produtos</strong>, gerencie itens em <strong>Estoque</strong>, cadastre afiliados em <strong>Afiliados</strong>, registre vendas na <strong>Loja / Vender</strong> e lance dados em <strong>Financeiro</strong>.
+              Cadastre seus produtos em <strong>Produtos</strong>, gerencie itens em <strong>Estoque</strong>, cadastre afiliados em <strong>Afiliados</strong>, registre vendas na <strong>Loja / Comprar</strong> e lance dados em <strong>Financeiro</strong>.
             </p>
           </div>
         </div>
 
-        <!-- TELA 3: PEDIDOS -->
+        <!-- TELA: PEDIDOS -->
         <div class="view-section" id="view-Pedidos">
           <div class="card">
             <div class="card-header">
@@ -814,7 +861,7 @@
           </div>
         </div>
 
-        <!-- TELA 4: PRODUTOS (CADASTRO + CATÁLOGO COM FOTO) -->
+        <!-- TELA: PRODUTOS -->
         <div class="view-section" id="view-Produtos">
           <div class="grid-main">
             <div class="card">
@@ -887,7 +934,7 @@
           </div>
         </div>
 
-        <!-- TELA 5: ESTOQUE -->
+        <!-- TELA: ESTOQUE -->
         <div class="view-section" id="view-Estoque">
           <div class="grid-main">
             <div class="card">
@@ -927,7 +974,7 @@
           </div>
         </div>
 
-        <!-- TELA 6: CLIENTES -->
+        <!-- TELA: CLIENTES -->
         <div class="view-section" id="view-Clientes">
           <div class="grid-main">
             <div class="card">
@@ -963,7 +1010,7 @@
           </div>
         </div>
 
-        <!-- TELA 7: FINANCEIRO -->
+        <!-- TELA: FINANCEIRO -->
         <div class="view-section" id="view-Financeiro">
           <div class="grid-main">
             <div class="card">
@@ -1005,7 +1052,7 @@
           </div>
         </div>
 
-        <!-- TELA 8: RELATÓRIOS -->
+        <!-- TELA: RELATÓRIOS -->
         <div class="view-section" id="view-Relatórios">
           <div class="card">
             <div class="card-header">
@@ -1021,7 +1068,7 @@
           </div>
         </div>
 
-        <!-- TELA 9: CONFIGURAÇÕES -->
+        <!-- TELA: CONFIGURAÇÕES -->
         <div class="view-section" id="view-Configurações">
           <div class="card" style="max-width:560px;">
             <h2>⚙️ Configurações do Sistema</h2>
@@ -1047,7 +1094,7 @@
           </div>
         </div>
 
-        <!-- TELA 10: SUPORTE -->
+        <!-- TELA: SUPORTE -->
         <div class="view-section" id="view-Suporte">
           <div class="card" style="max-width:560px;">
             <h2>🎧 Central de Suporte</h2>
@@ -1063,16 +1110,17 @@
           </div>
         </div>
 
-        <!-- TELA 11: SAIR -->
+        <!-- TELA: SAIR / CONTA -->
         <div class="view-section" id="view-Sair">
           <div class="card" style="max-width:480px;">
-            <h2>🚪 Encerrar Sessão</h2>
-            <p style="margin-top:8px;color:#4b5563;font-size:14px;">
-              Deseja bloquear a sessão do administrador e voltar para a tela de login?
+            <h2>🚪 Conta e Sessão</h2>
+            <p style="margin-top:8px;color:#4b5563;font-size:14px;" id="infoSessaoSair">
+              Gerencie sua conta Google conectada ou abra a tela de entrada.
             </p>
             <div class="actions" style="margin-top:14px;">
-              <button class="btn-primary" style="width:auto;" onclick="bloquearSessao()">Bloquear e ir para Login</button>
-              <button class="btn btn-reset" style="padding:11px 14px;" onclick="abrirAba('Afiliados')">Continuar logado</button>
+              <button type="button" class="btn btn-edit" style="padding:10px 14px;" onclick="loginComGoogle()">Entrar / Trocar Google</button>
+              <button type="button" class="btn btn-del" style="padding:10px 14px;" onclick="sairContaGoogle()">Sair da Conta</button>
+              <button type="button" class="btn btn-reset" style="padding:10px 14px;" onclick="abrirAba('Loja')">Voltar à Loja</button>
             </div>
           </div>
         </div>
@@ -1082,9 +1130,16 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- INTEGRAÇÃO COM CLOUD FIRESTORE (PROJETO: sistema-mel-aa4cd) -->
+  <!-- FIREBASE AUTH + CLOUD FIRESTORE (PROJETO: sistema-mel-aa4cd) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import {
       getFirestore,
       doc,
@@ -1104,12 +1159,54 @@
       appId: "1:187208761271:web:d7f894ebb42d290588b232"
     };
 
+    // Substitua pelo e-mail Google do administrador do sistema
+    const ADMIN_EMAIL = "SEU_EMAIL_ADMIN@gmail.com";
+
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
     const db = getFirestore(app);
     const estadoDocRef = doc(db, "sistema_mel", "estado_principal");
     const suporteColRef = collection(db, "sistema_mel_suporte");
 
     let ignorarProximoSnapshot = false;
+
+    window.firebaseAuthService = {
+      async loginGoogle() {
+        try {
+          const res = await signInWithPopup(auth, googleProvider);
+          if (typeof window.showToast === "function") {
+            window.showToast(`Conectado como ${res.user.displayName || res.user.email}`);
+          }
+        } catch (err) {
+          console.error("Erro no login Google:", err);
+          if (typeof window.mostrarErroLogin === "function") {
+            window.mostrarErroLogin("Não foi possível concluir o login com Google: " + err.message);
+          }
+          if (typeof window.showToast === "function") {
+            window.showToast("Erro ao entrar com Google.");
+          }
+        }
+      },
+
+      async logoutGoogle() {
+        try {
+          await signOut(auth);
+          if (typeof window.showToast === "function") {
+            window.showToast("Você saiu da conta.");
+          }
+        } catch (err) {
+          console.error("Erro ao sair:", err);
+        }
+      }
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      const isAdmin = !!(user && ADMIN_EMAIL !== "SEU_EMAIL_ADMIN@gmail.com" && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      if (typeof window.atualizarSessaoUsuario === "function") {
+        window.atualizarSessaoUsuario(user, isAdmin);
+      }
+    });
 
     window.firestoreSync = {
       async salvarEstadoNuvem(estadoObj) {
@@ -1120,7 +1217,7 @@
           ignorarProximoSnapshot = false;
           console.error("Erro ao salvar no Firestore:", err);
           if (typeof window.showToast === "function") {
-            window.showToast("Aviso: falha ao sincronizar com a nuvem.");
+            window.showToast("Aviso: verifique as regras do Firestore para salvar na nuvem.");
           }
         }
       },
@@ -1167,10 +1264,8 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_sistema_limpo_v3";
-    const AUTH_KEY = "carbomel_adm_auth_v1";
-    const ADM_LOGIN = "MEL";
-    const ADM_SENHA = "4958";
+    const STORAGE_KEY = "carbomel_sistema_limpo_v4";
+    const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const dadosVazios = () => ({
       nextId: 1,
@@ -1211,10 +1306,12 @@
 
     let state = carregarEstado();
     let carrinho = [];
-    let abaAtual = "Afiliados";
+    let abaAtual = "Loja";
     let refDetectadoCodigo = "";
     let cliqueRegistrado = false;
     let fotoProdutoBase64 = "";
+    let usuarioGoogle = null;
+    let ehAdmin = false;
 
     window.obterEstadoAtual = () => state;
 
@@ -1226,7 +1323,88 @@
       renderizarTudo();
     };
 
-    // Comprime e redimensiona a foto para caber com leveza no Firestore
+    function mostrarErroLogin(msg) {
+      const erro = document.getElementById("loginErro");
+      erro.textContent = msg;
+      erro.classList.add("show");
+    }
+    window.mostrarErroLogin = mostrarErroLogin;
+
+    function loginComGoogle() {
+      document.getElementById("loginErro").classList.remove("show");
+      if (window.firebaseAuthService && typeof window.firebaseAuthService.loginGoogle === "function") {
+        window.firebaseAuthService.loginGoogle();
+      }
+    }
+
+    function sairContaGoogle() {
+      if (window.firebaseAuthService && typeof window.firebaseAuthService.logoutGoogle === "function") {
+        window.firebaseAuthService.logoutGoogle();
+      }
+      abrirAba("Loja");
+    }
+
+    function entrarNaLojaSemLogin() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      abrirAba("Loja");
+    }
+
+    function acaoBotaoAuthTop() {
+      if (usuarioGoogle) {
+        sairContaGoogle();
+      } else {
+        loginComGoogle();
+      }
+    }
+
+    document.getElementById("btnLoginGoogleModal").addEventListener("click", loginComGoogle);
+
+    window.atualizarSessaoUsuario = (user, isAdmin) => {
+      usuarioGoogle = user || null;
+      ehAdmin = Boolean(isAdmin);
+
+      document.querySelectorAll(".admin-only").forEach((el) => {
+        el.classList.toggle("hidden-role", !ehAdmin);
+      });
+
+      const statusTop = document.getElementById("statusUsuarioTop");
+      const btnTop = document.getElementById("btnTopAuth");
+      const avisoCheckout = document.getElementById("avisoLoginCheckout");
+      const formCheckout = document.getElementById("formCheckout");
+      const meusPedidosBox = document.getElementById("meusPedidosClienteBox");
+      const infoSair = document.getElementById("infoSessaoSair");
+
+      if (usuarioGoogle) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        const primeiroNome = (usuarioGoogle.displayName || usuarioGoogle.email || "Usuário").split(" ")[0];
+        statusTop.textContent = ehAdmin ? `👑 ADM • ${primeiroNome}` : `👤 ${primeiroNome}`;
+        btnTop.textContent = "Sair";
+
+        avisoCheckout.style.display = "none";
+        formCheckout.style.display = "flex";
+        meusPedidosBox.style.display = "block";
+
+        const campoNome = document.getElementById("chkClienteNome");
+        if (campoNome && !campoNome.value && usuarioGoogle.displayName) {
+          campoNome.value = usuarioGoogle.displayName;
+        }
+
+        infoSair.textContent = `Conectado como ${usuarioGoogle.displayName || ""} (${usuarioGoogle.email}) — Perfil: ${ehAdmin ? "Administrador" : "Cliente"}.`;
+      } else {
+        statusTop.textContent = "Visitante";
+        btnTop.textContent = "Entrar Google";
+        avisoCheckout.style.display = "block";
+        formCheckout.style.display = "none";
+        meusPedidosBox.style.display = "none";
+        infoSair.textContent = "Você não está logado com uma conta Google no momento.";
+      }
+
+      if (!ehAdmin && ABAS_ADMIN.includes(abaAtual)) {
+        abaAtual = "Loja";
+      }
+      abrirAba(abaAtual);
+    };
+
     function comprimirImagemArquivo(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1302,46 +1480,9 @@
       }
     });
 
-    function verificarSessao() {
-      const autenticado = sessionStorage.getItem(AUTH_KEY) === "1";
-      const tela = document.getElementById("loginScreen");
-      if (autenticado) {
-        tela.classList.add("hidden");
-      } else {
-        tela.classList.remove("hidden");
-        document.getElementById("loginUsuario").focus();
-      }
-    }
-
-    function bloquearSessao() {
-      sessionStorage.removeItem(AUTH_KEY);
-      document.getElementById("loginUsuario").value = "";
-      document.getElementById("loginSenha").value = "";
-      document.getElementById("loginErro").classList.remove("show");
-      verificarSessao();
-      showToast("Sessão encerrada.");
-    }
-
-    document.getElementById("formLogin").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const u = document.getElementById("loginUsuario").value.trim().toUpperCase();
-      const s = document.getElementById("loginSenha").value.trim();
-      const erro = document.getElementById("loginErro");
-
-      if (u === ADM_LOGIN && s === ADM_SENHA) {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        erro.classList.remove("show");
-        verificarSessao();
-        showToast("Bem-vindo, Administrador CARBOMEL!");
-        renderizarTudo();
-      } else {
-        erro.classList.add("show");
-      }
-    });
-
     const metaAbas = {
       Dashboard: { titulo: "🏠 Dashboard", subtitulo: "Resumo real de vendas, estoque, clientes e afiliados." },
-      Loja: { titulo: "🛍️ Loja / Vender", subtitulo: "Registre vendas ou compras com pagamento, baixa de estoque e comissão." },
+      Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Escolha seus produtos de mel puro e finalize sua compra." },
       Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie e exclua pedidos realizados." },
       Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre e gerencie produtos para venda." },
       Estoque: { titulo: "📋 Estoque", subtitulo: "Adicione, ajuste e exclua itens do estoque." },
@@ -1351,7 +1492,7 @@
       Relatórios: { titulo: "📊 Relatórios", subtitulo: "Totais consolidados do sistema." },
       Configurações: { titulo: "⚙️ Configurações", subtitulo: "Configure dados da marca, chave Pix e comissão padrão." },
       Suporte: { titulo: "🎧 Suporte", subtitulo: "Registre mensagens e observações." },
-      Sair: { titulo: "🚪 Sair", subtitulo: "Gerenciar sessão do administrador." }
+      Sair: { titulo: "🚪 Conta / Sair", subtitulo: "Gerencie sua conta Google conectada." }
     };
 
     function carregarEstado() {
@@ -1375,6 +1516,7 @@
     }
 
     function limparTodosDados() {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       if (!confirm("Apagar todos os dados cadastrados para deixar o sistema completamente vazio?")) return;
       state = dadosVazios();
       carrinho = [];
@@ -1407,12 +1549,16 @@
     }
 
     function abrirAba(tab) {
+      if (!ehAdmin && ABAS_ADMIN.includes(tab)) {
+        showToast("Área restrita ao administrador.");
+        tab = "Loja";
+      }
       abaAtual = tab;
       document.querySelectorAll(".menu-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tab);
       });
 
-      const meta = metaAbas[tab] || metaAbas.Afiliados;
+      const meta = metaAbas[tab] || metaAbas.Loja;
       document.getElementById("pageTitle").textContent = meta.titulo;
       document.getElementById("pageSubtitle").textContent = meta.subtitulo;
 
@@ -1509,7 +1655,7 @@
       document.getElementById("badgeCarrinho").textContent = qtdCarrinho;
       document.getElementById("badgeAlertas").textContent = state.afiliados.filter((a) => a.status === "Pendente").length;
 
-      if (abaAtual === "Afiliados") {
+      if (abaAtual === "Afiliados" && ehAdmin) {
         desenharGrafico(vendasAfiliados);
       }
     }
@@ -1582,6 +1728,7 @@
 
     document.getElementById("formEstoque").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const nome = document.getElementById("estNome").value.trim();
       const embalagem = document.getElementById("estEmbalagem").value.trim();
       const estoque = Number(document.getElementById("estQtd").value);
@@ -1606,6 +1753,7 @@
     });
 
     function ajustarEstoque(id, delta) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const prod = state.produtos.find((p) => p.id === id);
       if (!prod) return;
       prod.estoque = Math.max(0, Number(prod.estoque || 0) + delta);
@@ -1637,6 +1785,7 @@
     }
 
     function excluirCliente(idx) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const cli = state.clientes[idx];
       if (!cli) return;
       if (!confirm(`Excluir o cliente ${cli.nome}?`)) return;
@@ -1647,6 +1796,7 @@
     }
 
     function excluirTodosClientes() {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       if (state.clientes.length === 0) return;
       if (!confirm("Excluir toda a base de clientes?")) return;
       state.clientes = [];
@@ -1657,6 +1807,7 @@
 
     document.getElementById("formCliente").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const nome = document.getElementById("cliNome").value.trim();
       const telefone = document.getElementById("cliFone").value.trim();
       const cidade = document.getElementById("cliCidade").value.trim();
@@ -1701,6 +1852,7 @@
     }
 
     function excluirLancamentoFin(id) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       if (!confirm("Excluir este lançamento financeiro?")) return;
       state.lancamentosFin = state.lancamentosFin.filter((l) => l.id !== id);
       salvarEstado(state, true);
@@ -1710,6 +1862,7 @@
 
     document.getElementById("formFinanceiro").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const tipo = document.getElementById("finTipo").value;
       const descricao = document.getElementById("finDesc").value.trim();
       const valor = Number(document.getElementById("finValor").value);
@@ -1782,32 +1935,47 @@
         lista.innerHTML = `<p style="color:#6b7280;font-size:13px;">Carrinho vazio.</p>`;
         document.getElementById("totalCarrinho").textContent = fmtBRL(0);
         atualizarInstrucaoPagamento(0);
-        return;
+      } else {
+        let total = 0;
+        lista.innerHTML = "";
+        carrinho.forEach((item) => {
+          const subtotal = item.preco * item.qtd;
+          total += subtotal;
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <div>
+              <strong>${escapeHtml(item.nome)}</strong><br/>
+              <small style="color:#6b7280">${item.qtd} x ${fmtBRL(item.preco)} = <strong>${fmtBRL(subtotal)}</strong></small>
+            </div>
+            <div class="actions">
+              <button class="btn btn-copy" onclick="alterarQtdCarrinho(${item.produtoId}, -1)">-</button>
+              <button class="btn btn-copy" onclick="alterarQtdCarrinho(${item.produtoId}, 1)">+</button>
+              <button class="btn btn-del" onclick="removerDoCarrinho(${item.produtoId})">✕</button>
+            </div>
+          `;
+          lista.appendChild(row);
+        });
+
+        document.getElementById("totalCarrinho").textContent = fmtBRL(total);
+        atualizarInstrucaoPagamento(total);
       }
 
-      let total = 0;
-      lista.innerHTML = "";
-      carrinho.forEach((item) => {
-        const subtotal = item.preco * item.qtd;
-        total += subtotal;
-        const row = document.createElement("div");
-        row.className = "cart-item";
-        row.innerHTML = `
-          <div>
-            <strong>${escapeHtml(item.nome)}</strong><br/>
-            <small style="color:#6b7280">${item.qtd} x ${fmtBRL(item.preco)} = <strong>${fmtBRL(subtotal)}</strong></small>
-          </div>
-          <div class="actions">
-            <button class="btn btn-copy" onclick="alterarQtdCarrinho(${item.produtoId}, -1)">-</button>
-            <button class="btn btn-copy" onclick="alterarQtdCarrinho(${item.produtoId}, 1)">+</button>
-            <button class="btn btn-del" onclick="removerDoCarrinho(${item.produtoId})">✕</button>
-          </div>
-        `;
-        lista.appendChild(row);
-      });
-
-      document.getElementById("totalCarrinho").textContent = fmtBRL(total);
-      atualizarInstrucaoPagamento(total);
+      const boxMeusPedidos = document.getElementById("listaMeusPedidosCliente");
+      if (boxMeusPedidos && usuarioGoogle) {
+        const emailUser = (usuarioGoogle.email || "").toLowerCase();
+        const meus = state.conversoes.filter((c) => (c.clienteEmail || "").toLowerCase() === emailUser);
+        if (meus.length === 0) {
+          boxMeusPedidos.innerHTML = `<p style="color:#6b7280;">Nenhum pedido registrado nesta conta Google ainda.</p>`;
+        } else {
+          boxMeusPedidos.innerHTML = meus.map((m) => `
+            <div style="padding:6px 0;border-bottom:1px solid #f3f4f6;">
+              <strong>${escapeHtml(m.pedido)}</strong> • ${fmtBRL(m.valor)} (${escapeHtml(m.pagamento || "Pix")})<br/>
+              <small style="color:#6b7280;">${escapeHtml(m.dataHora)}</small>
+            </div>
+          `).join("");
+        }
+      }
     }
 
     function atualizarInstrucaoPagamento(totalOverride) {
@@ -1873,6 +2041,7 @@
     }
 
     function excluirProduto(id) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const prod = state.produtos.find((p) => p.id === id);
       if (!prod) return;
       if (!confirm(`Excluir ${prod.nome}?`)) return;
@@ -1885,6 +2054,7 @@
 
     document.getElementById("formProduto").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const nome = document.getElementById("prodNome").value.trim();
       const embalagem = document.getElementById("prodEmbalagem").value.trim();
       const preco = Number(document.getElementById("prodPreco").value);
@@ -1916,6 +2086,11 @@
 
     document.getElementById("formCheckout").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!usuarioGoogle) {
+        showToast("Faça login com sua conta Google para finalizar a compra.");
+        loginComGoogle();
+        return;
+      }
       if (carrinho.length === 0) {
         showToast("Adicione pelo menos 1 produto ao carrinho antes de finalizar.");
         return;
@@ -1971,6 +2146,8 @@
         dataHora,
         afiliadoNome: af ? af.nomeCompleto : "Venda Direta",
         clienteNome,
+        clienteEmail: usuarioGoogle.email || "",
+        clienteUid: usuarioGoogle.uid || "",
         pagamento,
         pedido: numPedido,
         valor: totalPedido,
@@ -1981,7 +2158,7 @@
       salvarEstado(state, true);
       e.target.reset();
       showToast(`Pedido ${numPedido} registrado!`);
-      abrirAba("Pedidos");
+      renderizarTudo();
     });
 
     function renderizarAfiliados() {
@@ -2068,6 +2245,7 @@
     }
 
     function excluirPedido(idx) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const ped = state.conversoes[idx];
       if (!ped) return;
       if (!confirm(`Excluir o pedido ${ped.pedido}?`)) return;
@@ -2078,6 +2256,7 @@
     }
 
     function excluirTodosPedidos() {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       if (state.conversoes.length === 0) return;
       if (!confirm("Excluir todos os pedidos realizados?")) return;
       state.conversoes = [];
@@ -2092,6 +2271,7 @@
     }
 
     function alternarStatus(id) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const af = state.afiliados.find((a) => a.id === id);
       if (!af) return;
       af.status = af.status === "Ativo" ? "Pendente" : af.status === "Pendente" ? "Inativo" : "Ativo";
@@ -2101,6 +2281,7 @@
     }
 
     function excluirAfiliado(id) {
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const af = state.afiliados.find((a) => a.id === id);
       if (!af) return;
       if (!confirm(`Deseja remover o afiliado ${af.nomeCompleto}?`)) return;
@@ -2112,6 +2293,7 @@
 
     document.getElementById("formAfiliado").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const id = state.nextId++;
       const pct = Number(document.getElementById("percentualComissao").value) || state.config.comissaoPadrao;
       const codDigitado = document.getElementById("codigo").value.trim().toUpperCase();
@@ -2141,6 +2323,7 @@
 
     document.getElementById("formConfig")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const empresa = document.getElementById("cfgEmpresa").value.trim();
       const slogan = document.getElementById("cfgSlogan").value.trim();
       const pix = document.getElementById("cfgPix").value.trim();
@@ -2156,6 +2339,7 @@
 
     document.getElementById("formSuporte")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!ehAdmin) return showToast("Acesso restrito ao administrador.");
       const assunto = document.getElementById("supAssunto").value.trim();
       const mensagem = document.getElementById("supMsg").value.trim();
       if (window.firestoreSync && typeof window.firestoreSync.registrarSuporteNuvem === "function") {
@@ -2257,7 +2441,7 @@
       atualizarData();
       sincronizarCamposConfig();
       registrarCliquePorQuery();
-      verificarSessao();
+      window.atualizarSessaoUsuario(null, false);
       renderizarTudo();
       if (window.firestoreSync && typeof window.firestoreSync.iniciarSincronizacao === "function") {
         window.firestoreSync.iniciarSincronizacao();
