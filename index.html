@@ -1310,13 +1310,116 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_sistema_limpo_v7";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v1";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
+
+    const produtosIniciaisCarbomel = () => ([
+      {
+        id: 1,
+        nome: "Mel Sachê Palito 10g (Pacote c/ 10 un.)",
+        embalagem: "Sachê palito 10g — Pacote c/ 10 un.",
+        preco: 15.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 2,
+        nome: "Mel Sachê (Pacote c/ 30 un.)",
+        embalagem: "Sachê 88g — Pacote c/ 30 un.",
+        preco: 11.90,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 3,
+        nome: "Mel 700g",
+        embalagem: "Garrafa 700g",
+        preco: 40.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 4,
+        nome: "Mel 1.400kg",
+        embalagem: "Garrafa 1.400g",
+        preco: 70.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 5,
+        nome: "Mel Bisnaga 500g",
+        embalagem: "Bisnaga 500g",
+        preco: 30.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 6,
+        nome: "Mel Bisnaga 280g",
+        embalagem: "Bisnaga 280g",
+        preco: 20.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 7,
+        nome: "Composto de Mel e Extrato de Própolis — Menta e Gengibre 30ml",
+        embalagem: "Spray 30ml",
+        preco: 25.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 8,
+        nome: "Extrato de Própolis Verde 30ml",
+        embalagem: "Gotas 30ml",
+        preco: 25.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 9,
+        nome: "Composto de Mel e Extrato de Própolis — Menta e Romã 30ml",
+        embalagem: "Spray 30ml",
+        preco: 25.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      },
+      {
+        id: 10,
+        nome: "Balas de Gengibre com Mel e Própolis (Pacote c/ 10 un.)",
+        embalagem: "Pacote 38g — 10 unidades",
+        preco: 6.00,
+        estoque: 20,
+        foto: "",
+        comissao: 15,
+        status: "Disponível"
+      }
+    ]);
 
     const dadosVazios = () => ({
       nextId: 1,
       nextPedido: 1,
-      nextProdId: 1,
+      nextProdId: 11,
       nextFinId: 1,
       config: {
         empresa: "CARBOMEL | Mel Puro",
@@ -1324,7 +1427,7 @@
         pix: "",
         comissaoPadrao: 15
       },
-      produtos: [],
+      produtos: produtosIniciaisCarbomel(),
       clientes: [],
       afiliados: [],
       conversoes: [],
@@ -1334,15 +1437,19 @@
     function normalizarEstado(parsed) {
       const base = dadosVazios();
       if (!parsed || typeof parsed !== "object") return base;
+      const produtos = Array.isArray(parsed.produtos) && parsed.produtos.length > 0
+        ? parsed.produtos
+        : produtosIniciaisCarbomel();
+      const maiorProdId = produtos.reduce((m, p) => Math.max(m, Number(p.id) || 0), 10);
       return {
         ...base,
         ...parsed,
         nextId: Number(parsed.nextId) || 1,
         nextPedido: Number(parsed.nextPedido) || 1,
-        nextProdId: Number(parsed.nextProdId) || 1,
+        nextProdId: Math.max(Number(parsed.nextProdId) || 1, maiorProdId + 1),
         nextFinId: Number(parsed.nextFinId) || 1,
         config: { ...base.config, ...(parsed.config || {}) },
-        produtos: Array.isArray(parsed.produtos) ? parsed.produtos : [],
+        produtos,
         clientes: Array.isArray(parsed.clientes) ? parsed.clientes : [],
         afiliados: Array.isArray(parsed.afiliados) ? parsed.afiliados : [],
         conversoes: Array.isArray(parsed.conversoes) ? parsed.conversoes : [],
@@ -1586,7 +1693,7 @@
       Dashboard: { titulo: "🏠 Dashboard", subtitulo: "Resumo real de vendas, estoque, clientes e afiliados." },
       Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Navegue à vontade pelos produtos e faça login apenas na hora de comprar." },
       Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie e exclua pedidos realizados." },
-      Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre e gerencie produtos para venda." },
+      Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre, adicione fotos e gerencie produtos para venda." },
       Estoque: { titulo: "📋 Estoque", subtitulo: "Adicione, ajuste e exclua itens do estoque." },
       Clientes: { titulo: "👤 Clientes", subtitulo: "Adicione e exclua clientes da base." },
       Financeiro: { titulo: "💰 Financeiro", subtitulo: "Adicione e exclua lançamentos financeiros." },
@@ -1619,8 +1726,11 @@
 
     function limparTodosDados() {
       if (!exigirAdmin()) return;
-      if (!confirm("Apagar todos os dados cadastrados para deixar o sistema completamente vazio?")) return;
-      state = dadosVazios();
+      if (!confirm("Apagar todos os dados cadastrados para deixar o sistema vazio?")) return;
+      state = {
+        ...dadosVazios(),
+        produtos: []
+      };
       carrinho = [];
       salvarEstado(state, true);
       sincronizarCamposConfig();
