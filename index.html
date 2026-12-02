@@ -634,7 +634,8 @@
             <p id="pageSubtitle">Navegue à vontade pelos produtos e faça login apenas na hora de comprar.</p>
           </div>
           <div class="header-actions admin-only hidden-role" id="headerAdminActions">
-            <button class="btn btn-edit" onclick="abrirAba('Produtos')">+ Cadastrar Produto</button>
+            <button class="btn btn-edit" onclick="prepararNovoProduto(); abrirAba('Produtos');">+ Cadastrar Produto</button>
+            <button class="btn btn-sale" onclick="sincronizar10ProdutosParaNuvem()">🔄 Enviar 10 Produtos p/ Nuvem</button>
             <button class="btn btn-reset" onclick="limparTodosDados()">🗑️ Limpar tudo</button>
           </div>
         </div>
@@ -890,13 +891,16 @@
             </div>
 
             <div class="card">
-              <h2>⊕ Cadastrar Produto para Venda</h2>
+              <div class="card-header">
+                <h2 id="tituloFormProduto">⊕ Cadastrar Produto para Venda</h2>
+                <button type="button" class="btn btn-reset" id="btnCancelarEdicaoProd" style="display:none;" onclick="cancelarEdicaoProduto()">Cancelar</button>
+              </div>
               <form id="formProduto" class="form">
                 <label>Foto do Produto (Arquivo do PC / Celular)
                   <input type="file" id="prodFotoArquivo" accept="image/*" />
                 </label>
-                <label>Ou Link da Foto (URL opcional)
-                  <input type="url" id="prodFotoUrl" placeholder="https://exemplo.com/foto-mel.jpg" />
+                <label>Ou Link / Caminho da Foto (URL opcional)
+                  <input type="text" id="prodFotoUrl" placeholder="https://exemplo.com/foto-mel.jpg ou ./foto.jpg" />
                 </label>
                 <div class="foto-preview-box" id="prodFotoPreviewBox">
                   <img id="prodFotoPreviewImg" src="" alt="Pré-visualização do produto" />
@@ -938,7 +942,7 @@
                     </select>
                   </label>
                 </div>
-                <button type="submit" class="btn-primary">⊕ Cadastrar Produto</button>
+                <button type="submit" class="btn-primary" id="btnSubmitProduto">⊕ Cadastrar Produto</button>
               </form>
             </div>
           </div>
@@ -1165,7 +1169,6 @@
       appId: "1:187208761271:web:d7f894ebb42d290588b232"
     };
 
-    // Coloque aqui o seu e-mail exato de ADMINISTRADOR (nenhum outro e-mail terá acesso ao ADM)
     const ADMIN_EMAIL = "tiagofagundessantana@gmail.com";
 
     const app = initializeApp(firebaseConfig);
@@ -1246,7 +1249,7 @@
       const isAdmin = Boolean(
         user &&
         user.email &&
-        emailConfigurado !== "seu_email_admin@gmail.com" &&
+        emailConfigurado !== "tiagofagundessantana@gmail.com" &&
         user.email.trim().toLowerCase() === emailConfigurado
       );
       if (typeof window.atualizarSessaoUsuario === "function") {
@@ -1310,7 +1313,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v1";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v3";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
@@ -1463,6 +1466,7 @@
     let refDetectadoCodigo = "";
     let cliqueRegistrado = false;
     let fotoProdutoBase64 = "";
+    let produtoEmEdicaoId = null;
     let usuarioLogado = null;
     let ehAdmin = false;
     let abrirCheckoutAposLogin = false;
@@ -1476,6 +1480,19 @@
       registrarCliquePorQuery();
       renderizarTudo();
     };
+
+    function sincronizar10ProdutosParaNuvem() {
+      if (!exigirAdmin()) return;
+      if (!confirm("Substituir os produtos atuais pelos 10 produtos da CARBOMEL na nuvem?")) return;
+      produtoEmEdicaoId = null;
+      state.produtos = produtosIniciaisCarbomel();
+      state.nextProdId = 11;
+      carrinho = [];
+      cancelarEdicaoProduto();
+      salvarEstado(state, true);
+      showToast("10 produtos enviados para a nuvem!");
+      renderizarTudo();
+    }
 
     function exigirAdmin() {
       if (!ehAdmin || !usuarioLogado) {
@@ -1664,6 +1681,52 @@
       atualizarPreviewFoto("");
     }
 
+    function prepararNovoProduto() {
+      produtoEmEdicaoId = null;
+      document.getElementById("formProduto").reset();
+      limparFotoProduto();
+      document.getElementById("prodComissao").value = String(state.config.comissaoPadrao || 15);
+      document.getElementById("tituloFormProduto").textContent = "⊕ Cadastrar Produto para Venda";
+      document.getElementById("btnSubmitProduto").textContent = "⊕ Cadastrar Produto";
+      document.getElementById("btnCancelarEdicaoProd").style.display = "none";
+    }
+
+    function cancelarEdicaoProduto() {
+      prepararNovoProduto();
+      showToast("Edição cancelada.");
+    }
+
+    function editarProduto(id) {
+      if (!exigirAdmin()) return;
+      const prod = state.produtos.find((p) => p.id === id);
+      if (!prod) return;
+
+      produtoEmEdicaoId = prod.id;
+      fotoProdutoBase64 = "";
+      document.getElementById("prodFotoArquivo").value = "";
+      document.getElementById("prodNome").value = prod.nome || "";
+      document.getElementById("prodEmbalagem").value = prod.embalagem || "";
+      document.getElementById("prodPreco").value = Number(prod.preco || 0);
+      document.getElementById("prodEstoque").value = Number(prod.estoque || 0);
+      document.getElementById("prodComissao").value = String(prod.comissao || state.config.comissaoPadrao || 15);
+      document.getElementById("prodStatus").value = prod.status || "Disponível";
+
+      if (prod.foto && prod.foto.startsWith("data:image")) {
+        fotoProdutoBase64 = prod.foto;
+        document.getElementById("prodFotoUrl").value = "";
+        atualizarPreviewFoto(prod.foto);
+      } else {
+        document.getElementById("prodFotoUrl").value = prod.foto || "";
+        atualizarPreviewFoto(prod.foto || "");
+      }
+
+      document.getElementById("tituloFormProduto").textContent = `✏️ Editando Produto #${prod.id}`;
+      document.getElementById("btnSubmitProduto").textContent = "💾 Salvar Alterações";
+      document.getElementById("btnCancelarEdicaoProd").style.display = "inline-block";
+      document.getElementById("prodNome").focus();
+      document.getElementById("prodNome").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     document.getElementById("prodFotoArquivo").addEventListener("change", async (e) => {
       if (!exigirAdmin()) return;
       const file = e.target.files && e.target.files[0];
@@ -1693,7 +1756,7 @@
       Dashboard: { titulo: "🏠 Dashboard", subtitulo: "Resumo real de vendas, estoque, clientes e afiliados." },
       Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Navegue à vontade pelos produtos e faça login apenas na hora de comprar." },
       Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie e exclua pedidos realizados." },
-      Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre, adicione fotos e gerencie produtos para venda." },
+      Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre, edite, adicione fotos e gerencie produtos para venda." },
       Estoque: { titulo: "📋 Estoque", subtitulo: "Adicione, ajuste e exclua itens do estoque." },
       Clientes: { titulo: "👤 Clientes", subtitulo: "Adicione e exclua clientes da base." },
       Financeiro: { titulo: "💰 Financeiro", subtitulo: "Adicione e exclua lançamentos financeiros." },
@@ -1727,11 +1790,13 @@
     function limparTodosDados() {
       if (!exigirAdmin()) return;
       if (!confirm("Apagar todos os dados cadastrados para deixar o sistema vazio?")) return;
+      produtoEmEdicaoId = null;
       state = {
         ...dadosVazios(),
         produtos: []
       };
       carrinho = [];
+      cancelarEdicaoProduto();
       salvarEstado(state, true);
       sincronizarCamposConfig();
       showToast("Todos os dados foram apagados.");
@@ -1902,6 +1967,7 @@
           <td><span class="badge ${badgeClass}">${p.estoque <= 0 ? "Sem estoque" : escapeHtml(p.status)}</span></td>
           <td>
             <div class="actions">
+              <button class="btn btn-edit" onclick="editarProduto(${p.id})">Editar</button>
               <button class="btn btn-sale" onclick="adicionarAoCarrinho(${p.id}); abrirAba('Loja');">+Carrinho</button>
               <button class="btn btn-del" onclick="excluirProduto(${p.id})">✕</button>
             </div>
@@ -2264,6 +2330,9 @@
       const prod = state.produtos.find((p) => p.id === id);
       if (!prod) return;
       if (!confirm(`Excluir ${prod.nome}?`)) return;
+      if (produtoEmEdicaoId === id) {
+        prepararNovoProduto();
+      }
       state.produtos = state.produtos.filter((p) => p.id !== id);
       carrinho = carrinho.filter((c) => c.produtoId !== id);
       salvarEstado(state, true);
@@ -2281,9 +2350,36 @@
       const comissao = Number(document.getElementById("prodComissao").value) || state.config.comissaoPadrao;
       const status = document.getElementById("prodStatus").value;
       const fotoUrl = document.getElementById("prodFotoUrl").value.trim();
-      const foto = fotoProdutoBase64 || fotoUrl || "";
+      const fotoInformada = fotoProdutoBase64 || fotoUrl;
 
       if (!nome || !embalagem || preco <= 0 || estoque < 0) return;
+
+      if (produtoEmEdicaoId !== null) {
+        const prod = state.produtos.find((p) => p.id === produtoEmEdicaoId);
+        if (prod) {
+          prod.nome = nome;
+          prod.embalagem = embalagem;
+          prod.preco = preco;
+          prod.estoque = estoque;
+          prod.comissao = comissao;
+          prod.status = status;
+          if (fotoInformada) {
+            prod.foto = fotoInformada;
+          }
+          carrinho.forEach((item) => {
+            if (item.produtoId === prod.id) {
+              item.nome = prod.nome;
+              item.preco = prod.preco;
+              item.comissao = prod.comissao;
+            }
+          });
+          salvarEstado(state, true);
+          prepararNovoProduto();
+          showToast(`Produto "${nome}" atualizado!`);
+          renderizarTudo();
+          return;
+        }
+      }
 
       state.produtos.push({
         id: state.nextProdId++,
@@ -2291,14 +2387,13 @@
         embalagem,
         preco,
         estoque,
-        foto,
+        foto: fotoInformada || "",
         comissao,
         status
       });
 
       salvarEstado(state, true);
-      e.target.reset();
-      limparFotoProduto();
+      prepararNovoProduto();
       showToast(`Produto "${nome}" cadastrado!`);
       renderizarTudo();
     });
