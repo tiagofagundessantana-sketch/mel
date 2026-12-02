@@ -91,6 +91,23 @@
       cursor: pointer;
     }
     .btn-secundario-escuro:hover { background: #313743; }
+    .btn-google-modal {
+      width: 100%;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-google-modal:hover { background: #f3f4f6; }
     .btn-fechar-modal {
       width: 100%;
       margin-top: 10px;
@@ -543,6 +560,10 @@
           <button type="button" class="btn-secundario-escuro" id="btnCadastrarEmail">✨ Criar Conta</button>
         </div>
       </form>
+
+      <button type="button" class="btn-google-modal" id="btnGoogleModal">
+        <span>G</span> Entrar com Conta Google
+      </button>
 
       <div class="login-erro" id="loginErro"></div>
       <button type="button" class="btn-fechar-modal" onclick="fecharModalLogin()">Continuar navegando na loja</button>
@@ -1098,7 +1119,7 @@
           <div class="card" style="max-width:480px;">
             <h2>🚪 Conta e Sessão</h2>
             <p style="margin-top:8px;color:#4b5563;font-size:14px;" id="infoSessaoSair">
-              Gerencie sua conta ou entre com e-mail e senha.
+              Gerencie sua conta ou entre com Google, e-mail e senha.
             </p>
             <div class="actions" style="margin-top:14px;">
               <button type="button" class="btn btn-edit" style="padding:10px 14px;" onclick="abrirModalLogin('Entrar na Conta')">Entrar / Criar Conta</button>
@@ -1113,11 +1134,13 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- FIREBASE AUTH (E-MAIL E SENHA) + CLOUD FIRESTORE (PROJETO: sistema-mel-aa4cd) -->
+  <!-- FIREBASE AUTH (GOOGLE + E-MAIL/SENHA) + CLOUD FIRESTORE (PROJETO: sistema-mel-aa4cd) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import {
       getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       signOut,
@@ -1147,6 +1170,7 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
     const db = getFirestore(app);
     const estadoDocRef = doc(db, "sistema_mel", "estado_principal");
     const suporteColRef = collection(db, "sistema_mel_suporte");
@@ -1154,6 +1178,23 @@
     let ignorarProximoSnapshot = false;
 
     window.firebaseAuthService = {
+      async loginGoogle() {
+        try {
+          const res = await signInWithPopup(auth, googleProvider);
+          if (typeof window.fecharModalLogin === "function") {
+            window.fecharModalLogin();
+          }
+          if (typeof window.showToast === "function") {
+            window.showToast(`Bem-vindo, ${res.user.displayName || res.user.email}`);
+          }
+        } catch (err) {
+          console.error("Erro no login Google:", err);
+          if (typeof window.mostrarErroLogin === "function") {
+            window.mostrarErroLogin("Não foi possível concluir o login com Google: " + err.message);
+          }
+        }
+      },
+
       async loginEmail(email, senha) {
         try {
           const res = await signInWithEmailAndPassword(auth, email, senha);
@@ -1269,7 +1310,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_sistema_limpo_v6";
+    const STORAGE_KEY = "carbomel_sistema_limpo_v7";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const dadosVazios = () => ({
@@ -1372,6 +1413,13 @@
       document.getElementById("chkClienteNome").focus();
     }
 
+    document.getElementById("btnGoogleModal").addEventListener("click", () => {
+      document.getElementById("loginErro").classList.remove("show");
+      if (window.firebaseAuthService) {
+        window.firebaseAuthService.loginGoogle();
+      }
+    });
+
     document.getElementById("formAuthEmail").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("authEmail").value.trim();
@@ -1427,8 +1475,8 @@
       const infoSair = document.getElementById("infoSessaoSair");
 
       if (usuarioLogado) {
-        const apelido = (usuarioLogado.email || "Conta").split("@")[0];
-        statusTop.textContent = ehAdmin ? `👑 ADM • ${apelido}` : `👤 ${apelido}`;
+        const nomeExibicao = usuarioLogado.displayName || (usuarioLogado.email || "Conta").split("@")[0];
+        statusTop.textContent = ehAdmin ? `👑 ADM • ${nomeExibicao}` : `👤 ${nomeExibicao}`;
         btnTop.textContent = "Sair";
 
         btnIniciarCompra.style.display = "none";
