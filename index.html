@@ -354,17 +354,18 @@
       flex-shrink: 0;
     }
     .prod-thumb {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 8px;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 2px;
       border: 1px solid #e5e7eb;
-      background: #fef3c7;
+      background: #ffffff;
       flex-shrink: 0;
     }
     .prod-thumb-placeholder {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 8px;
       background: #fef3c7;
       display: grid;
@@ -384,10 +385,12 @@
     }
     .foto-preview-box.show { display: flex; }
     .foto-preview-box img {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 8px;
-      object-fit: cover;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px;
       border: 1px solid #e5e7eb;
     }
 
@@ -421,7 +424,7 @@
       cursor: pointer;
       transition: 0.15s;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { opacity: 0.92; }
     .btn-copy { background: #f3f4f6; color: #374151; }
     .btn-sale { background: #dcfce7; color: #166534; }
     .btn-edit { background: var(--gold); color: #141619; }
@@ -457,35 +460,205 @@
       border: 1px solid #e5e7eb;
       border-radius: 10px;
       padding: 14px;
-      background: #fafafa;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .prod-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+    .prod-clicavel {
+      cursor: pointer;
+    }
+    .prod-titulo-link {
+      font-weight: 700;
+      font-size: 14px;
+      color: #111827;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .prod-titulo-link:hover {
+      color: #b45309;
+      text-decoration: underline;
     }
     .prod-card-img {
       width: 100%;
-      height: 150px;
-      object-fit: cover;
+      height: 175px;
+      object-fit: contain;
+      padding: 8px;
       border-radius: 8px;
-      border: 1px solid #e5e7eb;
-      background: #fef3c7;
+      border: 1px solid #eef0f3;
+      background: #ffffff;
       margin-bottom: 8px;
       display: block;
     }
     .prod-card-noimg {
       width: 100%;
-      height: 150px;
+      height: 175px;
       border-radius: 8px;
-      background: #fef3c7;
+      background: #fffbeb;
       border: 1px dashed #f59e0b;
       display: grid;
       place-items: center;
-      font-size: 38px;
+      font-size: 40px;
       margin-bottom: 8px;
     }
-    .prod-preco { font-size: 18px; font-weight: 900; color: #111827; margin-top: 4px; }
-    .prod-meta { font-size: 12px; color: var(--muted); }
+    .prod-preco { font-size: 19px; font-weight: 900; color: #111827; margin-top: 6px; }
+    .prod-meta { font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* Página Individual do Produto estilo Mercado Livre */
+    .ml-detalhe-box {
+      display: none;
+    }
+    .ml-detalhe-box.active {
+      display: block;
+    }
+    .ml-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .ml-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .ml-galeria {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+    .ml-galeria img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .ml-galeria-noimg {
+      width: 100%;
+      height: 300px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      display: grid;
+      place-items: center;
+      font-size: 64px;
+    }
+    .ml-painel-compra {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ml-condicao {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .ml-titulo {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #111827;
+    }
+    .ml-preco {
+      font-size: 30px;
+      font-weight: 900;
+      color: #111827;
+      margin: 2px 0;
+    }
+    .ml-frete {
+      font-size: 13px;
+      color: var(--green-txt);
+      font-weight: 700;
+    }
+    .ml-info-lista {
+      background: #f9fafb;
+      border: 1px solid #eef0f3;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ml-qtd-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ml-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .ml-stepper button {
+      border: none;
+      background: #f3f4f6;
+      color: #111827;
+      width: 34px;
+      height: 36px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ml-stepper button:hover { background: #e5e7eb; }
+    .ml-stepper span {
+      min-width: 40px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .btn-ml-add {
+      width: 100%;
+      background: var(--gold);
+      color: #141619;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-ml-add:hover { background: var(--gold-dark); }
+    .btn-ml-comprar {
+      width: 100%;
+      background: #141619;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-ml-comprar:hover { background: #262a30; }
+
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -529,7 +702,7 @@
 
     @media (max-width: 1100px) {
       .kpis { grid-template-columns: repeat(2, 1fr); }
-      .grid-main { grid-template-columns: 1fr; }
+      .grid-main, .ml-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .sidebar { display: none; }
@@ -640,18 +813,32 @@
           </div>
         </div>
 
-        <!-- LOJA / COMPRA DIRETA E PAGAMENTO -->
+        <!-- LOJA / COMPRA DIRETA, PÁGINA INDIVIDUAL DO PRODUTO E PAGAMENTO -->
         <div class="view-section active" id="view-Loja">
           <div class="grid-main">
-            <div class="card">
-              <div class="card-header">
-                <h2>🍯 Vitrine de Produtos — Mel Puro</h2>
-                <span class="badge badge-ativo" id="refAtivoBadge">Venda direta</span>
+            <div>
+              <!-- VITRINE DE PRODUTOS -->
+              <div class="card" id="vitrineCardBox">
+                <div class="card-header">
+                  <h2>🍯 Vitrine de Produtos — Mel Puro</h2>
+                  <span class="badge badge-ativo" id="refAtivoBadge">Venda direta</span>
+                </div>
+                <div class="vitrine-grid" id="vitrineProdutos"></div>
               </div>
-              <div class="vitrine-grid" id="vitrineProdutos"></div>
+
+              <!-- PÁGINA INDIVIDUAL DO PRODUTO (ESTILO MERCADO LIVRE) -->
+              <div class="card ml-detalhe-box" id="detalheProdutoBox">
+                <div class="ml-top-bar">
+                  <button type="button" class="btn btn-copy" style="padding:8px 12px;" onclick="fecharDetalheProduto()">
+                    ← Voltar para a Vitrine
+                  </button>
+                  <span class="badge badge-ativo" id="detalheStatusBadge">Disponível</span>
+                </div>
+                <div id="conteudoDetalheProduto"></div>
+              </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="carrinhoCardBox">
               <h2>🛒 Carrinho e Pagamento</h2>
               <div id="listaCarrinho" style="margin:12px 0;"></div>
               <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;">
@@ -1313,7 +1500,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v3";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v4";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
@@ -1463,6 +1650,8 @@
     let state = carregarEstado();
     let carrinho = [];
     let abaAtual = "Loja";
+    let produtoDetalheId = null;
+    let qtdDetalheSelecionada = 1;
     let refDetectadoCodigo = "";
     let cliqueRegistrado = false;
     let fotoProdutoBase64 = "";
@@ -1485,6 +1674,7 @@
       if (!exigirAdmin()) return;
       if (!confirm("Substituir os produtos atuais pelos 10 produtos da CARBOMEL na nuvem?")) return;
       produtoEmEdicaoId = null;
+      produtoDetalheId = null;
       state.produtos = produtosIniciaisCarbomel();
       state.nextProdId = 11;
       carrinho = [];
@@ -1635,7 +1825,7 @@
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 480;
+            const maxDim = 640;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -1652,7 +1842,7 @@
             canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
           };
           img.onerror = reject;
           img.src = ev.target.result;
@@ -1754,7 +1944,7 @@
 
     const metaAbas = {
       Dashboard: { titulo: "🏠 Dashboard", subtitulo: "Resumo real de vendas, estoque, clientes e afiliados." },
-      Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Navegue à vontade pelos produtos e faça login apenas na hora de comprar." },
+      Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Clique na foto do produto para ver os detalhes ou adicione direto ao carrinho." },
       Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie e exclua pedidos realizados." },
       Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre, edite, adicione fotos e gerencie produtos para venda." },
       Estoque: { titulo: "📋 Estoque", subtitulo: "Adicione, ajuste e exclua itens do estoque." },
@@ -1791,6 +1981,7 @@
       if (!exigirAdmin()) return;
       if (!confirm("Apagar todos os dados cadastrados para deixar o sistema vazio?")) return;
       produtoEmEdicaoId = null;
+      produtoDetalheId = null;
       state = {
         ...dadosVazios(),
         produtos: []
@@ -1830,6 +2021,9 @@
         showToast("Área restrita ao administrador.");
         tab = "Loja";
       }
+      if (tab !== "Loja") {
+        produtoDetalheId = null;
+      }
       abaAtual = tab;
       document.querySelectorAll(".menu-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tab);
@@ -1847,6 +2041,143 @@
 
       document.getElementById("sidebar").classList.remove("mobile-open");
       renderizarTudo();
+    }
+
+    function abrirDetalheProduto(produtoId) {
+      const prod = state.produtos.find((p) => p.id === produtoId);
+      if (!prod) return;
+      abaAtual = "Loja";
+      produtoDetalheId = prod.id;
+      qtdDetalheSelecionada = 1;
+      document.querySelectorAll(".menu-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === "Loja");
+      });
+      document.querySelectorAll(".view-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === "view-Loja");
+      });
+      renderizarTudo();
+      document.getElementById("detalheProdutoBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function fecharDetalheProduto() {
+      produtoDetalheId = null;
+      qtdDetalheSelecionada = 1;
+      renderizarTudo();
+    }
+
+    function alterarQtdDetalhe(delta) {
+      const prod = state.produtos.find((p) => p.id === produtoDetalheId);
+      if (!prod) return;
+      const maxEstoque = Math.max(1, Number(prod.estoque || 1));
+      qtdDetalheSelecionada = Math.min(maxEstoque, Math.max(1, qtdDetalheSelecionada + delta));
+      renderizarDetalheProduto();
+    }
+
+    function adicionarDetalheAoCarrinho(irParaCompra = false) {
+      const prod = state.produtos.find((p) => p.id === produtoDetalheId);
+      if (!prod || prod.estoque <= 0) {
+        showToast("Produto sem estoque disponível.");
+        return;
+      }
+      const existente = carrinho.find((c) => c.produtoId === prod.id);
+      const qtdAtual = existente ? existente.qtd : 0;
+      const qtdDesejada = Math.max(1, Number(qtdDetalheSelecionada || 1));
+      if (qtdAtual + qtdDesejada > prod.estoque) {
+        showToast(`Disponível apenas ${prod.estoque} un em estoque.`);
+        return;
+      }
+      if (existente) {
+        existente.qtd += qtdDesejada;
+      } else {
+        carrinho.push({
+          produtoId: prod.id,
+          nome: prod.nome,
+          preco: prod.preco,
+          comissao: prod.comissao,
+          qtd: qtdDesejada
+        });
+      }
+      qtdDetalheSelecionada = 1;
+      renderizarTudo();
+      if (irParaCompra) {
+        iniciarFluxoCompra();
+        document.getElementById("carrinhoCardBox").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        showToast(`${qtdDesejada}x ${prod.nome} adicionado ao carrinho!`);
+      }
+    }
+
+    function renderizarDetalheProduto() {
+      const vitrineBox = document.getElementById("vitrineCardBox");
+      const detalheBox = document.getElementById("detalheProdutoBox");
+      const conteudo = document.getElementById("conteudoDetalheProduto");
+      const badge = document.getElementById("detalheStatusBadge");
+
+      if (!produtoDetalheId) {
+        detalheBox.classList.remove("active");
+        vitrineBox.style.display = "block";
+        return;
+      }
+
+      const prod = state.produtos.find((p) => p.id === produtoDetalheId);
+      if (!prod) {
+        produtoDetalheId = null;
+        detalheBox.classList.remove("active");
+        vitrineBox.style.display = "block";
+        return;
+      }
+
+      vitrineBox.style.display = "none";
+      detalheBox.classList.add("active");
+
+      const semEstoque = Number(prod.estoque) <= 0;
+      const maxEstoque = Math.max(1, Number(prod.estoque || 1));
+      if (qtdDetalheSelecionada > maxEstoque) qtdDetalheSelecionada = maxEstoque;
+
+      badge.className = `badge ${semEstoque ? "badge-inativo" : "badge-ativo"}`;
+      badge.textContent = semEstoque ? "Sem estoque" : (prod.status || "Disponível");
+
+      const galeriaHtml = prod.foto
+        ? `<img src="${escapeHtml(prod.foto)}" alt="${escapeHtml(prod.nome)}" />`
+        : `<div class="ml-galeria-noimg">🍯</div>`;
+
+      conteudo.innerHTML = `
+        <div class="ml-grid">
+          <div class="ml-galeria">
+            ${galeriaHtml}
+          </div>
+
+          <div class="ml-painel-compra">
+            <div class="ml-condicao">Novo • Mel Puro CARBOMEL • Cód. #P${String(prod.id).padStart(3, "0")}</div>
+            <h2 class="ml-titulo">${escapeHtml(prod.nome)}</h2>
+            <div class="ml-preco">${fmtBRL(prod.preco)}</div>
+            <div class="ml-frete">✓ Produto original • Pronta entrega</div>
+
+            <div class="ml-info-lista">
+              <div><strong>Embalagem:</strong> ${escapeHtml(prod.embalagem)}</div>
+              <div><strong>Estoque disponível:</strong> ${semEstoque ? "Esgotado" : `${prod.estoque} unidades`}</div>
+              <div><strong>Marca:</strong> ${escapeHtml(state.config.empresa || "CARBOMEL | Mel Puro")}</div>
+            </div>
+
+            <div class="ml-qtd-box">
+              <strong style="font-size:13px;">Quantidade:</strong>
+              <div class="ml-stepper">
+                <button type="button" ${semEstoque ? "disabled" : ""} onclick="alterarQtdDetalhe(-1)">−</button>
+                <span id="mlQtdValor">${qtdDetalheSelecionada}</span>
+                <button type="button" ${semEstoque ? "disabled" : ""} onclick="alterarQtdDetalhe(1)">+</button>
+              </div>
+              <span style="font-size:12px;color:#6b7280;">(${prod.estoque} disponíveis)</span>
+            </div>
+
+            <button type="button" class="btn-ml-add" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="adicionarDetalheAoCarrinho(false)">
+              🛒 Adicionar ao Carrinho
+            </button>
+            <button type="button" class="btn-ml-comprar" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="adicionarDetalheAoCarrinho(true)">
+              ⚡ Comprar Agora
+            </button>
+          </div>
+        </div>
+      `;
     }
 
     function atualizarData() {
@@ -2180,14 +2511,14 @@
         state.produtos.forEach((p) => {
           const semEstoque = Number(p.estoque) <= 0;
           const imgCardHtml = p.foto
-            ? `<img class="prod-card-img" src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" />`
-            : `<div class="prod-card-noimg">🍯</div>`;
+            ? `<img class="prod-card-img prod-clicavel" src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" title="Clique para ver detalhes do produto" onclick="abrirDetalheProduto(${p.id})" />`
+            : `<div class="prod-card-noimg prod-clicavel" title="Clique para ver detalhes do produto" onclick="abrirDetalheProduto(${p.id})">🍯</div>`;
           const card = document.createElement("div");
           card.className = "prod-card";
           card.innerHTML = `
             <div>
               ${imgCardHtml}
-              <strong>${escapeHtml(p.nome)}</strong>
+              <span class="prod-titulo-link" title="Clique para ver detalhes do produto" onclick="abrirDetalheProduto(${p.id})">${escapeHtml(p.nome)}</span>
               <div class="prod-meta">${escapeHtml(p.embalagem)} • Estoque: ${p.estoque} un</div>
               <div class="prod-preco">${fmtBRL(p.preco)}</div>
             </div>
@@ -2198,6 +2529,8 @@
           vitrine.appendChild(card);
         });
       }
+
+      renderizarDetalheProduto();
 
       const selectAf = document.getElementById("chkAfiliado");
       const valorAtualSelect = selectAf.value || refDetectadoCodigo;
@@ -2332,6 +2665,9 @@
       if (!confirm(`Excluir ${prod.nome}?`)) return;
       if (produtoEmEdicaoId === id) {
         prepararNovoProduto();
+      }
+      if (produtoDetalheId === id) {
+        produtoDetalheId = null;
       }
       state.produtos = state.produtos.filter((p) => p.id !== id);
       carrinho = carrinho.filter((c) => c.produtoId !== id);
