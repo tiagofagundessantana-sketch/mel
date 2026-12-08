@@ -443,6 +443,18 @@
       margin-top: 6px;
     }
     .btn-primary:hover { background: var(--gold-dark); }
+    .btn-comprar-card {
+      width: 100%;
+      background: #141619;
+      color: #ffffff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-comprar-card:hover { background: #262a30; }
     .btn-mp {
       display: flex;
       align-items: center;
@@ -487,6 +499,11 @@
     .prod-card:hover {
       border-color: var(--gold);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    }
+    .prod-card-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .prod-clicavel {
       cursor: pointer;
@@ -804,7 +821,7 @@
         </div>
         <div class="topbar-right">
           <div class="date-box" id="dataBox"></div>
-          <button class="notif-btn" onclick="abrirAba('Loja')" title="Abrir carrinho na Loja">
+          <button class="notif-btn" id="btnCarrinhoTop" onclick="irParaCarrinho()" title="Abrir carrinho e finalizar compra">
             🛍️<span class="notif-badge" id="badgeCarrinho">0</span>
           </button>
           <button class="notif-btn admin-only hidden-role" id="btnAlertasTop" onclick="abrirAba('Financeiro')" title="Ver resumo financeiro">
@@ -864,7 +881,7 @@
               </div>
 
               <button type="button" class="btn-primary" id="btnIniciarCompra" onclick="iniciarFluxoCompra()">
-                🛒 Comprar Agora (Entrar na Conta)
+                🛒 Comprar Agora
               </button>
 
               <form id="formCheckout" class="form" style="display:none;margin-top:10px;">
@@ -1391,6 +1408,26 @@
 
     let ignorarProximoSnapshot = false;
 
+    function traduzirErroAuth(err) {
+      const code = err?.code || "";
+      if (code === "auth/operation-not-allowed") {
+        return "Login por e-mail/senha desativado no Firebase Console (Authentication > Sign-in method).";
+      }
+      if (code === "auth/user-not-found") {
+        return "Nenhuma conta encontrada com este e-mail. Clique em Criar Conta.";
+      }
+      if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
+        return "E-mail ou senha incorretos (ou conta ainda não criada). Se não tiver cadastro, clique em Criar Conta.";
+      }
+      if (code === "auth/invalid-email") {
+        return "Formato de e-mail inválido.";
+      }
+      if (code === "auth/email-already-in-use") {
+        return "Este e-mail já está cadastrado. Clique em Entrar com a senha da conta.";
+      }
+      return `Erro (${code || "auth"}): ${err?.message || "verifique o provedor de e-mail/senha no Firebase."}`;
+    }
+
     window.firebaseAuthService = {
       async loginGoogle() {
         try {
@@ -1404,7 +1441,7 @@
         } catch (err) {
           console.error("Erro no login Google:", err);
           if (typeof window.mostrarErroLogin === "function") {
-            window.mostrarErroLogin("Não foi possível concluir o login com Google: " + err.message);
+            window.mostrarErroLogin(traduzirErroAuth(err));
           }
         }
       },
@@ -1421,7 +1458,7 @@
         } catch (err) {
           console.error("Erro ao entrar:", err);
           if (typeof window.mostrarErroLogin === "function") {
-            window.mostrarErroLogin("E-mail ou senha inválidos. Se ainda não tem conta, clique em Criar Conta.");
+            window.mostrarErroLogin(traduzirErroAuth(err));
           }
         }
       },
@@ -1438,7 +1475,7 @@
         } catch (err) {
           console.error("Erro ao criar conta:", err);
           if (typeof window.mostrarErroLogin === "function") {
-            window.mostrarErroLogin("Não foi possível criar a conta: " + err.message);
+            window.mostrarErroLogin(traduzirErroAuth(err));
           }
         }
       },
@@ -1524,7 +1561,7 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v5";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v6";
     const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
@@ -1705,6 +1742,41 @@
       return link || LINK_MERCADO_PAGO_PADRAO;
     }
 
+    function irParaCarrinho() {
+      abrirAba("Loja");
+      if (carrinho.length > 0) {
+        if (usuarioLogado) {
+          document.getElementById("formCheckout").style.display = "flex";
+          atualizarInstrucaoPagamento();
+        } else {
+          document.getElementById("btnIniciarCompra").style.display = "block";
+        }
+      }
+      document.getElementById("carrinhoCardBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function comprarProdutoDireto(produtoId) {
+      const prod = state.produtos.find((p) => p.id === produtoId);
+      if (!prod || prod.estoque <= 0) {
+        showToast("Produto sem estoque disponível.");
+        return;
+      }
+      const existente = carrinho.find((c) => c.produtoId === produtoId);
+      const qtdAtual = existente ? existente.qtd : 0;
+      if (qtdAtual + 1 > prod.estoque) {
+        showToast("Quantidade máxima em estoque atingida para este produto.");
+        return;
+      }
+      if (existente) {
+        existente.qtd += 1;
+      } else {
+        carrinho.push({ produtoId: prod.id, nome: prod.nome, preco: prod.preco, comissao: prod.comissao, qtd: 1 });
+      }
+      renderizarTudo();
+      iniciarFluxoCompra();
+      document.getElementById("carrinhoCardBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     function sincronizar10ProdutosParaNuvem() {
       if (!exigirAdmin()) return;
       if (!confirm("Substituir os produtos atuais pelos 10 produtos da CARBOMEL na nuvem?")) return;
@@ -1829,12 +1901,15 @@
         statusTop.textContent = ehAdmin ? `👑 ADM • ${nomeExibicao}` : `👤 ${nomeExibicao}`;
         btnTop.textContent = "Sair";
 
-        btnIniciarCompra.style.display = "none";
         meusPedidosBox.style.display = "block";
 
-        if (abrirCheckoutAposLogin || carrinho.length > 0) {
+        if (carrinho.length > 0) {
+          btnIniciarCompra.style.display = "none";
           formCheckout.style.display = "flex";
           atualizarInstrucaoPagamento();
+        } else {
+          btnIniciarCompra.style.display = "block";
+          formCheckout.style.display = "none";
         }
         abrirCheckoutAposLogin = false;
 
@@ -2563,9 +2638,14 @@
               <div class="prod-meta">${escapeHtml(p.embalagem)} • Estoque: ${p.estoque} un</div>
               <div class="prod-preco">${fmtBRL(p.preco)}</div>
             </div>
-            <button class="btn btn-primary" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="adicionarAoCarrinho(${p.id})">
-              ${semEstoque ? "Esgotado" : "+ Adicionar ao Carrinho"}
-            </button>
+            <div class="prod-card-btns">
+              <button class="btn btn-primary" style="margin-top:0;" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;margin-top:0;'" : ""} onclick="adicionarAoCarrinho(${p.id})">
+                ${semEstoque ? "Esgotado" : "+ Adicionar ao Carrinho"}
+              </button>
+              <button class="btn-comprar-card" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="comprarProdutoDireto(${p.id})">
+                ⚡ Comprar Agora
+              </button>
+            </div>
           `;
           vitrine.appendChild(card);
         });
@@ -2590,9 +2670,14 @@
       badgeRef.textContent = selectAf.value ? `Afiliado: ${selectAf.value}` : "Venda direta";
 
       const lista = document.getElementById("listaCarrinho");
+      const btnIniciarCompra = document.getElementById("btnIniciarCompra");
+      const formCheckout = document.getElementById("formCheckout");
+
       if (carrinho.length === 0) {
         lista.innerHTML = `<p style="color:#6b7280;font-size:13px;">Carrinho vazio.</p>`;
         document.getElementById("totalCarrinho").textContent = fmtBRL(0);
+        btnIniciarCompra.style.display = "block";
+        formCheckout.style.display = "none";
         atualizarInstrucaoPagamento(0);
       } else {
         let total = 0;
@@ -2617,6 +2702,12 @@
         });
 
         document.getElementById("totalCarrinho").textContent = fmtBRL(total);
+        if (usuarioLogado) {
+          btnIniciarCompra.style.display = "none";
+          formCheckout.style.display = "flex";
+        } else {
+          btnIniciarCompra.style.display = "block";
+        }
         atualizarInstrucaoPagamento(total);
       }
 
