@@ -443,6 +443,23 @@
       margin-top: 6px;
     }
     .btn-primary:hover { background: var(--gold-dark); }
+    .btn-mp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #009ee3;
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      margin-top: 6px;
+      transition: 0.15s;
+    }
+    .btn-mp:hover { background: #0082bd; }
 
     .form { display: flex; flex-direction: column; gap: 11px; }
     .form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #374151; }
@@ -675,7 +692,7 @@
       padding: 10px 12px;
       font-size: 12px;
       color: #374151;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     canvas { width: 100%; height: 220px; display: block; }
@@ -804,7 +821,7 @@
         <div class="page-header">
           <div>
             <h1 id="pageTitle">🛍️ Loja / Comprar</h1>
-            <p id="pageSubtitle">Navegue à vontade pelos produtos e faça login apenas na hora de comprar.</p>
+            <p id="pageSubtitle">Clique na foto do produto para ver os detalhes ou adicione direto ao carrinho.</p>
           </div>
           <div class="header-actions admin-only hidden-role" id="headerAdminActions">
             <button class="btn btn-edit" onclick="prepararNovoProduto(); abrirAba('Produtos');">+ Cadastrar Produto</button>
@@ -869,6 +886,7 @@
                 </label>
                 <label>Forma de Pagamento
                   <select id="chkPagamento" onchange="atualizarInstrucaoPagamento()">
+                    <option value="Mercado Pago">Mercado Pago (Pix / Cartão / Saldo)</option>
                     <option value="Pix">Pix (Copia e Cola / QR)</option>
                     <option value="Cartão">Cartão (Crédito / Débito)</option>
                     <option value="Dinheiro">Dinheiro</option>
@@ -876,6 +894,9 @@
                   </select>
                 </label>
                 <div class="pay-box" id="instrucaoPagamento"></div>
+                <a class="btn-mp" id="btnLinkMercadoPagoCheckout" href="https://link.mercadopago.com.br/carbomel" target="_blank" rel="noopener noreferrer">
+                  💳 Pagar no Mercado Pago
+                </a>
                 <button type="submit" class="btn-primary">✅ Confirmar Pagamento e Finalizar Pedido</button>
               </form>
 
@@ -1275,6 +1296,9 @@
               <label>Slogan do Rodapé
                 <input type="text" id="cfgSlogan" placeholder="Slogan (opcional)" />
               </label>
+              <label>Link do Mercado Pago
+                <input type="url" id="cfgMercadoPago" placeholder="https://link.mercadopago.com.br/carbomel" />
+              </label>
               <label>Chave Pix para Checkout
                 <input type="text" id="cfgPix" placeholder="Chave Pix" />
               </label>
@@ -1500,7 +1524,8 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v4";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v5";
+    const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
@@ -1614,6 +1639,7 @@
       config: {
         empresa: "CARBOMEL | Mel Puro",
         slogan: "",
+        linkMercadoPago: LINK_MERCADO_PAGO_PADRAO,
         pix: "",
         comissaoPadrao: 15
       },
@@ -1631,6 +1657,10 @@
         ? parsed.produtos
         : produtosIniciaisCarbomel();
       const maiorProdId = produtos.reduce((m, p) => Math.max(m, Number(p.id) || 0), 10);
+      const cfgMesclada = { ...base.config, ...(parsed.config || {}) };
+      if (!cfgMesclada.linkMercadoPago) {
+        cfgMesclada.linkMercadoPago = LINK_MERCADO_PAGO_PADRAO;
+      }
       return {
         ...base,
         ...parsed,
@@ -1638,7 +1668,7 @@
         nextPedido: Number(parsed.nextPedido) || 1,
         nextProdId: Math.max(Number(parsed.nextProdId) || 1, maiorProdId + 1),
         nextFinId: Number(parsed.nextFinId) || 1,
-        config: { ...base.config, ...(parsed.config || {}) },
+        config: cfgMesclada,
         produtos,
         clientes: Array.isArray(parsed.clientes) ? parsed.clientes : [],
         afiliados: Array.isArray(parsed.afiliados) ? parsed.afiliados : [],
@@ -1669,6 +1699,11 @@
       registrarCliquePorQuery();
       renderizarTudo();
     };
+
+    function obterLinkMercadoPago() {
+      const link = (state.config && state.config.linkMercadoPago || "").trim();
+      return link || LINK_MERCADO_PAGO_PADRAO;
+    }
 
     function sincronizar10ProdutosParaNuvem() {
       if (!exigirAdmin()) return;
@@ -1724,6 +1759,7 @@
         return;
       }
       document.getElementById("formCheckout").style.display = "flex";
+      atualizarInstrucaoPagamento();
       document.getElementById("chkClienteNome").focus();
     }
 
@@ -1798,6 +1834,7 @@
 
         if (abrirCheckoutAposLogin || carrinho.length > 0) {
           formCheckout.style.display = "flex";
+          atualizarInstrucaoPagamento();
         }
         abrirCheckoutAposLogin = false;
 
@@ -1952,7 +1989,7 @@
       Financeiro: { titulo: "💰 Financeiro", subtitulo: "Adicione e exclua lançamentos financeiros." },
       Afiliados: { titulo: "👥 Afiliados", subtitulo: "Cadastre afiliados e acompanhe vendas e comissões reais." },
       Relatórios: { titulo: "📊 Relatórios", subtitulo: "Totais consolidados do sistema." },
-      Configurações: { titulo: "⚙️ Configurações", subtitulo: "Configure dados da marca, chave Pix e comissão padrão." },
+      Configurações: { titulo: "⚙️ Configurações", subtitulo: "Configure dados da marca, Mercado Pago, chave Pix e comissão padrão." },
       Suporte: { titulo: "🎧 Suporte", subtitulo: "Registre mensagens e observações." },
       Sair: { titulo: "🚪 Conta / Sair", subtitulo: "Gerencie sua conta de acesso." }
     };
@@ -1995,11 +2032,15 @@
     }
 
     function sincronizarCamposConfig() {
+      const mpLink = obterLinkMercadoPago();
       document.getElementById("cfgEmpresa").value = state.config.empresa || "";
       document.getElementById("cfgSlogan").value = state.config.slogan || "";
+      document.getElementById("cfgMercadoPago").value = mpLink;
       document.getElementById("cfgPix").value = state.config.pix || "";
       document.getElementById("cfgComissaoPadrao").value = String(state.config.comissaoPadrao || 15);
       document.getElementById("sidebarSlogan").textContent = state.config.slogan || "";
+      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
+      if (btnMp) btnMp.href = mpLink;
     }
 
     const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -2151,7 +2192,7 @@
             <div class="ml-condicao">Novo • Mel Puro CARBOMEL • Cód. #P${String(prod.id).padStart(3, "0")}</div>
             <h2 class="ml-titulo">${escapeHtml(prod.nome)}</h2>
             <div class="ml-preco">${fmtBRL(prod.preco)}</div>
-            <div class="ml-frete">✓ Produto original • Pronta entrega</div>
+            <div class="ml-frete">✓ Produto original • Pagamento via Mercado Pago</div>
 
             <div class="ml-info-lista">
               <div><strong>Embalagem:</strong> ${escapeHtml(prod.embalagem)}</div>
@@ -2588,7 +2629,7 @@
         } else {
           boxMeusPedidos.innerHTML = meus.map((m) => `
             <div style="padding:6px 0;border-bottom:1px solid #f3f4f6;">
-              <strong>${escapeHtml(m.pedido)}</strong> • ${fmtBRL(m.valor)} (${escapeHtml(m.pagamento || "Pix")})<br/>
+              <strong>${escapeHtml(m.pedido)}</strong> • ${fmtBRL(m.valor)} (${escapeHtml(m.pagamento || "Mercado Pago")})<br/>
               <small style="color:#6b7280;">${escapeHtml(m.dataHora)}</small>
             </div>
           `).join("");
@@ -2598,6 +2639,9 @@
 
     function atualizarInstrucaoPagamento(totalOverride) {
       const box = document.getElementById("instrucaoPagamento");
+      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
+      const mpLink = obterLinkMercadoPago();
+      if (btnMp) btnMp.href = mpLink;
       if (!box) return;
       const forma = document.getElementById("chkPagamento").value;
       const total = typeof totalOverride === "number"
@@ -2605,10 +2649,12 @@
         : carrinho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
       const chavePix = state.config.pix || "Não configurada";
 
-      if (forma === "Pix") {
-        box.innerHTML = `<strong>Pix:</strong> <code>${escapeHtml(chavePix)}</code> • Valor: <strong>${fmtBRL(total)}</strong>.`;
+      if (forma === "Mercado Pago") {
+        box.innerHTML = `<strong>Mercado Pago:</strong> Valor: <strong>${fmtBRL(total)}</strong>.<br/>Link: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>`;
+      } else if (forma === "Pix") {
+        box.innerHTML = `<strong>Pix:</strong> <code>${escapeHtml(chavePix)}</code> • Valor: <strong>${fmtBRL(total)}</strong>.<br/>Link Mercado Pago: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>`;
       } else if (forma === "Cartão") {
-        box.innerHTML = `<strong>Cartão:</strong> Valor de <strong>${fmtBRL(total)}</strong>.`;
+        box.innerHTML = `<strong>Cartão:</strong> Valor de <strong>${fmtBRL(total)}</strong> via Mercado Pago (<a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>).`;
       } else if (forma === "Dinheiro") {
         box.innerHTML = `<strong>Dinheiro:</strong> Valor de <strong>${fmtBRL(total)}</strong>.`;
       } else {
@@ -2889,7 +2935,7 @@
           <td><strong>${escapeHtml(c.pedido)}</strong></td>
           <td>${escapeHtml(c.dataHora)}</td>
           <td>${escapeHtml(c.clienteNome || "-")} (${escapeHtml(c.afiliadoNome)})</td>
-          <td>${escapeHtml(c.pagamento || "Pix")}</td>
+          <td>${escapeHtml(c.pagamento || "Mercado Pago")}</td>
           <td>${fmtBRL(c.valor)}</td>
           <td style="color:#166534;font-weight:700;">${fmtBRL(c.comissao)}</td>
           <td><button class="btn btn-del" onclick="excluirPedido(${idx})">✕</button></td>
@@ -2980,12 +3026,15 @@
       if (!exigirAdmin()) return;
       const empresa = document.getElementById("cfgEmpresa").value.trim();
       const slogan = document.getElementById("cfgSlogan").value.trim();
+      const linkMercadoPago = document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO;
       const pix = document.getElementById("cfgPix").value.trim();
       const comissaoPadrao = Number(document.getElementById("cfgComissaoPadrao").value);
 
-      state.config = { empresa, slogan, pix, comissaoPadrao };
+      state.config = { empresa, slogan, linkMercadoPago, pix, comissaoPadrao };
       document.getElementById("sidebarSlogan").textContent = slogan;
       document.getElementById("percentualComissao").value = String(comissaoPadrao);
+      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
+      if (btnMp) btnMp.href = linkMercadoPago;
       salvarEstado(state, true);
       atualizarInstrucaoPagamento();
       showToast("Configurações salvas!");
