@@ -27,7 +27,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); }
 
-    /* Modal de Login / Cadastro (só na hora da compra ou ao clicar em Entrar) */
+    /* Modal de Login / Cadastro */
     .login-screen {
       position: fixed;
       inset: 0;
@@ -470,8 +470,26 @@
       text-decoration: none;
       margin-top: 6px;
       transition: 0.15s;
+      border: none;
+      cursor: pointer;
     }
     .btn-mp:hover { background: #0082bd; }
+    .btn-mp:disabled { opacity: 0.65; cursor: wait; }
+    .btn-copiar-valor {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      background: #141619;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copiar-valor:hover { background: #2b303a; }
 
     .form { display: flex; flex-direction: column; gap: 11px; }
     .form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #374151; }
@@ -544,13 +562,9 @@
     .prod-preco { font-size: 19px; font-weight: 900; color: #111827; margin-top: 6px; }
     .prod-meta { font-size: 12px; color: var(--muted); line-height: 1.35; }
 
-    /* Página Individual do Produto estilo Mercado Livre */
-    .ml-detalhe-box {
-      display: none;
-    }
-    .ml-detalhe-box.active {
-      display: block;
-    }
+    /* Página Individual do Produto */
+    .ml-detalhe-box { display: none; }
+    .ml-detalhe-box.active { display: block; }
     .ml-top-bar {
       display: flex;
       justify-content: space-between;
@@ -746,7 +760,7 @@
   </style>
 </head>
 <body>
-  <!-- MODAL DE LOGIN / CADASTRO (ABERTO AO CLICAR EM COMPRAR OU ENTRAR) -->
+  <!-- MODAL DE LOGIN / CADASTRO -->
   <div class="login-screen hidden" id="loginScreen">
     <div class="login-card">
       <div class="login-logo">
@@ -860,7 +874,7 @@
                 <div class="vitrine-grid" id="vitrineProdutos"></div>
               </div>
 
-              <!-- PÁGINA INDIVIDUAL DO PRODUTO (ESTILO MERCADO LIVRE) -->
+              <!-- PÁGINA INDIVIDUAL DO PRODUTO -->
               <div class="card ml-detalhe-box" id="detalheProdutoBox">
                 <div class="ml-top-bar">
                   <button type="button" class="btn btn-copy" style="padding:8px 12px;" onclick="fecharDetalheProduto()">
@@ -911,9 +925,9 @@
                   </select>
                 </label>
                 <div class="pay-box" id="instrucaoPagamento"></div>
-                <a class="btn-mp" id="btnLinkMercadoPagoCheckout" href="https://link.mercadopago.com.br/carbomel" target="_blank" rel="noopener noreferrer">
+                <button type="button" class="btn-mp" id="btnLinkMercadoPagoCheckout" onclick="pagarComMercadoPago()">
                   💳 Pagar no Mercado Pago
-                </a>
+                </button>
                 <button type="submit" class="btn-primary">✅ Confirmar Pagamento e Finalizar Pedido</button>
               </form>
 
@@ -1313,7 +1327,10 @@
               <label>Slogan do Rodapé
                 <input type="text" id="cfgSlogan" placeholder="Slogan (opcional)" />
               </label>
-              <label>Link do Mercado Pago
+              <label>URL da API / Function Mercado Pago (para valor automático na tela)
+                <input type="url" id="cfgApiMercadoPago" placeholder="https://mel-nu-one.vercel.app/api/criarPreferenciaMP" />
+              </label>
+              <label>Link Fixo do Mercado Pago (contingência)
                 <input type="url" id="cfgMercadoPago" placeholder="https://link.mercadopago.com.br/carbomel" />
               </label>
               <label>Chave Pix para Checkout
@@ -1561,7 +1578,8 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v6";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v8";
+    const API_MERCADO_PAGO_PADRAO = "https://mel-nu-one.vercel.app/api/criarPreferenciaMP";
     const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
@@ -1676,6 +1694,7 @@
       config: {
         empresa: "CARBOMEL | Mel Puro",
         slogan: "",
+        apiMercadoPago: API_MERCADO_PAGO_PADRAO,
         linkMercadoPago: LINK_MERCADO_PAGO_PADRAO,
         pix: "",
         comissaoPadrao: 15
@@ -1695,6 +1714,9 @@
         : produtosIniciaisCarbomel();
       const maiorProdId = produtos.reduce((m, p) => Math.max(m, Number(p.id) || 0), 10);
       const cfgMesclada = { ...base.config, ...(parsed.config || {}) };
+      if (!cfgMesclada.apiMercadoPago) {
+        cfgMesclada.apiMercadoPago = API_MERCADO_PAGO_PADRAO;
+      }
       if (!cfgMesclada.linkMercadoPago) {
         cfgMesclada.linkMercadoPago = LINK_MERCADO_PAGO_PADRAO;
       }
@@ -1737,9 +1759,121 @@
       renderizarTudo();
     };
 
+    function obterApiMercadoPago() {
+      const api = ((state.config && state.config.apiMercadoPago) || "").trim();
+      return api || API_MERCADO_PAGO_PADRAO;
+    }
+
     function obterLinkMercadoPago() {
-      const link = (state.config && state.config.linkMercadoPago || "").trim();
+      const link = ((state.config && state.config.linkMercadoPago) || "").trim();
       return link || LINK_MERCADO_PAGO_PADRAO;
+    }
+
+    function obterTotalCarrinhoNumero() {
+      return carrinho.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.qtd || 0), 0);
+    }
+
+    function formatarValorParaColar(valor) {
+      return Number(valor || 0).toFixed(2).replace(".", ",");
+    }
+
+    async function copiarTextoAreaTransferencia(texto) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const tmp = document.createElement("textarea");
+        tmp.value = texto;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.focus();
+        tmp.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tmp);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function copiarValorExatoCarrinho() {
+      const total = obterTotalCarrinhoNumero();
+      const valorTexto = formatarValorParaColar(total);
+      const copiado = await copiarTextoAreaTransferencia(valorTexto);
+      if (copiado) {
+        showToast(`Valor R$ ${valorTexto} copiado! Cole (Ctrl+V ou Colar) na tela de pagamento.`);
+      } else {
+        showToast(`Valor exato: R$ ${valorTexto}`);
+      }
+      return valorTexto;
+    }
+
+    async function pagarComMercadoPago() {
+      if (carrinho.length === 0) {
+        showToast("Adicione pelo menos 1 produto ao carrinho primeiro.");
+        return;
+      }
+
+      const apiUrl = obterApiMercadoPago();
+      const mpLinkFixo = obterLinkMercadoPago();
+      const total = obterTotalCarrinhoNumero();
+      const valorTexto = formatarValorParaColar(total);
+      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
+
+      if (apiUrl) {
+        try {
+          if (btnMp) {
+            btnMp.disabled = true;
+            btnMp.textContent = "⏳ Gerando pagamento de " + fmtBRL(total) + "...";
+          }
+
+          const payload = {
+            items: carrinho.map((item) => ({
+              title: item.nome,
+              quantity: Number(item.qtd || 1),
+              unit_price: Number(item.preco || 0),
+              currency_id: "BRL"
+            })),
+            payer: {
+              name: (document.getElementById("chkClienteNome").value || "").trim(),
+              email: (usuarioLogado && usuarioLogado.email) || ""
+            },
+            back_url: window.location.href.split("?")[0].split("#")[0]
+          };
+
+          const resp = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await resp.json();
+          if (resp.ok && data && data.init_point) {
+            window.location.href = data.init_point;
+            return;
+          }
+          throw new Error((data && data.error) || "Falha ao gerar preferência.");
+        } catch (err) {
+          console.error("Erro ao gerar Checkout Pro:", err);
+          await copiarTextoAreaTransferencia(valorTexto);
+          showToast(`API indisponível. Valor ${valorTexto} copiado — abrindo link do Mercado Pago.`);
+          window.open(mpLinkFixo, "_blank", "noopener,noreferrer");
+        } finally {
+          if (btnMp) {
+            btnMp.disabled = false;
+            btnMp.textContent = "💳 Pagar no Mercado Pago";
+          }
+        }
+        return;
+      }
+
+      await copiarTextoAreaTransferencia(valorTexto);
+      showToast(`Valor ${valorTexto} copiado! Cole na tela do Mercado Pago.`);
+      window.open(mpLinkFixo, "_blank", "noopener,noreferrer");
     }
 
     function irParaCarrinho() {
@@ -2110,12 +2244,11 @@
       const mpLink = obterLinkMercadoPago();
       document.getElementById("cfgEmpresa").value = state.config.empresa || "";
       document.getElementById("cfgSlogan").value = state.config.slogan || "";
+      document.getElementById("cfgApiMercadoPago").value = obterApiMercadoPago();
       document.getElementById("cfgMercadoPago").value = mpLink;
       document.getElementById("cfgPix").value = state.config.pix || "";
       document.getElementById("cfgComissaoPadrao").value = String(state.config.comissaoPadrao || 15);
       document.getElementById("sidebarSlogan").textContent = state.config.slogan || "";
-      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
-      if (btnMp) btnMp.href = mpLink;
     }
 
     const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -2124,7 +2257,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2700);
+      setTimeout(() => el.classList.remove("show"), 3200);
     }
     window.showToast = showToast;
 
@@ -2730,26 +2863,52 @@
 
     function atualizarInstrucaoPagamento(totalOverride) {
       const box = document.getElementById("instrucaoPagamento");
-      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
       const mpLink = obterLinkMercadoPago();
-      if (btnMp) btnMp.href = mpLink;
+      const apiUrl = obterApiMercadoPago();
       if (!box) return;
       const forma = document.getElementById("chkPagamento").value;
       const total = typeof totalOverride === "number"
         ? totalOverride
-        : carrinho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+        : obterTotalCarrinhoNumero();
+      const valorColar = formatarValorParaColar(total);
       const chavePix = state.config.pix || "Não configurada";
 
+      const botaoCopiarHtml = `
+        <div style="margin-top:6px;">
+          <button type="button" class="btn-copiar-valor" onclick="copiarValorExatoCarrinho()">
+            📋 Copiar Valor Exato (${escapeHtml(valorColar)})
+          </button>
+        </div>
+      `;
+
       if (forma === "Mercado Pago") {
-        box.innerHTML = `<strong>Mercado Pago:</strong> Valor: <strong>${fmtBRL(total)}</strong>.<br/>Link: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>`;
+        if (apiUrl) {
+          box.innerHTML = `
+            <strong>Mercado Pago (Checkout Automático):</strong> Valor exato de <strong>${fmtBRL(total)}</strong> será enviado automaticamente para a tela do Mercado Pago ao clicar em <strong>Pagar no Mercado Pago</strong>.
+          `;
+        } else {
+          box.innerHTML = `
+            <strong>Mercado Pago:</strong> Valor exato: <strong>${fmtBRL(total)}</strong>.<br/>
+            Ao clicar em <strong>Pagar no Mercado Pago</strong>, o valor <strong>${escapeHtml(valorColar)}</strong> é copiado automaticamente para colar na tela de pagamento.<br/>
+            Link: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>
+            ${botaoCopiarHtml}
+          `;
+        }
       } else if (forma === "Pix") {
-        box.innerHTML = `<strong>Pix:</strong> <code>${escapeHtml(chavePix)}</code> • Valor: <strong>${fmtBRL(total)}</strong>.<br/>Link Mercado Pago: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>`;
+        box.innerHTML = `
+          <strong>Pix:</strong> <code>${escapeHtml(chavePix)}</code> • Valor: <strong>${fmtBRL(total)}</strong>.<br/>
+          Link Mercado Pago: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>
+          ${botaoCopiarHtml}
+        `;
       } else if (forma === "Cartão") {
-        box.innerHTML = `<strong>Cartão:</strong> Valor de <strong>${fmtBRL(total)}</strong> via Mercado Pago (<a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>).`;
+        box.innerHTML = `
+          <strong>Cartão:</strong> Valor exato de <strong>${fmtBRL(total)}</strong> via Mercado Pago.
+          ${botaoCopiarHtml}
+        `;
       } else if (forma === "Dinheiro") {
-        box.innerHTML = `<strong>Dinheiro:</strong> Valor de <strong>${fmtBRL(total)}</strong>.`;
+        box.innerHTML = `<strong>Dinheiro:</strong> Valor exato de <strong>${fmtBRL(total)}</strong>.`;
       } else {
-        box.innerHTML = `<strong>WhatsApp:</strong> Pedido de <strong>${fmtBRL(total)}</strong>.`;
+        box.innerHTML = `<strong>WhatsApp:</strong> Pedido de <strong>${fmtBRL(total)}</strong>.${botaoCopiarHtml}`;
       }
     }
 
@@ -3117,15 +3276,14 @@
       if (!exigirAdmin()) return;
       const empresa = document.getElementById("cfgEmpresa").value.trim();
       const slogan = document.getElementById("cfgSlogan").value.trim();
+      const apiMercadoPago = document.getElementById("cfgApiMercadoPago").value.trim() || API_MERCADO_PAGO_PADRAO;
       const linkMercadoPago = document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO;
       const pix = document.getElementById("cfgPix").value.trim();
       const comissaoPadrao = Number(document.getElementById("cfgComissaoPadrao").value);
 
-      state.config = { empresa, slogan, linkMercadoPago, pix, comissaoPadrao };
+      state.config = { empresa, slogan, apiMercadoPago, linkMercadoPago, pix, comissaoPadrao };
       document.getElementById("sidebarSlogan").textContent = slogan;
       document.getElementById("percentualComissao").value = String(comissaoPadrao);
-      const btnMp = document.getElementById("btnLinkMercadoPagoCheckout");
-      if (btnMp) btnMp.href = linkMercadoPago;
       salvarEstado(state, true);
       atualizarInstrucaoPagamento();
       showToast("Configurações salvas!");
