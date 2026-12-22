@@ -755,7 +755,7 @@
       <div class="login-logo">
         <img src="./logo.png" alt="Logo CARBOMEL Mel Puro" />
       </div>
-      <div class="login-title">CARBOMEL</div>
+      <div class="login-title" id="loginMarcaTitulo">CARBOMEL</div>
       <div class="login-sub" id="loginModalSub">ENTRE COM SUA CONTA GOOGLE</div>
 
       <div class="login-hint" id="loginHintText">
@@ -783,7 +783,7 @@
             <img src="./logo.png" alt="Logo CARBOMEL Mel Puro" />
           </div>
           <div>
-            <div class="brand-title">CARBOMEL</div>
+            <div class="brand-title" id="sidebarMarcaTitulo">CARBOMEL</div>
             <div class="brand-sub">MEL PURO</div>
           </div>
         </div>
@@ -805,7 +805,7 @@
 
       <div class="sidebar-footer">
         <p class="slogan" id="sidebarSlogan"></p>
-        <small>CARBOMEL - Mel Puro<br/>Loja &amp; Gestão</small>
+        <small id="sidebarRodapeEmpresa">CARBOMEL - Mel Puro<br/>Loja &amp; Gestão</small>
       </div>
     </aside>
 
@@ -813,7 +813,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="hamburger" onclick="toggleSidebar()">☰</button>
-          <strong>CARBOMEL</strong>
+          <strong id="topbarMarca">CARBOMEL</strong>
           <span class="divider">|</span>
           <span>Mel Puro</span>
         </div>
@@ -898,14 +898,14 @@
                   </label>
                 </div>
                 <label>Rua, Número e Bairro *
-                  <input type="text" id="chkClienteEndereco" placeholder="Ex.: Rua das Flores, 120 - Pirajá" required />
+                  <input type="text" id="chkClienteEndereco" placeholder="Ex.: Rua das Flores, 120 - Centro" required />
                 </label>
                 <div class="form-row-2">
                   <label>Complemento / Referência
                     <input type="text" id="chkClienteComplemento" placeholder="Apto, bloco, ponto de ref." />
                   </label>
                   <label>Cidade *
-                    <input type="text" id="chkClienteCidade" placeholder="Ex.: Salvador" required />
+                    <input type="text" id="chkClienteCidade" placeholder="Cidade do cliente" required />
                   </label>
                 </div>
                 <div class="form-row-2">
@@ -1098,8 +1098,8 @@
             </div>
           </div>
           <div class="card">
-            <h2>Resumo Operacional — CARBOMEL | Mel Puro</h2>
-            <p style="margin-top:8px;color:#4b5563;font-size:14px;">
+            <h2>Resumo Operacional — <span id="dashNomeEmpresa">CARBOMEL | Mel Puro</span></h2>
+            <p style="margin-top:8px;color:#4b5563;font-size:14px;" id="dashResumoEmpresa">
               Gerencie produtos, estoque, clientes, afiliados e pedidos com acesso restrito ao administrador.
             </p>
           </div>
@@ -1331,12 +1331,39 @@
         </div>
 
         <div class="view-section admin-only hidden-role" id="view-Configurações">
-          <div class="card" style="max-width:560px;">
-            <h2>⚙️ Configurações do Sistema</h2>
-            <form id="formConfig" class="form" style="margin-top:12px;">
-              <label>Nome da Empresa
-                <input type="text" id="cfgEmpresa" placeholder="Nome da empresa" />
+          <div class="card" style="max-width:640px;">
+            <h2>⚙️ Configurações e Cadastro da Empresa CARBOMEL</h2>
+            <p style="color:#6b7280;font-size:13px;margin-top:4px;">
+              Os dados preenchidos aqui saem automaticamente na etiqueta de impressão (remetente), no cabeçalho e nos avisos do sistema.
+            </p>
+            <form id="formConfig" class="form" style="margin-top:14px;">
+              <div class="form-row-2">
+                <label>Nome da Empresa *
+                  <input type="text" id="cfgEmpresa" placeholder="CARBOMEL | Mel Puro" required />
+                </label>
+                <label>CNPJ / Documento
+                  <input type="text" id="cfgCnpj" placeholder="00.000.000/0001-00" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>Telefone / WhatsApp da Empresa
+                  <input type="text" id="cfgTelefoneEmpresa" placeholder="(00) 90000-0000" />
+                </label>
+                <label>CEP da Empresa
+                  <input type="text" id="cfgCepEmpresa" placeholder="00000-000" maxlength="9" />
+                </label>
+              </div>
+              <label>Endereço / Rua / Número / Bairro (Remetente)
+                <input type="text" id="cfgEnderecoEmpresa" placeholder="Rua, número, bairro ou sede da empresa" />
               </label>
+              <div class="form-row-2">
+                <label>Cidade da Empresa *
+                  <input type="text" id="cfgCidadeEmpresa" placeholder="Ex.: Feira de Santana, Vitória da Conquista..." />
+                </label>
+                <label>UF (Estado) da Empresa *
+                  <input type="text" id="cfgUfEmpresa" placeholder="Ex.: BA, SP, MG" maxlength="2" />
+                </label>
+              </div>
               <label>Slogan do Rodapé
                 <input type="text" id="cfgSlogan" placeholder="Slogan (opcional)" />
               </label>
@@ -1356,7 +1383,7 @@
                   <option value="20">20%</option>
                 </select>
               </label>
-              <button type="submit" class="btn-primary">Salvar Configurações</button>
+              <button type="submit" class="btn-primary">💾 Salvar Cadastro da Empresa e Configurações</button>
             </form>
           </div>
         </div>
@@ -1435,7 +1462,6 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const googleProvider = new GoogleAuthProvider();
     const db = getFirestore(app);
     const estadoDocRef = doc(db, "sistema_mel", "estado_principal");
     const suporteColRef = collection(db, "sistema_mel_suporte");
@@ -1557,12 +1583,11 @@
   </script>
 
   <script>
-    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v8";
+    const STORAGE_KEY = "carbomel_catalogo_10_produtos_v9";
     const GOOGLE_LEMBRETE_KEY = "carbomel_google_lembrado";
     const REF_SESSION_KEY = "carbomel_ref_travada";
     const API_MERCADO_PAGO_PADRAO = "https://mel-nu-one.vercel.app/api/criarPreferenciaMP";
     const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
-    const UF_BASE_LOJA = "BA";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
@@ -1585,6 +1610,12 @@
       nextFinId: 1,
       config: {
         empresa: "CARBOMEL | Mel Puro",
+        cnpj: "",
+        telefoneEmpresa: "",
+        enderecoEmpresa: "",
+        cepEmpresa: "",
+        cidadeEmpresa: "",
+        ufEmpresa: "",
         slogan: "",
         apiMercadoPago: API_MERCADO_PAGO_PADRAO,
         linkMercadoPago: LINK_MERCADO_PAGO_PADRAO,
@@ -1646,9 +1677,44 @@
 
     const obterApiMercadoPago = () => ((state.config && state.config.apiMercadoPago) || "").trim() || API_MERCADO_PAGO_PADRAO;
     const obterLinkMercadoPago = () => ((state.config && state.config.linkMercadoPago) || "").trim() || LINK_MERCADO_PAGO_PADRAO;
+    const obterUfEmpresa = () => ((state.config && state.config.ufEmpresa) || "").trim().toUpperCase();
+    const obterCidadeUfEmpresa = () => {
+      const cfg = state.config || {};
+      const cidade = (cfg.cidadeEmpresa || "").trim();
+      const uf = (cfg.ufEmpresa || "").trim().toUpperCase();
+      return [cidade, uf].filter(Boolean).join(" - ");
+    };
     const obterTotalCarrinhoNumero = () => carrinho.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.qtd || 0), 0);
     const formatarValorParaColar = (valor) => Number(valor || 0).toFixed(2).replace(".", ",");
     const chavePerfilLocal = (uid) => `carbomel_perfil_${uid}`;
+
+    function aplicarDadosEmpresaNaInterface() {
+      const cfg = state.config || {};
+      const nomeEmpresa = (cfg.empresa || "CARBOMEL | Mel Puro").trim();
+      const marcaCurta = nomeEmpresa.split("|")[0].trim() || "CARBOMEL";
+      const cidadeUf = obterCidadeUfEmpresa();
+
+      document.title = `${nomeEmpresa} — Loja e Gestão`;
+      const loginTitulo = document.getElementById("loginMarcaTitulo");
+      const sideTitulo = document.getElementById("sidebarMarcaTitulo");
+      const topMarca = document.getElementById("topbarMarca");
+      const sideRodape = document.getElementById("sidebarRodapeEmpresa");
+      const dashNome = document.getElementById("dashNomeEmpresa");
+      const dashResumo = document.getElementById("dashResumoEmpresa");
+
+      if (loginTitulo) loginTitulo.textContent = marcaCurta;
+      if (sideTitulo) sideTitulo.textContent = marcaCurta;
+      if (topMarca) topMarca.textContent = marcaCurta;
+      if (sideRodape) {
+        sideRodape.innerHTML = `${escapeHtml(nomeEmpresa)}${cidadeUf ? `<br/>${escapeHtml(cidadeUf)}` : ""}`;
+      }
+      if (dashNome) dashNome.textContent = nomeEmpresa;
+      if (dashResumo) {
+        dashResumo.textContent = cidadeUf
+          ? `Sede cadastrada: ${cidadeUf} • Gerencie produtos, estoque, clientes, afiliados e pedidos.`
+          : "Configure o endereço, cidade e UF da empresa em Configurações para sair na etiqueta de impressão.";
+      }
+    }
 
     function obterLembreteGoogle() {
       try {
@@ -1749,14 +1815,15 @@
       const tipo = document.getElementById("chkTipoEnvio")?.value || "";
       const box = document.getElementById("avisoInterestadual");
       if (!box) return;
-      const foraDoEstado = (uf && uf !== UF_BASE_LOJA) || tipo === "Envio interestadual";
+      const ufEmpresa = obterUfEmpresa();
+      const foraDoEstado = (uf && ufEmpresa && uf !== ufEmpresa) || tipo === "Envio interestadual";
       if (!foraDoEstado) {
         box.style.display = "none";
         box.innerHTML = "";
         return;
       }
       box.style.display = "block";
-      box.innerHTML = `<strong>Pedido fora do estado (${escapeHtml(uf || "UF")}):</strong> confirme o frete por Correios ou transportadora antes do despacho.`;
+      box.innerHTML = `<strong>Pedido fora do estado (${escapeHtml(uf || "UF")} vs ${escapeHtml(ufEmpresa)}):</strong> confirme o frete por Correios ou transportadora antes do despacho.`;
     }
 
     async function copiarTextoAreaTransferencia(texto) {
@@ -2067,7 +2134,7 @@
       Financeiro: { titulo: "💰 Financeiro", subtitulo: "Adicione e exclua lançamentos financeiros." },
       Afiliados: { titulo: "👥 Afiliados", subtitulo: "Cadastre afiliados e acompanhe vendas e comissões reais." },
       Relatórios: { titulo: "📊 Relatórios", subtitulo: "Totais consolidados do sistema." },
-      Configurações: { titulo: "⚙️ Configurações", subtitulo: "Configure dados da marca, Mercado Pago, chave Pix e comissão padrão." },
+      Configurações: { titulo: "⚙️ Configurações", subtitulo: "Cadastro da empresa CARBOMEL, etiqueta, Mercado Pago, Pix e comissão." },
       Suporte: { titulo: "🎧 Suporte", subtitulo: "Registre mensagens e observações." },
       Sair: { titulo: "🚪 Conta / Sair", subtitulo: "Gerencie sua conta Google." }
     };
@@ -2085,6 +2152,7 @@
     function salvarEstado(s = state, sincronizarNuvem = true) {
       state = normalizarEstado(s);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      aplicarDadosEmpresaNaInterface();
       if (sincronizarNuvem && ehAdmin && window.firestoreSync?.salvarEstadoNuvem) {
         window.firestoreSync.salvarEstadoNuvem(state);
       }
@@ -2105,14 +2173,21 @@
     }
 
     function sincronizarCamposConfig() {
-      const mpLink = obterLinkMercadoPago();
-      document.getElementById("cfgEmpresa").value = state.config.empresa || "";
-      document.getElementById("cfgSlogan").value = state.config.slogan || "";
+      const cfg = state.config || {};
+      document.getElementById("cfgEmpresa").value = cfg.empresa || "";
+      document.getElementById("cfgCnpj").value = cfg.cnpj || "";
+      document.getElementById("cfgTelefoneEmpresa").value = cfg.telefoneEmpresa || "";
+      document.getElementById("cfgCepEmpresa").value = cfg.cepEmpresa || "";
+      document.getElementById("cfgEnderecoEmpresa").value = cfg.enderecoEmpresa || "";
+      document.getElementById("cfgCidadeEmpresa").value = cfg.cidadeEmpresa || "";
+      document.getElementById("cfgUfEmpresa").value = cfg.ufEmpresa || "";
+      document.getElementById("cfgSlogan").value = cfg.slogan || "";
       document.getElementById("cfgApiMercadoPago").value = obterApiMercadoPago();
-      document.getElementById("cfgMercadoPago").value = mpLink;
-      document.getElementById("cfgPix").value = state.config.pix || "";
-      document.getElementById("cfgComissaoPadrao").value = String(state.config.comissaoPadrao || 15);
-      document.getElementById("sidebarSlogan").textContent = state.config.slogan || "";
+      document.getElementById("cfgMercadoPago").value = obterLinkMercadoPago();
+      document.getElementById("cfgPix").value = cfg.pix || "";
+      document.getElementById("cfgComissaoPadrao").value = String(cfg.comissaoPadrao || 15);
+      document.getElementById("sidebarSlogan").textContent = cfg.slogan || "";
+      aplicarDadosEmpresaNaInterface();
     }
 
     const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -2202,7 +2277,7 @@
         <div class="ml-grid">
           <div class="ml-galeria">${galeriaHtml}</div>
           <div class="ml-painel-compra">
-            <div class="ml-condicao">Novo • Mel Puro CARBOMEL • Cód. #P${String(prod.id).padStart(3, "0")}</div>
+            <div class="ml-condicao">Novo • ${escapeHtml(state.config.empresa || "CARBOMEL | Mel Puro")} • Cód. #P${String(prod.id).padStart(3, "0")}</div>
             <h2 class="ml-titulo">${escapeHtml(prod.nome)}</h2>
             <div class="ml-preco">${fmtBRL(prod.preco)}</div>
             <div class="ml-frete">✓ Produto original • Pagamento via Mercado Pago</div>
@@ -2734,8 +2809,9 @@
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#6b7280;padding:18px;">Nenhum pedido realizado.</td></tr>`;
         return;
       }
+      const ufEmpresa = obterUfEmpresa();
       state.conversoes.forEach((c, idx) => {
-        const ehFora = (c.uf && c.uf.toUpperCase() !== UF_BASE_LOJA) || c.tipoEnvio === "Envio interestadual";
+        const ehFora = (c.uf && ufEmpresa && c.uf.toUpperCase() !== ufEmpresa) || c.tipoEnvio === "Envio interestadual";
         const seloEnvio = ehFora ? `<span class="badge badge-pendente">Interestadual ${escapeHtml(c.uf || "")}</span>` : `<span class="badge badge-ativo">${escapeHtml(c.tipoEnvio || "Entrega local")}</span>`;
         const podeAprovar = c.statusComissao === "Pendente" && Number(c.comissao || 0) > 0;
         const tr = document.createElement("tr");
@@ -2761,17 +2837,40 @@
       if (!exigirAdmin()) return;
       const p = state.conversoes[idx];
       if (!p) return;
-      const remetenteNome = (state.config && state.config.empresa) || "CARBOMEL | Mel Puro";
+      const cfg = state.config || {};
+      const remetenteNome = (cfg.empresa || "CARBOMEL | Mel Puro").trim();
+      const remetenteCnpj = (cfg.cnpj || "").trim();
+      const remetenteFone = (cfg.telefoneEmpresa || "").trim();
+      const remetenteEndereco = (cfg.enderecoEmpresa || "").trim();
+      const remetenteCep = (cfg.cepEmpresa || "").trim();
+      const remetenteCidadeUf = obterCidadeUfEmpresa();
+      const remetenteLinhaEndereco = [remetenteEndereco, remetenteCep ? `CEP ${remetenteCep}` : ""].filter(Boolean).join(" - ");
+      const remetenteLinhaContato = [remetenteCnpj ? `CNPJ: ${remetenteCnpj}` : "", remetenteFone ? `Tel: ${remetenteFone}` : ""].filter(Boolean).join(" • ");
+
       const win = window.open("", "_blank", "width=460,height=640");
       if (!win) return showToast("Pop-up bloqueado! Permita pop-ups para imprimir.");
       win.document.write(`
         <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><title>Etiqueta ${escapeHtml(p.pedido)}</title>
-        <style>@page{size:100mm 150mm;margin:5mm;}*{box-sizing:border-box;font-family:Arial,sans-serif;}body{margin:0;padding:10px;}.etiqueta{border:2px solid #000;border-radius:6px;padding:12px;}.topo{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px;}.marca{font-size:18px;font-weight:900;}.pedido{font-size:14px;font-weight:800;background:#000;color:#fff;padding:4px 8px;border-radius:4px;}.bloco{border:1px solid #000;border-radius:4px;padding:10px;margin-bottom:10px;}.titulo-bloco{font-size:11px;font-weight:900;color:#333;margin-bottom:5px;}.nome-dest{font-size:16px;font-weight:900;margin-bottom:4px;}.texto{font-size:13px;line-height:1.4;}.cep{font-size:15px;font-weight:900;margin-top:6px;}.rodape{font-size:11px;display:flex;justify-content:space-between;border-top:1px dashed #000;padding-top:8px;}@media print{.no-print{display:none;}}</style></head>
+        <style>@page{size:100mm 150mm;margin:5mm;}*{box-sizing:border-box;font-family:Arial,sans-serif;}body{margin:0;padding:10px;}.etiqueta{border:2px solid #000;border-radius:6px;padding:12px;}.topo{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px;}.marca{font-size:16px;font-weight:900;}.pedido{font-size:13px;font-weight:800;background:#000;color:#fff;padding:4px 8px;border-radius:4px;white-space:nowrap;}.bloco{border:1px solid #000;border-radius:4px;padding:10px;margin-bottom:10px;}.titulo-bloco{font-size:11px;font-weight:900;color:#333;margin-bottom:5px;}.nome-dest{font-size:16px;font-weight:900;margin-bottom:4px;}.texto{font-size:13px;line-height:1.4;}.cep{font-size:15px;font-weight:900;margin-top:6px;}.rodape{font-size:11px;display:flex;justify-content:space-between;border-top:1px dashed #000;padding-top:8px;}@media print{.no-print{display:none;}}</style></head>
         <body>
           <div class="etiqueta">
             <div class="topo"><div class="marca">${escapeHtml(remetenteNome)}</div><div class="pedido">PEDIDO ${escapeHtml(p.pedido)}</div></div>
-            <div class="bloco"><div class="titulo-bloco">DESTINATÁRIO</div><div class="nome-dest">${escapeHtml(p.clienteNome || "-")}</div><div class="texto">${escapeHtml(p.enderecoEntrega || p.clienteCidade || "-")}</div>${p.uf ? `<div class="texto"><strong>UF:</strong> ${escapeHtml(p.uf)}</div>` : ""}<div class="texto"><strong>Tel:</strong> ${escapeHtml(p.clienteFone || "-")}</div><div class="cep">CEP: ${escapeHtml(p.cep || "-")}</div></div>
-            <div class="bloco"><div class="titulo-bloco">REMETENTE</div><div class="texto"><strong>${escapeHtml(remetenteNome)}</strong></div><div class="texto">Salvador - BA</div></div>
+            <div class="bloco">
+              <div class="titulo-bloco">DESTINATÁRIO</div>
+              <div class="nome-dest">${escapeHtml(p.clienteNome || "-")}</div>
+              <div class="texto">${escapeHtml(p.enderecoEntrega || p.clienteCidade || "-")}</div>
+              ${p.uf ? `<div class="texto"><strong>UF:</strong> ${escapeHtml(p.uf)}</div>` : ""}
+              <div class="texto"><strong>Tel:</strong> ${escapeHtml(p.clienteFone || "-")}</div>
+              <div class="cep">CEP: ${escapeHtml(p.cep || "-")}</div>
+            </div>
+            <div class="bloco">
+              <div class="titulo-bloco">REMETENTE</div>
+              <div class="texto"><strong>${escapeHtml(remetenteNome)}</strong></div>
+              ${remetenteLinhaEndereco ? `<div class="texto">${escapeHtml(remetenteLinhaEndereco)}</div>` : ""}
+              ${remetenteCidadeUf ? `<div class="texto">${escapeHtml(remetenteCidadeUf)}</div>` : ""}
+              ${remetenteLinhaContato ? `<div class="texto">${escapeHtml(remetenteLinhaContato)}</div>` : ""}
+              ${!remetenteLinhaEndereco && !remetenteCidadeUf ? `<div class="texto" style="color:#555;">Preencha o endereço da empresa em Configurações.</div>` : ""}
+            </div>
             <div class="rodape"><span><strong>Envio:</strong> ${escapeHtml(p.tipoEnvio || "Entrega local")}</span><span><strong>Data:</strong> ${escapeHtml(p.dataHora)}</span></div>
           </div>
           <div class="no-print" style="margin-top:14px;text-align:center;"><button onclick="window.print()" style="background:#f5b700;border:none;padding:10px 18px;font-weight:800;border-radius:6px;cursor:pointer;">🖨️ Imprimir Etiqueta</button></div>
@@ -2844,7 +2943,13 @@
       e.preventDefault();
       if (!exigirAdmin()) return;
       state.config = {
-        empresa: document.getElementById("cfgEmpresa").value.trim(),
+        empresa: document.getElementById("cfgEmpresa").value.trim() || "CARBOMEL | Mel Puro",
+        cnpj: document.getElementById("cfgCnpj").value.trim(),
+        telefoneEmpresa: document.getElementById("cfgTelefoneEmpresa").value.trim(),
+        cepEmpresa: document.getElementById("cfgCepEmpresa").value.trim(),
+        enderecoEmpresa: document.getElementById("cfgEnderecoEmpresa").value.trim(),
+        cidadeEmpresa: document.getElementById("cfgCidadeEmpresa").value.trim(),
+        ufEmpresa: document.getElementById("cfgUfEmpresa").value.trim().toUpperCase(),
         slogan: document.getElementById("cfgSlogan").value.trim(),
         apiMercadoPago: document.getElementById("cfgApiMercadoPago").value.trim() || API_MERCADO_PAGO_PADRAO,
         linkMercadoPago: document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO,
@@ -2853,8 +2958,10 @@
       };
       document.getElementById("sidebarSlogan").textContent = state.config.slogan || "";
       salvarEstado(state, true);
+      atualizarAvisoInterestadual();
       atualizarInstrucaoPagamento();
-      showToast("Configurações salvas!");
+      renderizarTudo();
+      showToast("Cadastro da empresa e configurações salvos!");
     });
 
     document.getElementById("formSuporte")?.addEventListener("submit", (e) => {
@@ -2893,6 +3000,7 @@
     const escapeJs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 
     function renderizarTudo() {
+      aplicarDadosEmpresaNaInterface();
       renderizarKpis();
       renderizarVitrineECarrinho();
       if (ehAdmin) {
