@@ -714,6 +714,15 @@
       color: #374151;
       line-height: 1.5;
     }
+    .lock-note {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #991b1b;
+    }
+    .lock-note.unlocked {
+      color: #166534;
+    }
 
     canvas { width: 100%; height: 220px; display: block; }
 
@@ -1369,6 +1378,7 @@
               </label>
               <label>URL da API / Function Mercado Pago (para valor automático na tela)
                 <input type="url" id="cfgApiMercadoPago" placeholder="https://mel-nu-one.vercel.app/api/criarPreferenciaMP" />
+                <span class="lock-note" id="lockNoteMercadoPago">🔒 Travado: apenas tiagofagundessantana@gmail.com pode alterar.</span>
               </label>
               <label>Link Fixo do Mercado Pago (contingência)
                 <input type="url" id="cfgMercadoPago" placeholder="https://link.mercadopago.com.br/carbomel" />
@@ -1588,6 +1598,7 @@
     const REF_SESSION_KEY = "carbomel_ref_travada";
     const API_MERCADO_PAGO_PADRAO = "https://mel-nu-one.vercel.app/api/criarPreferenciaMP";
     const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
+    const MASTER_MP_EMAIL = "tiagofagundessantana@gmail.com";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
@@ -1664,11 +1675,19 @@
     let produtoEmEdicaoId = null;
     let usuarioLogado = null;
     let ehAdmin = false;
+    let podeEditarMercadoPago = false;
     let abrirCheckoutAposLogin = false;
 
     window.obterEstadoAtual = () => state;
     window.aplicarEstadoRemoto = (dadosRemotos) => {
-      state = normalizarEstado(dadosRemotos);
+      const apiLocal = obterApiMercadoPago();
+      const linkLocal = obterLinkMercadoPago();
+      const normalizado = normalizarEstado(dadosRemotos);
+      if (!podeEditarMercadoPago) {
+        normalizado.config.apiMercadoPago = apiLocal;
+        normalizado.config.linkMercadoPago = linkLocal;
+      }
+      state = normalizado;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       sincronizarCamposConfig();
       registrarCliquePorQuery();
@@ -1687,6 +1706,31 @@
     const obterTotalCarrinhoNumero = () => carrinho.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.qtd || 0), 0);
     const formatarValorParaColar = (valor) => Number(valor || 0).toFixed(2).replace(".", ",");
     const chavePerfilLocal = (uid) => `carbomel_perfil_${uid}`;
+
+    function aplicarTravaCamposMercadoPago() {
+      const inputApi = document.getElementById("cfgApiMercadoPago");
+      const inputLink = document.getElementById("cfgMercadoPago");
+      const nota = document.getElementById("lockNoteMercadoPago");
+      const bloqueado = !podeEditarMercadoPago;
+
+      [inputApi, inputLink].forEach((el) => {
+        if (!el) return;
+        el.readOnly = bloqueado;
+        el.disabled = bloqueado;
+        el.style.background = bloqueado ? "#f3f4f6" : "#ffffff";
+        el.style.cursor = bloqueado ? "not-allowed" : "text";
+        el.title = bloqueado
+          ? `Bloqueado: apenas ${MASTER_MP_EMAIL} pode alterar.`
+          : "Liberado para edição na conta master";
+      });
+
+      if (nota) {
+        nota.textContent = bloqueado
+          ? `🔒 Travado: apenas ${MASTER_MP_EMAIL} pode alterar.`
+          : `🔓 Liberado para edição (${MASTER_MP_EMAIL}).`;
+        nota.classList.toggle("unlocked", !bloqueado);
+      }
+    }
 
     function aplicarDadosEmpresaNaInterface() {
       const cfg = state.config || {};
@@ -1981,6 +2025,8 @@
     function sairContaUsuario() {
       window.firebaseAuthService?.logoutUsuario();
       ehAdmin = false;
+      podeEditarMercadoPago = false;
+      aplicarTravaCamposMercadoPago();
       abrirAba("Loja");
     }
 
@@ -1992,6 +2038,9 @@
     window.atualizarSessaoUsuario = (user, isAdmin) => {
       usuarioLogado = user || null;
       ehAdmin = Boolean(user && isAdmin);
+      const emailAtual = (user?.email || "").trim().toLowerCase();
+      podeEditarMercadoPago = Boolean(user && emailAtual === MASTER_MP_EMAIL);
+      aplicarTravaCamposMercadoPago();
 
       document.querySelectorAll(".admin-only").forEach((el) => {
         el.classList.toggle("hidden-role", !ehAdmin);
@@ -2188,6 +2237,7 @@
       document.getElementById("cfgComissaoPadrao").value = String(cfg.comissaoPadrao || 15);
       document.getElementById("sidebarSlogan").textContent = cfg.slogan || "";
       aplicarDadosEmpresaNaInterface();
+      aplicarTravaCamposMercadoPago();
     }
 
     const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -2942,6 +2992,8 @@
     document.getElementById("formConfig")?.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!exigirAdmin()) return;
+      const apiAtual = obterApiMercadoPago();
+      const linkAtual = obterLinkMercadoPago();
       state.config = {
         empresa: document.getElementById("cfgEmpresa").value.trim() || "CARBOMEL | Mel Puro",
         cnpj: document.getElementById("cfgCnpj").value.trim(),
@@ -2951,8 +3003,12 @@
         cidadeEmpresa: document.getElementById("cfgCidadeEmpresa").value.trim(),
         ufEmpresa: document.getElementById("cfgUfEmpresa").value.trim().toUpperCase(),
         slogan: document.getElementById("cfgSlogan").value.trim(),
-        apiMercadoPago: document.getElementById("cfgApiMercadoPago").value.trim() || API_MERCADO_PAGO_PADRAO,
-        linkMercadoPago: document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO,
+        apiMercadoPago: podeEditarMercadoPago
+          ? (document.getElementById("cfgApiMercadoPago").value.trim() || API_MERCADO_PAGO_PADRAO)
+          : apiAtual,
+        linkMercadoPago: podeEditarMercadoPago
+          ? (document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO)
+          : linkAtual,
         pix: document.getElementById("cfgPix").value.trim(),
         comissaoPadrao: Number(document.getElementById("cfgComissaoPadrao").value)
       };
@@ -2961,7 +3017,7 @@
       atualizarAvisoInterestadual();
       atualizarInstrucaoPagamento();
       renderizarTudo();
-      showToast("Cadastro da empresa e configurações salvos!");
+      showToast(podeEditarMercadoPago ? "Configurações e links salvos!" : "Cadastro da empresa salvo (links Mercado Pago mantidos travados).");
     });
 
     document.getElementById("formSuporte")?.addEventListener("submit", (e) => {
@@ -3001,6 +3057,7 @@
 
     function renderizarTudo() {
       aplicarDadosEmpresaNaInterface();
+      aplicarTravaCamposMercadoPago();
       renderizarKpis();
       renderizarVitrineECarrinho();
       if (ehAdmin) {
