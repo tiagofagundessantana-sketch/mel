@@ -27,7 +27,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); }
 
-    /* Modal de Login / Cadastro */
+    /* Modal de Login Google */
     .login-screen {
       position: fixed;
       inset: 0;
@@ -68,38 +68,25 @@
       display: block;
     }
     .login-title { font-size: 20px; font-weight: 900; color: var(--gold); letter-spacing: 0.6px; }
-    .login-sub { font-size: 12px; color: #fde68a; font-weight: 700; letter-spacing: 0.8px; margin-top: 2px; margin-bottom: 14px; }
-    .login-form { display: flex; flex-direction: column; gap: 11px; text-align: left; }
-    .login-form label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: #e5e7eb; }
-    .login-form input {
+    .login-sub { font-size: 12px; color: #fde68a; font-weight: 700; letter-spacing: 0.8px; margin-top: 2px; margin-bottom: 12px; }
+    .login-hint {
+      font-size: 12px;
+      color: #d1d5db;
       background: #111316;
-      color: #fff;
-      border: 1px solid #323844;
+      border: 1px solid #2b303a;
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 12px;
     }
-    .login-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-    .btn-secundario-escuro {
-      background: #262b34;
-      color: #f9fafb;
-      border: 1px solid #3c4352;
-      border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-secundario-escuro:hover { background: #313743; }
     .btn-google-modal {
       width: 100%;
-      margin-top: 10px;
       background: #ffffff;
       color: #111827;
       border: none;
       border-radius: 8px;
-      padding: 11px 12px;
-      font-size: 13px;
+      padding: 12px 14px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -108,6 +95,19 @@
       gap: 8px;
     }
     .btn-google-modal:hover { background: #f3f4f6; }
+    .btn-google-secundario {
+      width: 100%;
+      margin-top: 8px;
+      background: #262b34;
+      color: #f9fafb;
+      border: 1px solid #3c4352;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-google-secundario:hover { background: #313743; }
     .btn-fechar-modal {
       width: 100%;
       margin-top: 10px;
@@ -122,7 +122,7 @@
     }
     .login-erro {
       display: none;
-      margin-top: 8px;
+      margin-top: 10px;
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid #ef4444;
       color: #fecaca;
@@ -394,7 +394,7 @@
       border: 1px solid #e5e7eb;
     }
 
-    .link-box { display: flex; align-items: center; gap: 6px; max-width: 210px; }
+    .link-box { display: flex; align-items: center; gap: 6px; max-width: 220px; }
     .link-text {
       font-size: 12px;
       color: #4b5563;
@@ -538,9 +538,7 @@
       flex-direction: column;
       gap: 6px;
     }
-    .prod-clicavel {
-      cursor: pointer;
-    }
+    .prod-clicavel { cursor: pointer; }
     .prod-titulo-link {
       font-weight: 700;
       font-size: 14px;
@@ -638,23 +636,9 @@
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .ml-titulo {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.25;
-      color: #111827;
-    }
-    .ml-preco {
-      font-size: 30px;
-      font-weight: 900;
-      color: #111827;
-      margin: 2px 0;
-    }
-    .ml-frete {
-      font-size: 13px;
-      color: var(--green-txt);
-      font-weight: 700;
-    }
+    .ml-titulo { font-size: 22px; font-weight: 800; line-height: 1.25; color: #111827; }
+    .ml-preco { font-size: 30px; font-weight: 900; color: #111827; margin: 2px 0; }
+    .ml-frete { font-size: 13px; color: var(--green-txt); font-weight: 700; }
     .ml-info-lista {
       background: #f9fafb;
       border: 1px solid #eef0f3;
@@ -666,12 +650,7 @@
       flex-direction: column;
       gap: 6px;
     }
-    .ml-qtd-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .ml-qtd-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ml-stepper {
       display: inline-flex;
       align-items: center;
@@ -691,12 +670,7 @@
       cursor: pointer;
     }
     .ml-stepper button:hover { background: #e5e7eb; }
-    .ml-stepper span {
-      min-width: 40px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
+    .ml-stepper span { min-width: 40px; text-align: center; font-weight: 800; font-size: 14px; }
     .btn-ml-add {
       width: 100%;
       background: var(--gold);
@@ -775,30 +749,25 @@
   </style>
 </head>
 <body>
-  <!-- MODAL DE LOGIN / CADASTRO -->
+  <!-- MODAL DE LOGIN GOOGLE -->
   <div class="login-screen hidden" id="loginScreen">
     <div class="login-card">
       <div class="login-logo">
         <img src="./logo.png" alt="Logo CARBOMEL Mel Puro" />
       </div>
       <div class="login-title">CARBOMEL</div>
-      <div class="login-sub" id="loginModalSub">ENTRE PARA FINALIZAR SUA COMPRA</div>
+      <div class="login-sub" id="loginModalSub">ENTRE COM SUA CONTA GOOGLE</div>
 
-      <form class="login-form" id="formAuthEmail">
-        <label>E-mail
-          <input type="email" id="authEmail" placeholder="seuemail@exemplo.com" autocomplete="email" required />
-        </label>
-        <label>Senha
-          <input type="password" id="authSenha" placeholder="Digite sua senha (mín. 6 caracteres)" autocomplete="current-password" required />
-        </label>
-        <div class="login-actions-row">
-          <button type="submit" class="btn-primary" id="btnEntrarEmail">🔐 Entrar</button>
-          <button type="button" class="btn-secundario-escuro" id="btnCadastrarEmail">✨ Criar Conta</button>
-        </div>
-      </form>
+      <div class="login-hint" id="loginHintText">
+        O acesso é feito exclusivamente com Conta Google. Se você já entrou antes neste navegador, basta clicar em <strong>Entrar</strong>.
+      </div>
 
       <button type="button" class="btn-google-modal" id="btnGoogleModal">
-        <span>G</span> Entrar com Conta Google
+        <span>G</span> <span id="textoBtnGoogleModal">Entrar com Conta Google</span>
+      </button>
+
+      <button type="button" class="btn-google-secundario" id="btnTrocarContaGoogle" style="display:none;" onclick="trocarContaGoogle()">
+        Trocar de conta Google
       </button>
 
       <div class="login-erro" id="loginErro"></div>
@@ -880,7 +849,6 @@
         <div class="view-section active" id="view-Loja">
           <div class="grid-main">
             <div>
-              <!-- VITRINE DE PRODUTOS -->
               <div class="card" id="vitrineCardBox">
                 <div class="card-header">
                   <h2>🍯 Vitrine de Produtos — Mel Puro</h2>
@@ -889,7 +857,6 @@
                 <div class="vitrine-grid" id="vitrineProdutos"></div>
               </div>
 
-              <!-- PÁGINA INDIVIDUAL DO PRODUTO -->
               <div class="card ml-detalhe-box" id="detalheProdutoBox">
                 <div class="ml-top-bar">
                   <button type="button" class="btn btn-copy" style="padding:8px 12px;" onclick="fecharDetalheProduto()">
@@ -954,11 +921,13 @@
                 </div>
                 <div class="pay-box" id="avisoInterestadual" style="display:none;"></div>
 
-                <label>Afiliado (opcional)
+                <!-- Campo de afiliado oculto para clientes (visível apenas para ADM conferência) -->
+                <label id="wrapAfiliadoCheckout" class="admin-only hidden-role">Afiliado (somente conferência ADM)
                   <select id="chkAfiliado">
-                    <option value="">Venda direta (sem afiliado)</option>
+                    <option value="">Automático pelo link (?ref=)</option>
                   </select>
                 </label>
+
                 <label>Forma de Pagamento
                   <select id="chkPagamento" onchange="atualizarInstrucaoPagamento()">
                     <option value="Mercado Pago">Mercado Pago (Pix / Cartão / Saldo)</option>
@@ -1006,15 +975,15 @@
               <div>
                 <div class="kpi-label">Comissões Pendentes</div>
                 <div class="kpi-value" id="kpiPendentes">R$ 0,00</div>
-                <div class="kpi-delta">A pagar</div>
+                <div class="kpi-delta">A aprovar</div>
               </div>
               <div class="kpi-icon">💳</div>
             </div>
             <div class="kpi-card">
               <div>
-                <div class="kpi-label">Comissões Pagas</div>
+                <div class="kpi-label">Comissões Aprovadas</div>
                 <div class="kpi-value" id="kpiPagas">R$ 0,00</div>
-                <div class="kpi-delta">Liquidado</div>
+                <div class="kpi-delta">Liberadas</div>
               </div>
               <div class="kpi-icon">✅</div>
             </div>
@@ -1062,8 +1031,8 @@
                 <label>Telefone / WhatsApp *
                   <input type="text" id="telefone" placeholder="(71) 90000-0000" required />
                 </label>
-                <label>E-mail *
-                  <input type="email" id="email" placeholder="afiliado@email.com" required />
+                <label>E-mail Google do Afiliado *
+                  <input type="email" id="email" placeholder="afiliado@gmail.com" required />
                 </label>
                 <label>Percentual de Comissão *
                   <select id="percentualComissao">
@@ -1075,7 +1044,7 @@
                 </label>
                 <label>Código do Afiliado
                   <div class="code-row">
-                    <input type="text" id="codigo" placeholder="Ex.: AF001" />
+                    <input type="text" id="codigo" placeholder="Ex.: MEL1234" />
                     <button type="button" class="btn btn-copy" onclick="gerarCodigo()">Gerar</button>
                   </div>
                 </label>
@@ -1311,7 +1280,7 @@
               <h2>💰 Resumo e Dados do Financeiro</h2>
               <p style="margin-top:10px;font-size:14px;">Vendas em pedidos: <strong id="finVendas">R$ 0,00</strong></p>
               <p style="margin-top:6px;font-size:14px;">Comissões pendentes: <strong id="finPendentes">R$ 0,00</strong></p>
-              <p style="margin-top:6px;font-size:14px;">Comissões pagas: <strong id="finPagas">R$ 0,00</strong></p>
+              <p style="margin-top:6px;font-size:14px;">Comissões aprovadas: <strong id="finPagas">R$ 0,00</strong></p>
               <p style="margin-top:6px;font-size:14px;">Saldo de lançamentos financeiros: <strong id="finLancamentos">R$ 0,00</strong></p>
 
               <div class="table-wrap" style="margin-top:14px;">
@@ -1412,10 +1381,10 @@
           <div class="card" style="max-width:480px;">
             <h2>🚪 Conta e Sessão</h2>
             <p style="margin-top:8px;color:#4b5563;font-size:14px;" id="infoSessaoSair">
-              Gerencie sua conta ou entre com Google, e-mail e senha.
+              Gerencie sua conta Google.
             </p>
             <div class="actions" style="margin-top:14px;">
-              <button type="button" class="btn btn-edit" style="padding:10px 14px;" onclick="abrirModalLogin('Entrar na Conta')">Entrar / Criar Conta</button>
+              <button type="button" class="btn btn-edit" style="padding:10px 14px;" onclick="abrirModalLogin('Entrar com Conta Google')">Entrar com Google</button>
               <button type="button" class="btn btn-del" style="padding:10px 14px;" onclick="sairContaUsuario()">Sair da Conta</button>
               <button type="button" class="btn btn-reset" style="padding:10px 14px;" onclick="abrirAba('Loja')">Voltar à Loja</button>
             </div>
@@ -1427,15 +1396,13 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- FIREBASE AUTH (GOOGLE + E-MAIL/SENHA) + CLOUD FIRESTORE (PROJETO: sistema-mel-aa4cd) -->
+  <!-- FIREBASE AUTH (SOMENTE GOOGLE) + CLOUD FIRESTORE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import {
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -1464,6 +1431,8 @@
       "oreidocarbomel@gmail.com"
     ];
 
+    const GOOGLE_LEMBRETE_KEY = "carbomel_google_lembrado";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const googleProvider = new GoogleAuthProvider();
@@ -1475,82 +1444,41 @@
 
     function traduzirErroAuth(err) {
       const code = err?.code || "";
-      if (code === "auth/operation-not-allowed") {
-        return "Login por e-mail/senha desativado no Firebase Console (Authentication > Sign-in method).";
-      }
-      if (code === "auth/user-not-found") {
-        return "Nenhuma conta encontrada com este e-mail. Clique em Criar Conta.";
-      }
-      if (code === "auth/wrong-password" || code === "auth/invalid-credential") {
-        return "E-mail ou senha incorretos (ou conta ainda não criada). Se não tiver cadastro, clique em Criar Conta.";
-      }
-      if (code === "auth/invalid-email") {
-        return "Formato de e-mail inválido.";
-      }
-      if (code === "auth/email-already-in-use") {
-        return "Este e-mail já está cadastrado. Clique em Entrar com a senha da conta.";
-      }
-      return `Erro (${code || "auth"}): ${err?.message || "verifique o provedor de e-mail/senha no Firebase."}`;
+      if (code === "auth/popup-closed-by-user") return "Janela do Google fechada antes de concluir o login.";
+      if (code === "auth/popup-blocked") return "Pop-up bloqueado pelo navegador. Permita pop-ups e tente novamente.";
+      if (code === "auth/operation-not-allowed") return "Login com Google desativado no Firebase Console.";
+      return `Erro (${code || "auth"}): ${err?.message || "verifique o Firebase Auth."}`;
+    }
+
+    function criarProviderGoogle(forcarSelecao = false) {
+      const provider = new GoogleAuthProvider();
+      const params = forcarSelecao ? { prompt: "select_account" } : {};
+      provider.setCustomParameters(params);
+      return provider;
     }
 
     window.firebaseAuthService = {
-      async loginGoogle() {
+      async loginGoogle(forcarSelecao = false) {
         try {
-          const res = await signInWithPopup(auth, googleProvider);
-          if (typeof window.fecharModalLogin === "function") {
-            window.fecharModalLogin();
-          }
-          if (typeof window.showToast === "function") {
-            window.showToast(`Bem-vindo, ${res.user.displayName || res.user.email}`);
-          }
+          const res = await signInWithPopup(auth, criarProviderGoogle(forcarSelecao));
+          try {
+            localStorage.setItem(GOOGLE_LEMBRETE_KEY, JSON.stringify({
+              email: res.user.email || "",
+              nome: res.user.displayName || "",
+              uid: res.user.uid || ""
+            }));
+          } catch (e) {}
+          window.fecharModalLogin?.();
+          window.atualizarEstadoLembreteGoogle?.();
+          window.showToast?.(`Bem-vindo, ${res.user.displayName || res.user.email}`);
         } catch (err) {
-          console.error("Erro no login Google:", err);
-          if (typeof window.mostrarErroLogin === "function") {
-            window.mostrarErroLogin(traduzirErroAuth(err));
-          }
+          window.mostrarErroLogin?.(traduzirErroAuth(err));
         }
       },
-
-      async loginEmail(email, senha) {
-        try {
-          const res = await signInWithEmailAndPassword(auth, email, senha);
-          if (typeof window.fecharModalLogin === "function") {
-            window.fecharModalLogin();
-          }
-          if (typeof window.showToast === "function") {
-            window.showToast(`Bem-vindo, ${res.user.email}`);
-          }
-        } catch (err) {
-          console.error("Erro ao entrar:", err);
-          if (typeof window.mostrarErroLogin === "function") {
-            window.mostrarErroLogin(traduzirErroAuth(err));
-          }
-        }
-      },
-
-      async cadastrarEmail(email, senha) {
-        try {
-          const res = await createUserWithEmailAndPassword(auth, email, senha);
-          if (typeof window.fecharModalLogin === "function") {
-            window.fecharModalLogin();
-          }
-          if (typeof window.showToast === "function") {
-            window.showToast(`Conta criada: ${res.user.email}`);
-          }
-        } catch (err) {
-          console.error("Erro ao criar conta:", err);
-          if (typeof window.mostrarErroLogin === "function") {
-            window.mostrarErroLogin(traduzirErroAuth(err));
-          }
-        }
-      },
-
       async logoutUsuario() {
         try {
           await signOut(auth);
-          if (typeof window.showToast === "function") {
-            window.showToast("Você saiu da conta.");
-          }
+          window.showToast?.("Você saiu da conta.");
         } catch (err) {
           console.error("Erro ao sair:", err);
         }
@@ -1558,11 +1486,19 @@
     };
 
     onAuthStateChanged(auth, (user) => {
+      if (user) {
+        try {
+          localStorage.setItem(GOOGLE_LEMBRETE_KEY, JSON.stringify({
+            email: user.email || "",
+            nome: user.displayName || "",
+            uid: user.uid || ""
+          }));
+        } catch (e) {}
+      }
       const emailUsuario = (user && user.email ? user.email : "").trim().toLowerCase();
       const isAdmin = Boolean(emailUsuario && ADMIN_EMAILS.includes(emailUsuario));
-      if (typeof window.atualizarSessaoUsuario === "function") {
-        window.atualizarSessaoUsuario(user, isAdmin);
-      }
+      window.atualizarSessaoUsuario?.(user, isAdmin);
+      window.atualizarEstadoLembreteGoogle?.();
     });
 
     window.firestoreSync = {
@@ -1573,186 +1509,73 @@
         } catch (err) {
           ignorarProximoSnapshot = false;
           console.error("Erro ao salvar no Firestore:", err);
-          if (typeof window.showToast === "function") {
-            window.showToast("Aviso: verifique as regras do Firestore para salvar na nuvem.");
-          }
         }
       },
-
       async registrarSuporteNuvem(dadosSuporte) {
         try {
-          await addDoc(suporteColRef, {
-            ...dadosSuporte,
-            criadoEm: new Date().toISOString()
-          });
+          await addDoc(suporteColRef, { ...dadosSuporte, criadoEm: new Date().toISOString() });
         } catch (err) {
-          console.error("Erro ao salvar suporte no Firestore:", err);
+          console.error("Erro ao salvar suporte:", err);
         }
       },
-
       async buscarPerfilCliente(uid) {
         if (!uid) return null;
         try {
-          const perfilRef = doc(db, "sistema_mel_perfis", uid);
-          const snap = await getDoc(perfilRef);
+          const snap = await getDoc(doc(db, "sistema_mel_perfis", uid));
           return snap.exists() ? snap.data() : null;
         } catch (err) {
-          console.error("Erro ao ler perfil do cliente:", err);
           return null;
         }
       },
-
       async salvarPerfilCliente(uid, perfilObj) {
         if (!uid) return;
         try {
-          const perfilRef = doc(db, "sistema_mel_perfis", uid);
-          await setDoc(perfilRef, {
+          await setDoc(doc(db, "sistema_mel_perfis", uid), {
             ...perfilObj,
             atualizadoEm: new Date().toISOString()
           }, { merge: true });
         } catch (err) {
-          console.error("Erro ao salvar perfil do cliente:", err);
+          console.error("Erro ao salvar perfil:", err);
         }
       },
-
       iniciarSincronizacao() {
         getDoc(estadoDocRef).then((snap) => {
-          if (snap.exists() && typeof window.aplicarEstadoRemoto === "function") {
-            window.aplicarEstadoRemoto(snap.data());
-          } else if (typeof window.obterEstadoAtual === "function") {
-            setDoc(estadoDocRef, JSON.parse(JSON.stringify(window.obterEstadoAtual()))).catch(() => {});
-          }
-        }).catch((err) => {
-          console.error("Erro na leitura inicial do Firestore:", err);
-        });
+          if (snap.exists()) window.aplicarEstadoRemoto?.(snap.data());
+        }).catch(() => {});
 
         onSnapshot(estadoDocRef, (snap) => {
           if (ignorarProximoSnapshot) {
             ignorarProximoSnapshot = false;
             return;
           }
-          if (snap.exists() && typeof window.aplicarEstadoRemoto === "function") {
-            window.aplicarEstadoRemoto(snap.data());
-          }
-        }, (err) => {
-          console.error("Erro no listener em tempo real do Firestore:", err);
+          if (snap.exists()) window.aplicarEstadoRemoto?.(snap.data());
         });
       }
     };
 
-    if (typeof window.iniciarApp === "function") {
-      window.iniciarApp();
-    }
+    window.iniciarApp?.();
   </script>
 
   <script>
     const STORAGE_KEY = "carbomel_catalogo_10_produtos_v8";
+    const GOOGLE_LEMBRETE_KEY = "carbomel_google_lembrado";
+    const REF_SESSION_KEY = "carbomel_ref_travada";
     const API_MERCADO_PAGO_PADRAO = "https://mel-nu-one.vercel.app/api/criarPreferenciaMP";
     const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
     const UF_BASE_LOJA = "BA";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
-      {
-        id: 1,
-        nome: "Mel Sachê Palito 10g (Pacote c/ 10 un.)",
-        embalagem: "Sachê palito 10g — Pacote c/ 10 un.",
-        preco: 15.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 2,
-        nome: "Mel Sachê (Pacote c/ 30 un.)",
-        embalagem: "Sachê 88g — Pacote c/ 30 un.",
-        preco: 11.90,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 3,
-        nome: "Mel 700g",
-        embalagem: "Garrafa 700g",
-        preco: 40.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 4,
-        nome: "Mel 1.400kg",
-        embalagem: "Garrafa 1.400g",
-        preco: 70.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 5,
-        nome: "Mel Bisnaga 500g",
-        embalagem: "Bisnaga 500g",
-        preco: 30.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 6,
-        nome: "Mel Bisnaga 280g",
-        embalagem: "Bisnaga 280g",
-        preco: 20.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 7,
-        nome: "Composto de Mel e Extrato de Própolis — Menta e Gengibre 30ml",
-        embalagem: "Spray 30ml",
-        preco: 25.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 8,
-        nome: "Extrato de Própolis Verde 30ml",
-        embalagem: "Gotas 30ml",
-        preco: 25.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 9,
-        nome: "Composto de Mel e Extrato de Própolis — Menta e Romã 30ml",
-        embalagem: "Spray 30ml",
-        preco: 25.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      },
-      {
-        id: 10,
-        nome: "Balas de Gengibre com Mel e Própolis (Pacote c/ 10 un.)",
-        embalagem: "Pacote 38g — 10 unidades",
-        preco: 6.00,
-        estoque: 20,
-        foto: "",
-        comissao: 15,
-        status: "Disponível"
-      }
+      { id: 1, nome: "Mel Sachê Palito 10g (Pacote c/ 10 un.)", embalagem: "Sachê palito 10g — Pacote c/ 10 un.", preco: 15.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 2, nome: "Mel Sachê (Pacote c/ 30 un.)", embalagem: "Sachê 88g — Pacote c/ 30 un.", preco: 11.90, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 3, nome: "Mel 700g", embalagem: "Garrafa 700g", preco: 40.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 4, nome: "Mel 1.400kg", embalagem: "Garrafa 1.400g", preco: 70.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 5, nome: "Mel Bisnaga 500g", embalagem: "Bisnaga 500g", preco: 30.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 6, nome: "Mel Bisnaga 280g", embalagem: "Bisnaga 280g", preco: 20.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 7, nome: "Composto de Mel e Extrato de Própolis — Menta e Gengibre 30ml", embalagem: "Spray 30ml", preco: 25.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 8, nome: "Extrato de Própolis Verde 30ml", embalagem: "Gotas 30ml", preco: 25.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 9, nome: "Composto de Mel e Extrato de Própolis — Menta e Romã 30ml", embalagem: "Spray 30ml", preco: 25.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" },
+      { id: 10, nome: "Balas de Gengibre com Mel e Própolis (Pacote c/ 10 un.)", embalagem: "Pacote 38g — 10 unidades", preco: 6.00, estoque: 20, foto: "", comissao: 15, status: "Disponível" }
     ]);
 
     const dadosVazios = () => ({
@@ -1778,17 +1601,11 @@
     function normalizarEstado(parsed) {
       const base = dadosVazios();
       if (!parsed || typeof parsed !== "object") return base;
-      const produtos = Array.isArray(parsed.produtos) && parsed.produtos.length > 0
-        ? parsed.produtos
-        : produtosIniciaisCarbomel();
+      const produtos = Array.isArray(parsed.produtos) && parsed.produtos.length > 0 ? parsed.produtos : produtosIniciaisCarbomel();
       const maiorProdId = produtos.reduce((m, p) => Math.max(m, Number(p.id) || 0), 10);
       const cfgMesclada = { ...base.config, ...(parsed.config || {}) };
-      if (!cfgMesclada.apiMercadoPago) {
-        cfgMesclada.apiMercadoPago = API_MERCADO_PAGO_PADRAO;
-      }
-      if (!cfgMesclada.linkMercadoPago) {
-        cfgMesclada.linkMercadoPago = LINK_MERCADO_PAGO_PADRAO;
-      }
+      if (!cfgMesclada.apiMercadoPago) cfgMesclada.apiMercadoPago = API_MERCADO_PAGO_PADRAO;
+      if (!cfgMesclada.linkMercadoPago) cfgMesclada.linkMercadoPago = LINK_MERCADO_PAGO_PADRAO;
       return {
         ...base,
         ...parsed,
@@ -1810,7 +1627,7 @@
     let abaAtual = "Loja";
     let produtoDetalheId = null;
     let qtdDetalheSelecionada = 1;
-    let refDetectadoCodigo = "";
+    let refDetectadoCodigo = sessionStorage.getItem(REF_SESSION_KEY) || "";
     let cliqueRegistrado = false;
     let fotoProdutoBase64 = "";
     let produtoEmEdicaoId = null;
@@ -1819,7 +1636,6 @@
     let abrirCheckoutAposLogin = false;
 
     window.obterEstadoAtual = () => state;
-
     window.aplicarEstadoRemoto = (dadosRemotos) => {
       state = normalizarEstado(dadosRemotos);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1828,26 +1644,57 @@
       renderizarTudo();
     };
 
-    function obterApiMercadoPago() {
-      const api = ((state.config && state.config.apiMercadoPago) || "").trim();
-      return api || API_MERCADO_PAGO_PADRAO;
+    const obterApiMercadoPago = () => ((state.config && state.config.apiMercadoPago) || "").trim() || API_MERCADO_PAGO_PADRAO;
+    const obterLinkMercadoPago = () => ((state.config && state.config.linkMercadoPago) || "").trim() || LINK_MERCADO_PAGO_PADRAO;
+    const obterTotalCarrinhoNumero = () => carrinho.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.qtd || 0), 0);
+    const formatarValorParaColar = (valor) => Number(valor || 0).toFixed(2).replace(".", ",");
+    const chavePerfilLocal = (uid) => `carbomel_perfil_${uid}`;
+
+    function obterLembreteGoogle() {
+      try {
+        const raw = localStorage.getItem(GOOGLE_LEMBRETE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
     }
 
-    function obterLinkMercadoPago() {
-      const link = ((state.config && state.config.linkMercadoPago) || "").trim();
-      return link || LINK_MERCADO_PAGO_PADRAO;
+    function atualizarEstadoLembreteGoogle() {
+      const lembrete = obterLembreteGoogle();
+      const textoBtn = document.getElementById("textoBtnGoogleModal");
+      const btnTrocar = document.getElementById("btnTrocarContaGoogle");
+      const hint = document.getElementById("loginHintText");
+      const btnTop = document.getElementById("btnTopAuth");
+
+      if (lembrete && lembrete.email) {
+        if (textoBtn) textoBtn.textContent = `Entrar (${lembrete.email})`;
+        if (btnTrocar) btnTrocar.style.display = "block";
+        if (hint) {
+          hint.innerHTML = `Conta Google cadastrada neste dispositivo: <strong>${escapeHtml(lembrete.email)}</strong>. Clique em <strong>Entrar</strong> para acessar direto.`;
+        }
+        if (!usuarioLogado && btnTop) btnTop.textContent = "Entrar";
+      } else {
+        if (textoBtn) textoBtn.textContent = "Entrar com Conta Google";
+        if (btnTrocar) btnTrocar.style.display = "none";
+        if (hint) {
+          hint.innerHTML = `O acesso é feito exclusivamente com Conta Google. Na primeira vez você autoriza o Google; nas próximas, entra direto.`;
+        }
+        if (!usuarioLogado && btnTop) btnTop.textContent = "Entrar";
+      }
+    }
+    window.atualizarEstadoLembreteGoogle = atualizarEstadoLembreteGoogle;
+
+    function construirLinkAfiliadoLimpo(codigo) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("ref");
+      url.searchParams.set("ref", codigo);
+      return url.toString();
     }
 
-    function obterTotalCarrinhoNumero() {
-      return carrinho.reduce((acc, item) => acc + Number(item.preco || 0) * Number(item.qtd || 0), 0);
-    }
-
-    function formatarValorParaColar(valor) {
-      return Number(valor || 0).toFixed(2).replace(".", ",");
-    }
-
-    function chavePerfilLocal(uid) {
-      return `carbomel_perfil_${uid}`;
+    function obterAfiliadoTravadoAtivo() {
+      const codigo = (sessionStorage.getItem(REF_SESSION_KEY) || refDetectadoCodigo || "").trim();
+      if (!codigo) return null;
+      return state.afiliados.find((a) => a.codigo.toLowerCase() === codigo.toLowerCase() && a.status === "Ativo") || null;
     }
 
     function preencherInputsPerfil(perfil) {
@@ -1877,18 +1724,12 @@
     }
 
     async function carregarPerfilEntregaCliente(user) {
-      if (!user || !user.uid) {
-        document.getElementById("perfilSalvoBox")?.classList.remove("show");
-        return;
-      }
+      if (!user || !user.uid) return;
       try {
         const localRaw = localStorage.getItem(chavePerfilLocal(user.uid));
-        if (localRaw) {
-          preencherInputsPerfil(JSON.parse(localRaw));
-        }
+        if (localRaw) preencherInputsPerfil(JSON.parse(localRaw));
       } catch (e) {}
-
-      if (window.firestoreSync && typeof window.firestoreSync.buscarPerfilCliente === "function") {
+      if (window.firestoreSync?.buscarPerfilCliente) {
         const remoto = await window.firestoreSync.buscarPerfilCliente(user.uid);
         if (remoto) {
           localStorage.setItem(chavePerfilLocal(user.uid), JSON.stringify(remoto));
@@ -1899,12 +1740,8 @@
 
     function salvarPerfilEntregaCliente(uid, perfilObj) {
       if (!uid) return;
-      try {
-        localStorage.setItem(chavePerfilLocal(uid), JSON.stringify(perfilObj));
-      } catch (e) {}
-      if (window.firestoreSync && typeof window.firestoreSync.salvarPerfilCliente === "function") {
-        window.firestoreSync.salvarPerfilCliente(uid, perfilObj);
-      }
+      try { localStorage.setItem(chavePerfilLocal(uid), JSON.stringify(perfilObj)); } catch (e) {}
+      window.firestoreSync?.salvarPerfilCliente?.(uid, perfilObj);
     }
 
     function atualizarAvisoInterestadual() {
@@ -1912,16 +1749,14 @@
       const tipo = document.getElementById("chkTipoEnvio")?.value || "";
       const box = document.getElementById("avisoInterestadual");
       if (!box) return;
-
       const foraDoEstado = (uf && uf !== UF_BASE_LOJA) || tipo === "Envio interestadual";
       if (!foraDoEstado) {
         box.style.display = "none";
         box.innerHTML = "";
         return;
       }
-
       box.style.display = "block";
-      box.innerHTML = `<strong>Pedido fora do estado (${escapeHtml(uf || "UF")}):</strong> confirme o frete por Correios ou transportadora antes do despacho para não assumir o custo de envio.`;
+      box.innerHTML = `<strong>Pedido fora do estado (${escapeHtml(uf || "UF")}):</strong> confirme o frete por Correios ou transportadora antes do despacho.`;
     }
 
     async function copiarTextoAreaTransferencia(texto) {
@@ -1934,28 +1769,18 @@
       try {
         const tmp = document.createElement("textarea");
         tmp.value = texto;
-        tmp.style.position = "fixed";
-        tmp.style.opacity = "0";
         document.body.appendChild(tmp);
-        tmp.focus();
         tmp.select();
         const ok = document.execCommand("copy");
         document.body.removeChild(tmp);
         return ok;
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     async function copiarValorExatoCarrinho() {
-      const total = obterTotalCarrinhoNumero();
-      const valorTexto = formatarValorParaColar(total);
+      const valorTexto = formatarValorParaColar(obterTotalCarrinhoNumero());
       const copiado = await copiarTextoAreaTransferencia(valorTexto);
-      if (copiado) {
-        showToast(`Valor R$ ${valorTexto} copiado! Cole (Ctrl+V ou Colar) na tela de pagamento.`);
-      } else {
-        showToast(`Valor exato: R$ ${valorTexto}`);
-      }
+      showToast(copiado ? `Valor R$ ${valorTexto} copiado!` : `Valor exato: R$ ${valorTexto}`);
       return valorTexto;
     }
 
@@ -1964,7 +1789,6 @@
         showToast("Adicione pelo menos 1 produto ao carrinho primeiro.");
         return;
       }
-
       const apiUrl = obterApiMercadoPago();
       const mpLinkFixo = obterLinkMercadoPago();
       const total = obterTotalCarrinhoNumero();
@@ -1973,86 +1797,50 @@
 
       if (apiUrl) {
         try {
-          if (btnMp) {
-            btnMp.disabled = true;
-            btnMp.textContent = "⏳ Gerando pagamento de " + fmtBRL(total) + "...";
-          }
-
-          const payload = {
-            items: carrinho.map((item) => ({
-              title: item.nome,
-              quantity: Number(item.qtd || 1),
-              unit_price: Number(item.preco || 0),
-              currency_id: "BRL"
-            })),
-            payer: {
-              name: (document.getElementById("chkClienteNome").value || "").trim(),
-              email: (usuarioLogado && usuarioLogado.email) || ""
-            },
-            back_url: window.location.href.split("?")[0].split("#")[0]
-          };
-
+          if (btnMp) { btnMp.disabled = true; btnMp.textContent = "⏳ Gerando pagamento de " + fmtBRL(total) + "..."; }
           const resp = await fetch(apiUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              items: carrinho.map((item) => ({ title: item.nome, quantity: Number(item.qtd || 1), unit_price: Number(item.preco || 0), currency_id: "BRL" })),
+              payer: { name: (document.getElementById("chkClienteNome").value || "").trim(), email: usuarioLogado?.email || "" },
+              back_url: window.location.href.split("?")[0].split("#")[0]
+            })
           });
-
           const data = await resp.json();
-          if (resp.ok && data && data.init_point) {
+          if (resp.ok && data?.init_point) {
             window.location.href = data.init_point;
             return;
           }
-          throw new Error((data && data.error) || "Falha ao gerar preferência.");
+          throw new Error(data?.error || "Falha ao gerar preferência.");
         } catch (err) {
-          console.error("Erro ao gerar Checkout Pro:", err);
           await copiarTextoAreaTransferencia(valorTexto);
-          showToast(`API indisponível. Valor ${valorTexto} copiado — abrindo link do Mercado Pago.`);
+          showToast(`API indisponível. Valor ${valorTexto} copiado — abrindo Mercado Pago.`);
           window.open(mpLinkFixo, "_blank", "noopener,noreferrer");
         } finally {
-          if (btnMp) {
-            btnMp.disabled = false;
-            btnMp.textContent = "💳 Pagar no Mercado Pago";
-          }
+          if (btnMp) { btnMp.disabled = false; btnMp.textContent = "💳 Pagar no Mercado Pago"; }
         }
         return;
       }
-
       await copiarTextoAreaTransferencia(valorTexto);
-      showToast(`Valor ${valorTexto} copiado! Cole na tela do Mercado Pago.`);
       window.open(mpLinkFixo, "_blank", "noopener,noreferrer");
     }
 
     function irParaCarrinho() {
       abrirAba("Loja");
-      if (carrinho.length > 0) {
-        if (usuarioLogado) {
-          document.getElementById("formCheckout").style.display = "flex";
-          atualizarInstrucaoPagamento();
-        } else {
-          document.getElementById("btnIniciarCompra").style.display = "block";
-        }
+      if (carrinho.length > 0 && usuarioLogado) {
+        document.getElementById("formCheckout").style.display = "flex";
+        atualizarInstrucaoPagamento();
       }
       document.getElementById("carrinhoCardBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function comprarProdutoDireto(produtoId) {
       const prod = state.produtos.find((p) => p.id === produtoId);
-      if (!prod || prod.estoque <= 0) {
-        showToast("Produto sem estoque disponível.");
-        return;
-      }
+      if (!prod || prod.estoque <= 0) return showToast("Produto sem estoque disponível.");
       const existente = carrinho.find((c) => c.produtoId === produtoId);
-      const qtdAtual = existente ? existente.qtd : 0;
-      if (qtdAtual + 1 > prod.estoque) {
-        showToast("Quantidade máxima em estoque atingida para este produto.");
-        return;
-      }
-      if (existente) {
-        existente.qtd += 1;
-      } else {
-        carrinho.push({ produtoId: prod.id, nome: prod.nome, preco: prod.preco, comissao: prod.comissao, qtd: 1 });
-      }
+      if (existente) existente.qtd = Math.min(prod.estoque, existente.qtd + 1);
+      else carrinho.push({ produtoId: prod.id, nome: prod.nome, preco: prod.preco, comissao: prod.comissao, qtd: 1 });
       renderizarTudo();
       iniciarFluxoCompra();
       document.getElementById("carrinhoCardBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2087,11 +1875,11 @@
     }
     window.mostrarErroLogin = mostrarErroLogin;
 
-    function abrirModalLogin(subtitulo = "ENTRE PARA FINALIZAR SUA COMPRA") {
+    function abrirModalLogin(subtitulo = "ENTRE COM SUA CONTA GOOGLE") {
       document.getElementById("loginModalSub").textContent = subtitulo;
       document.getElementById("loginErro").classList.remove("show");
+      atualizarEstadoLembreteGoogle();
       document.getElementById("loginScreen").classList.remove("hidden");
-      document.getElementById("authEmail").focus();
     }
     window.abrirModalLogin = abrirModalLogin;
 
@@ -2101,14 +1889,16 @@
     }
     window.fecharModalLogin = fecharModalLogin;
 
+    function trocarContaGoogle() {
+      document.getElementById("loginErro").classList.remove("show");
+      window.firebaseAuthService?.loginGoogle(true);
+    }
+
     function iniciarFluxoCompra() {
-      if (carrinho.length === 0) {
-        showToast("Adicione pelo menos 1 produto ao carrinho primeiro.");
-        return;
-      }
+      if (carrinho.length === 0) return showToast("Adicione pelo menos 1 produto ao carrinho primeiro.");
       if (!usuarioLogado) {
         abrirCheckoutAposLogin = true;
-        abrirModalLogin("FAÇA LOGIN PARA FINALIZAR SUA COMPRA");
+        abrirModalLogin("ENTRE COM GOOGLE PARA FINALIZAR");
         return;
       }
       document.getElementById("formCheckout").style.display = "flex";
@@ -2118,48 +1908,18 @@
 
     document.getElementById("btnGoogleModal").addEventListener("click", () => {
       document.getElementById("loginErro").classList.remove("show");
-      if (window.firebaseAuthService) {
-        window.firebaseAuthService.loginGoogle();
-      }
-    });
-
-    document.getElementById("formAuthEmail").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim();
-      const senha = document.getElementById("authSenha").value;
-      document.getElementById("loginErro").classList.remove("show");
-      if (window.firebaseAuthService) {
-        window.firebaseAuthService.loginEmail(email, senha);
-      }
-    });
-
-    document.getElementById("btnCadastrarEmail").addEventListener("click", () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const senha = document.getElementById("authSenha").value;
-      if (!email || senha.length < 6) {
-        mostrarErroLogin("Preencha um e-mail válido e uma senha com pelo menos 6 caracteres.");
-        return;
-      }
-      document.getElementById("loginErro").classList.remove("show");
-      if (window.firebaseAuthService) {
-        window.firebaseAuthService.cadastrarEmail(email, senha);
-      }
+      window.firebaseAuthService?.loginGoogle(false);
     });
 
     function sairContaUsuario() {
-      if (window.firebaseAuthService) {
-        window.firebaseAuthService.logoutUsuario();
-      }
+      window.firebaseAuthService?.logoutUsuario();
       ehAdmin = false;
       abrirAba("Loja");
     }
 
     function acaoBotaoAuthTop() {
-      if (usuarioLogado) {
-        sairContaUsuario();
-      } else {
-        abrirModalLogin("ACESSE SUA CONTA");
-      }
+      if (usuarioLogado) sairContaUsuario();
+      else abrirModalLogin("ENTRE COM SUA CONTA GOOGLE");
     }
 
     window.atualizarSessaoUsuario = (user, isAdmin) => {
@@ -2181,7 +1941,6 @@
         const nomeExibicao = usuarioLogado.displayName || (usuarioLogado.email || "Conta").split("@")[0];
         statusTop.textContent = ehAdmin ? `👑 ADM • ${nomeExibicao}` : `👤 ${nomeExibicao}`;
         btnTop.textContent = "Sair";
-
         meusPedidosBox.style.display = "block";
         carregarPerfilEntregaCliente(usuarioLogado);
 
@@ -2193,24 +1952,21 @@
           btnIniciarCompra.style.display = "block";
           formCheckout.style.display = "none";
         }
-        abrirCheckoutAposLogin = false;
-
-        infoSair.textContent = ehAdmin
-          ? `Conectado como Administrador (${usuarioLogado.email}).`
-          : `Conectado como Cliente (${usuarioLogado.email}).`;
+        infoSair.textContent = ehAdmin ? `Administrador Google (${usuarioLogado.email}).` : `Cliente Google (${usuarioLogado.email}).`;
       } else {
+        const lembrete = obterLembreteGoogle();
         statusTop.textContent = "Visitante";
-        btnTop.textContent = "Entrar";
+        btnTop.textContent = lembrete?.email ? "Entrar" : "Google";
         btnIniciarCompra.style.display = "block";
         formCheckout.style.display = "none";
         meusPedidosBox.style.display = "none";
         document.getElementById("perfilSalvoBox")?.classList.remove("show");
-        infoSair.textContent = "Você está navegando como visitante. O login é solicitado apenas na hora da compra.";
+        infoSair.textContent = lembrete?.email
+          ? `Conta Google salva neste dispositivo (${lembrete.email}). Clique em Entrar com Google para acessar direto.`
+          : "Você está navegando como visitante. O login é feito apenas com Conta Google.";
       }
 
-      if (!ehAdmin && ABAS_ADMIN.includes(abaAtual)) {
-        abaAtual = "Loja";
-      }
+      if (!ehAdmin && ABAS_ADMIN.includes(abaAtual)) abaAtual = "Loja";
       abrirAba(abaAtual);
     };
 
@@ -2221,22 +1977,14 @@
           const img = new Image();
           img.onload = () => {
             const maxDim = 640;
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
-              if (w > h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", 0.78));
           };
           img.onerror = reject;
@@ -2250,13 +1998,8 @@
     function atualizarPreviewFoto(src) {
       const box = document.getElementById("prodFotoPreviewBox");
       const img = document.getElementById("prodFotoPreviewImg");
-      if (src) {
-        img.src = src;
-        box.classList.add("show");
-      } else {
-        img.src = "";
-        box.classList.remove("show");
-      }
+      if (src) { img.src = src; box.classList.add("show"); }
+      else { img.src = ""; box.classList.remove("show"); }
     }
 
     function limparFotoProduto() {
@@ -2276,71 +2019,48 @@
       document.getElementById("btnCancelarEdicaoProd").style.display = "none";
     }
 
-    function cancelarEdicaoProduto() {
-      prepararNovoProduto();
-      showToast("Edição cancelada.");
-    }
+    function cancelarEdicaoProduto() { prepararNovoProduto(); showToast("Edição cancelada."); }
 
     function editarProduto(id) {
       if (!exigirAdmin()) return;
       const prod = state.produtos.find((p) => p.id === id);
       if (!prod) return;
-
       produtoEmEdicaoId = prod.id;
       fotoProdutoBase64 = "";
-      document.getElementById("prodFotoArquivo").value = "";
       document.getElementById("prodNome").value = prod.nome || "";
       document.getElementById("prodEmbalagem").value = prod.embalagem || "";
       document.getElementById("prodPreco").value = Number(prod.preco || 0);
       document.getElementById("prodEstoque").value = Number(prod.estoque || 0);
-      document.getElementById("prodComissao").value = String(prod.comissao || state.config.comissaoPadrao || 15);
+      document.getElementById("prodComissao").value = String(prod.comissao || 15);
       document.getElementById("prodStatus").value = prod.status || "Disponível";
-
-      if (prod.foto && prod.foto.startsWith("data:image")) {
-        fotoProdutoBase64 = prod.foto;
-        document.getElementById("prodFotoUrl").value = "";
-        atualizarPreviewFoto(prod.foto);
-      } else {
-        document.getElementById("prodFotoUrl").value = prod.foto || "";
-        atualizarPreviewFoto(prod.foto || "");
-      }
-
+      if (prod.foto?.startsWith("data:image")) fotoProdutoBase64 = prod.foto;
+      document.getElementById("prodFotoUrl").value = prod.foto?.startsWith("data:image") ? "" : (prod.foto || "");
+      atualizarPreviewFoto(prod.foto || "");
       document.getElementById("tituloFormProduto").textContent = `✏️ Editando Produto #${prod.id}`;
       document.getElementById("btnSubmitProduto").textContent = "💾 Salvar Alterações";
       document.getElementById("btnCancelarEdicaoProd").style.display = "inline-block";
-      document.getElementById("prodNome").focus();
-      document.getElementById("prodNome").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     document.getElementById("prodFotoArquivo").addEventListener("change", async (e) => {
       if (!exigirAdmin()) return;
-      const file = e.target.files && e.target.files[0];
+      const file = e.target.files?.[0];
       if (!file) return;
-      try {
-        fotoProdutoBase64 = await comprimirImagemArquivo(file);
-        document.getElementById("prodFotoUrl").value = "";
-        atualizarPreviewFoto(fotoProdutoBase64);
-      } catch (err) {
-        showToast("Não foi possível carregar essa imagem.");
-      }
+      fotoProdutoBase64 = await comprimirImagemArquivo(file);
+      document.getElementById("prodFotoUrl").value = "";
+      atualizarPreviewFoto(fotoProdutoBase64);
     });
 
     document.getElementById("prodFotoUrl").addEventListener("input", (e) => {
       if (!exigirAdmin()) return;
       const url = e.target.value.trim();
-      if (url) {
-        fotoProdutoBase64 = "";
-        document.getElementById("prodFotoArquivo").value = "";
-        atualizarPreviewFoto(url);
-      } else if (!fotoProdutoBase64) {
-        atualizarPreviewFoto("");
-      }
+      if (url) { fotoProdutoBase64 = ""; atualizarPreviewFoto(url); }
+      else if (!fotoProdutoBase64) atualizarPreviewFoto("");
     });
 
     const metaAbas = {
       Dashboard: { titulo: "🏠 Dashboard", subtitulo: "Resumo real de vendas, estoque, clientes e afiliados." },
       Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Clique na foto do produto para ver os detalhes ou adicione direto ao carrinho." },
-      Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie pedidos, endereços de entrega e imprima etiquetas." },
+      Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie pedidos, endereços, aprovação de comissões e etiquetas." },
       Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre, edite, adicione fotos e gerencie produtos para venda." },
       Estoque: { titulo: "📋 Estoque", subtitulo: "Adicione, ajuste e exclua itens do estoque." },
       Clientes: { titulo: "👤 Clientes", subtitulo: "Adicione e exclua clientes da base." },
@@ -2349,15 +2069,13 @@
       Relatórios: { titulo: "📊 Relatórios", subtitulo: "Totais consolidados do sistema." },
       Configurações: { titulo: "⚙️ Configurações", subtitulo: "Configure dados da marca, Mercado Pago, chave Pix e comissão padrão." },
       Suporte: { titulo: "🎧 Suporte", subtitulo: "Registre mensagens e observações." },
-      Sair: { titulo: "🚪 Conta / Sair", subtitulo: "Gerencie sua conta de acesso." }
+      Sair: { titulo: "🚪 Conta / Sair", subtitulo: "Gerencie sua conta Google." }
     };
 
     function carregarEstado() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          return normalizarEstado(JSON.parse(raw));
-        }
+        if (raw) return normalizarEstado(JSON.parse(raw));
       } catch (e) {}
       const inicial = dadosVazios();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(inicial));
@@ -2367,7 +2085,7 @@
     function salvarEstado(s = state, sincronizarNuvem = true) {
       state = normalizarEstado(s);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (sincronizarNuvem && ehAdmin && window.firestoreSync && typeof window.firestoreSync.salvarEstadoNuvem === "function") {
+      if (sincronizarNuvem && ehAdmin && window.firestoreSync?.salvarEstadoNuvem) {
         window.firestoreSync.salvarEstadoNuvem(state);
       }
     }
@@ -2377,10 +2095,7 @@
       if (!confirm("Apagar todos os dados cadastrados para deixar o sistema vazio?")) return;
       produtoEmEdicaoId = null;
       produtoDetalheId = null;
-      state = {
-        ...dadosVazios(),
-        produtos: []
-      };
+      state = { ...dadosVazios(), produtos: [] };
       carrinho = [];
       cancelarEdicaoProduto();
       salvarEstado(state, true);
@@ -2410,33 +2125,23 @@
     }
     window.showToast = showToast;
 
-    function toggleSidebar() {
-      document.getElementById("sidebar").classList.toggle("mobile-open");
-    }
+    function toggleSidebar() { document.getElementById("sidebar").classList.toggle("mobile-open"); }
 
     function abrirAba(tab) {
       if (!ehAdmin && ABAS_ADMIN.includes(tab)) {
         showToast("Área restrita ao administrador.");
         tab = "Loja";
       }
-      if (tab !== "Loja") {
-        produtoDetalheId = null;
-      }
+      if (tab !== "Loja") produtoDetalheId = null;
       abaAtual = tab;
-      document.querySelectorAll(".menu-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
-
+      document.querySelectorAll(".menu-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
       const meta = metaAbas[tab] || metaAbas.Loja;
       document.getElementById("pageTitle").textContent = meta.titulo;
       document.getElementById("pageSubtitle").textContent = meta.subtitulo;
-
       document.querySelectorAll(".view-section").forEach((sec) => {
         const isAdminSec = sec.classList.contains("admin-only");
-        const deveMostrar = sec.id === "view-" + tab && (!isAdminSec || ehAdmin);
-        sec.classList.toggle("active", deveMostrar);
+        sec.classList.toggle("active", sec.id === "view-" + tab && (!isAdminSec || ehAdmin));
       });
-
       document.getElementById("sidebar").classList.remove("mobile-open");
       renderizarTudo();
     }
@@ -2447,54 +2152,28 @@
       abaAtual = "Loja";
       produtoDetalheId = prod.id;
       qtdDetalheSelecionada = 1;
-      document.querySelectorAll(".menu-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === "Loja");
-      });
-      document.querySelectorAll(".view-section").forEach((sec) => {
-        sec.classList.toggle("active", sec.id === "view-Loja");
-      });
       renderizarTudo();
       document.getElementById("detalheProdutoBox").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function fecharDetalheProduto() {
-      produtoDetalheId = null;
-      qtdDetalheSelecionada = 1;
-      renderizarTudo();
-    }
+    function fecharDetalheProduto() { produtoDetalheId = null; qtdDetalheSelecionada = 1; renderizarTudo(); }
 
     function alterarQtdDetalhe(delta) {
       const prod = state.produtos.find((p) => p.id === produtoDetalheId);
       if (!prod) return;
-      const maxEstoque = Math.max(1, Number(prod.estoque || 1));
-      qtdDetalheSelecionada = Math.min(maxEstoque, Math.max(1, qtdDetalheSelecionada + delta));
+      qtdDetalheSelecionada = Math.min(Math.max(1, Number(prod.estoque || 1)), Math.max(1, qtdDetalheSelecionada + delta));
       renderizarDetalheProduto();
     }
 
     function adicionarDetalheAoCarrinho(irParaCompra = false) {
       const prod = state.produtos.find((p) => p.id === produtoDetalheId);
-      if (!prod || prod.estoque <= 0) {
-        showToast("Produto sem estoque disponível.");
-        return;
-      }
+      if (!prod || prod.estoque <= 0) return showToast("Produto sem estoque disponível.");
       const existente = carrinho.find((c) => c.produtoId === prod.id);
       const qtdAtual = existente ? existente.qtd : 0;
       const qtdDesejada = Math.max(1, Number(qtdDetalheSelecionada || 1));
-      if (qtdAtual + qtdDesejada > prod.estoque) {
-        showToast(`Disponível apenas ${prod.estoque} un em estoque.`);
-        return;
-      }
-      if (existente) {
-        existente.qtd += qtdDesejada;
-      } else {
-        carrinho.push({
-          produtoId: prod.id,
-          nome: prod.nome,
-          preco: prod.preco,
-          comissao: prod.comissao,
-          qtd: qtdDesejada
-        });
-      }
+      if (qtdAtual + qtdDesejada > prod.estoque) return showToast(`Disponível apenas ${prod.estoque} un em estoque.`);
+      if (existente) existente.qtd += qtdDesejada;
+      else carrinho.push({ produtoId: prod.id, nome: prod.nome, preco: prod.preco, comissao: prod.comissao, qtd: qtdDesejada });
       qtdDetalheSelecionada = 1;
       renderizarTudo();
       if (irParaCompra) {
@@ -2510,53 +2189,28 @@
       const detalheBox = document.getElementById("detalheProdutoBox");
       const conteudo = document.getElementById("conteudoDetalheProduto");
       const badge = document.getElementById("detalheStatusBadge");
-
-      if (!produtoDetalheId) {
-        detalheBox.classList.remove("active");
-        vitrineBox.style.display = "block";
-        return;
-      }
-
+      if (!produtoDetalheId) { detalheBox.classList.remove("active"); vitrineBox.style.display = "block"; return; }
       const prod = state.produtos.find((p) => p.id === produtoDetalheId);
-      if (!prod) {
-        produtoDetalheId = null;
-        detalheBox.classList.remove("active");
-        vitrineBox.style.display = "block";
-        return;
-      }
-
+      if (!prod) { produtoDetalheId = null; detalheBox.classList.remove("active"); vitrineBox.style.display = "block"; return; }
       vitrineBox.style.display = "none";
       detalheBox.classList.add("active");
-
       const semEstoque = Number(prod.estoque) <= 0;
-      const maxEstoque = Math.max(1, Number(prod.estoque || 1));
-      if (qtdDetalheSelecionada > maxEstoque) qtdDetalheSelecionada = maxEstoque;
-
       badge.className = `badge ${semEstoque ? "badge-inativo" : "badge-ativo"}`;
       badge.textContent = semEstoque ? "Sem estoque" : (prod.status || "Disponível");
-
-      const galeriaHtml = prod.foto
-        ? `<img src="${escapeHtml(prod.foto)}" alt="${escapeHtml(prod.nome)}" />`
-        : `<div class="ml-galeria-noimg">🍯</div>`;
-
+      const galeriaHtml = prod.foto ? `<img src="${escapeHtml(prod.foto)}" alt="${escapeHtml(prod.nome)}" />` : `<div class="ml-galeria-noimg">🍯</div>`;
       conteudo.innerHTML = `
         <div class="ml-grid">
-          <div class="ml-galeria">
-            ${galeriaHtml}
-          </div>
-
+          <div class="ml-galeria">${galeriaHtml}</div>
           <div class="ml-painel-compra">
             <div class="ml-condicao">Novo • Mel Puro CARBOMEL • Cód. #P${String(prod.id).padStart(3, "0")}</div>
             <h2 class="ml-titulo">${escapeHtml(prod.nome)}</h2>
             <div class="ml-preco">${fmtBRL(prod.preco)}</div>
             <div class="ml-frete">✓ Produto original • Pagamento via Mercado Pago</div>
-
             <div class="ml-info-lista">
               <div><strong>Embalagem:</strong> ${escapeHtml(prod.embalagem)}</div>
               <div><strong>Estoque disponível:</strong> ${semEstoque ? "Esgotado" : `${prod.estoque} unidades`}</div>
               <div><strong>Marca:</strong> ${escapeHtml(state.config.empresa || "CARBOMEL | Mel Puro")}</div>
             </div>
-
             <div class="ml-qtd-box">
               <strong style="font-size:13px;">Quantidade:</strong>
               <div class="ml-stepper">
@@ -2564,15 +2218,9 @@
                 <span id="mlQtdValor">${qtdDetalheSelecionada}</span>
                 <button type="button" ${semEstoque ? "disabled" : ""} onclick="alterarQtdDetalhe(1)">+</button>
               </div>
-              <span style="font-size:12px;color:#6b7280;">(${prod.estoque} disponíveis)</span>
             </div>
-
-            <button type="button" class="btn-ml-add" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="adicionarDetalheAoCarrinho(false)">
-              🛒 Adicionar ao Carrinho
-            </button>
-            <button type="button" class="btn-ml-comprar" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="adicionarDetalheAoCarrinho(true)">
-              ⚡ Comprar Agora
-            </button>
+            <button type="button" class="btn-ml-add" ${semEstoque ? "disabled" : ""} onclick="adicionarDetalheAoCarrinho(false)">🛒 Adicionar ao Carrinho</button>
+            <button type="button" class="btn-ml-comprar" ${semEstoque ? "disabled" : ""} onclick="adicionarDetalheAoCarrinho(true)">⚡ Comprar Agora</button>
           </div>
         </div>
       `;
@@ -2582,49 +2230,40 @@
       const agora = new Date();
       const dataStr = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
       const dia = agora.toLocaleDateString("pt-BR", { weekday: "long" });
-      document.getElementById("dataBox").innerHTML =
-        `<strong>${dataStr}</strong><br/><small>${dia.charAt(0).toUpperCase() + dia.slice(1)}</small>`;
+      document.getElementById("dataBox").innerHTML = `<strong>${dataStr}</strong><br/><small>${dia.charAt(0).toUpperCase() + dia.slice(1)}</small>`;
     }
 
     function registrarCliquePorQuery() {
-      if (cliqueRegistrado) return;
       const params = new URLSearchParams(window.location.search);
-      const ref = params.get("ref");
+      const ref = (params.get("ref") || "").trim();
       if (!ref) return;
-      const af = state.afiliados.find((a) => a.codigo.toLowerCase() === ref.toLowerCase());
-      if (af) {
+      const af = state.afiliados.find((a) => a.codigo.toLowerCase() === ref.toLowerCase() && a.status === "Ativo");
+      if (!af) return;
+      refDetectadoCodigo = af.codigo;
+      sessionStorage.setItem(REF_SESSION_KEY, af.codigo);
+      if (!cliqueRegistrado) {
         cliqueRegistrado = true;
-        refDetectadoCodigo = af.codigo;
         af.cliques = Number(af.cliques || 0) + 1;
         salvarEstado(state, true);
-        showToast(`Link de afiliado detectado: ${af.nomeCompleto} (${af.codigo})`);
+        showToast(`Indicação ativa: ${af.nomeCompleto} (${af.codigo})`);
       }
     }
 
     function gerarCodigo() {
       if (!exigirAdmin()) return;
-      const num = Math.floor(1000 + Math.random() * 9000);
-      document.getElementById("codigo").value = "MEL" + num;
+      document.getElementById("codigo").value = "MEL" + Math.floor(1000 + Math.random() * 9000);
     }
 
-    function iniciais(nome) {
-      return (nome || "AF")
-        .split(" ")
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((p) => p[0].toUpperCase())
-        .join("");
-    }
+    const iniciais = (nome) => (nome || "AF").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
 
     function calcularTotais() {
       const ativos = state.afiliados.filter((a) => a.status === "Ativo").length;
       const vendasAfiliados = state.afiliados.reduce((acc, a) => acc + Number(a.vendasValor || 0), 0);
       const vendasPedidos = state.conversoes.reduce((acc, c) => acc + Number(c.valor || 0), 0);
-      const comissaoTotal = state.afiliados.reduce((acc, a) => acc + Number(a.comissaoAcumulada || 0), 0);
-      const pendentes = state.afiliados
-        .filter((a) => a.status !== "Ativo")
-        .reduce((acc, a) => acc + Number(a.comissaoAcumulada || 0), 0);
-      const pagas = Math.max(0, comissaoTotal - pendentes);
+      const pendentes = state.conversoes
+        .filter((c) => Number(c.comissao || 0) > 0 && c.statusComissao !== "Aprovada")
+        .reduce((acc, c) => acc + Number(c.comissao || 0), 0);
+      const pagas = state.afiliados.reduce((acc, a) => acc + Number(a.comissaoAcumulada || 0), 0);
       const estoqueTotal = state.produtos.reduce((acc, p) => acc + Number(p.estoque || 0), 0);
       const saldoLancamentos = state.lancamentosFin.reduce((acc, l) => {
         const val = Number(l.valor || 0);
@@ -2632,59 +2271,44 @@
         if (l.tipo === "Despesa" || l.tipo === "Comissão Paga") return acc - val;
         return acc;
       }, 0);
-
       return { ativos, vendasAfiliados, vendasPedidos, pendentes, pagas, estoqueTotal, saldoLancamentos };
     }
 
     function renderizarKpis() {
       const { ativos, vendasAfiliados, vendasPedidos, pendentes, pagas, estoqueTotal, saldoLancamentos } = calcularTotais();
-
       document.getElementById("kpiAtivos").textContent = ativos;
       document.getElementById("kpiVendas").textContent = fmtBRL(vendasAfiliados);
       document.getElementById("kpiPendentes").textContent = fmtBRL(pendentes);
       document.getElementById("kpiPagas").textContent = fmtBRL(pagas);
       document.getElementById("destaqueGrafico").textContent = fmtBRL(vendasAfiliados);
-
       document.getElementById("dashFaturamento").textContent = fmtBRL(vendasPedidos + saldoLancamentos);
       document.getElementById("dashPedidos").textContent = state.conversoes.length;
       document.getElementById("dashAfiliados").textContent = ativos;
       document.getElementById("dashEstoque").textContent = `${estoqueTotal} un`;
-
       document.getElementById("finVendas").textContent = fmtBRL(vendasPedidos);
       document.getElementById("finPendentes").textContent = fmtBRL(pendentes);
       document.getElementById("finPagas").textContent = fmtBRL(pagas);
       document.getElementById("finLancamentos").textContent = fmtBRL(saldoLancamentos);
-
       document.getElementById("relTotalProdutos").textContent = state.produtos.length;
       document.getElementById("relTotalAfiliados").textContent = state.afiliados.length;
       document.getElementById("relTotalClientes").textContent = state.clientes.length;
       document.getElementById("relTotalConversoes").textContent = state.conversoes.length;
-
-      const qtdCarrinho = carrinho.reduce((acc, item) => acc + item.qtd, 0);
-      document.getElementById("badgeCarrinho").textContent = qtdCarrinho;
-      document.getElementById("badgeAlertas").textContent = state.afiliados.filter((a) => a.status === "Pendente").length;
-
-      if (abaAtual === "Afiliados" && ehAdmin) {
-        desenharGrafico(vendasAfiliados);
-      }
+      document.getElementById("badgeCarrinho").textContent = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+      document.getElementById("badgeAlertas").textContent = state.conversoes.filter((c) => c.statusComissao === "Pendente").length;
+      if (abaAtual === "Afiliados" && ehAdmin) desenharGrafico(vendasAfiliados);
     }
 
     function renderizarProdutos() {
       if (!ehAdmin) return;
       const tbody = document.getElementById("tabelaProdutos");
       tbody.innerHTML = "";
-
       if (state.produtos.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#6b7280;padding:18px;">Nenhum produto cadastrado.</td></tr>`;
         return;
       }
-
       state.produtos.forEach((p) => {
-        const badgeClass =
-          p.estoque <= 0 ? "badge-inativo" : p.status === "Baixo giro" ? "badge-pendente" : "badge-ativo";
-        const fotoHtml = p.foto
-          ? `<img class="prod-thumb" src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" />`
-          : `<div class="prod-thumb-placeholder">🍯</div>`;
+        const badgeClass = p.estoque <= 0 ? "badge-inativo" : p.status === "Baixo giro" ? "badge-pendente" : "badge-ativo";
+        const fotoHtml = p.foto ? `<img class="prod-thumb" src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" />` : `<div class="prod-thumb-placeholder">🍯</div>`;
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${fotoHtml}</td>
@@ -2710,12 +2334,6 @@
       if (!ehAdmin) return;
       const tbody = document.getElementById("tabelaEstoque");
       tbody.innerHTML = "";
-
-      if (state.produtos.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:18px;">Nenhum item no estoque.</td></tr>`;
-        return;
-      }
-
       state.produtos.forEach((p) => {
         const situacao = p.estoque <= 0 ? "Sem estoque" : p.estoque < 15 ? "Baixo" : "OK";
         const badge = p.estoque <= 0 ? "badge-inativo" : p.estoque < 15 ? "badge-pendente" : "badge-ativo";
@@ -2745,19 +2363,7 @@
       const embalagem = document.getElementById("estEmbalagem").value.trim();
       const estoque = Number(document.getElementById("estQtd").value);
       const preco = Number(document.getElementById("estPreco").value) || 0;
-      if (!nome || !embalagem || estoque < 0) return;
-
-      state.produtos.push({
-        id: state.nextProdId++,
-        nome,
-        embalagem,
-        preco,
-        estoque,
-        foto: "",
-        comissao: Number(state.config.comissaoPadrao) || 15,
-        status: estoque === 0 ? "Baixo giro" : "Disponível"
-      });
-
+      state.produtos.push({ id: state.nextProdId++, nome, embalagem, preco, estoque, foto: "", comissao: Number(state.config.comissaoPadrao) || 15, status: estoque === 0 ? "Baixo giro" : "Disponível" });
       salvarEstado(state, true);
       e.target.reset();
       showToast("Item adicionado ao estoque!");
@@ -2777,179 +2383,115 @@
       if (!ehAdmin) return;
       const tbody = document.getElementById("tabelaClientes");
       tbody.innerHTML = "";
-
       if (state.clientes.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:18px;">Nenhum cliente na base.</td></tr>`;
         return;
       }
-
       state.clientes.forEach((c, idx) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${escapeHtml(c.nome)}</strong></td>
-          <td>${escapeHtml(c.telefone || "-")}</td>
-          <td>${escapeHtml(c.cidade || "-")}</td>
-          <td>${c.compras}</td>
-          <td><strong>${fmtBRL(c.totalGasto)}</strong></td>
-          <td><button class="btn btn-del" onclick="excluirCliente(${idx})">✕</button></td>
-        `;
+        tr.innerHTML = `<td><strong>${escapeHtml(c.nome)}</strong></td><td>${escapeHtml(c.telefone || "-")}</td><td>${escapeHtml(c.cidade || "-")}</td><td>${c.compras}</td><td><strong>${fmtBRL(c.totalGasto)}</strong></td><td><button class="btn btn-del" onclick="excluirCliente(${idx})">✕</button></td>`;
         tbody.appendChild(tr);
       });
     }
 
     function excluirCliente(idx) {
-      if (!exigirAdmin()) return;
-      const cli = state.clientes[idx];
-      if (!cli) return;
-      if (!confirm(`Excluir o cliente ${cli.nome}?`)) return;
+      if (!exigirAdmin() || !confirm("Excluir este cliente?")) return;
       state.clientes.splice(idx, 1);
       salvarEstado(state, true);
-      showToast("Cliente excluído.");
       renderizarTudo();
     }
 
     function excluirTodosClientes() {
-      if (!exigirAdmin()) return;
-      if (state.clientes.length === 0) return;
-      if (!confirm("Excluir toda a base de clientes?")) return;
+      if (!exigirAdmin() || !confirm("Excluir toda a base de clientes?")) return;
       state.clientes = [];
       salvarEstado(state, true);
-      showToast("Base de clientes excluída.");
       renderizarTudo();
     }
 
     document.getElementById("formCliente").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!exigirAdmin()) return;
-      const nome = document.getElementById("cliNome").value.trim();
-      const telefone = document.getElementById("cliFone").value.trim();
-      const cidade = document.getElementById("cliCidade").value.trim();
-      if (!nome) return;
-
-      state.clientes.unshift({
-        nome,
-        telefone: telefone || "-",
-        cidade: cidade || "-",
-        compras: 0,
-        totalGasto: 0
-      });
-
+      state.clientes.unshift({ nome: document.getElementById("cliNome").value.trim(), telefone: document.getElementById("cliFone").value.trim() || "-", cidade: document.getElementById("cliCidade").value.trim() || "-", compras: 0, totalGasto: 0 });
       salvarEstado(state, true);
       e.target.reset();
-      showToast("Cliente adicionado!");
       renderizarTudo();
     });
 
     function renderizarLancamentosFinanceiros() {
       if (!ehAdmin) return;
       const tbody = document.getElementById("tabelaLancamentosFin");
-      if (!tbody) return;
       tbody.innerHTML = "";
-
       if (state.lancamentosFin.length === 0) {
         tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:16px;">Nenhum lançamento financeiro registrado.</td></tr>`;
         return;
       }
-
       state.lancamentosFin.forEach((l) => {
         const badge = l.tipo === "Entrada" ? "badge-ativo" : "badge-pendente";
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><small>${escapeHtml(l.dataHora)}</small></td>
-          <td><span class="badge ${badge}">${escapeHtml(l.tipo)}</span></td>
-          <td>${escapeHtml(l.descricao)}</td>
-          <td><strong>${fmtBRL(l.valor)}</strong></td>
-          <td><button class="btn btn-del" onclick="excluirLancamentoFin(${l.id})">✕</button></td>
-        `;
+        tr.innerHTML = `<td><small>${escapeHtml(l.dataHora)}</small></td><td><span class="badge ${badge}">${escapeHtml(l.tipo)}</span></td><td>${escapeHtml(l.descricao)}</td><td><strong>${fmtBRL(l.valor)}</strong></td><td><button class="btn btn-del" onclick="excluirLancamentoFin(${l.id})">✕</button></td>`;
         tbody.appendChild(tr);
       });
     }
 
     function excluirLancamentoFin(id) {
-      if (!exigirAdmin()) return;
-      if (!confirm("Excluir este lançamento financeiro?")) return;
+      if (!exigirAdmin() || !confirm("Excluir este lançamento financeiro?")) return;
       state.lancamentosFin = state.lancamentosFin.filter((l) => l.id !== id);
       salvarEstado(state, true);
-      showToast("Lançamento excluído.");
       renderizarTudo();
     }
 
     document.getElementById("formFinanceiro").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!exigirAdmin()) return;
-      const tipo = document.getElementById("finTipo").value;
-      const descricao = document.getElementById("finDesc").value.trim();
-      const valor = Number(document.getElementById("finValor").value);
-      if (!descricao || valor <= 0) return;
-
       const agora = new Date();
       const dataHora = `${String(agora.getDate()).padStart(2, "0")}/${String(agora.getMonth() + 1).padStart(2, "0")}/${agora.getFullYear()} ${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
-
-      state.lancamentosFin.unshift({
-        id: state.nextFinId++,
-        dataHora,
-        tipo,
-        descricao,
-        valor
-      });
-
+      state.lancamentosFin.unshift({ id: state.nextFinId++, dataHora, tipo: document.getElementById("finTipo").value, descricao: document.getElementById("finDesc").value.trim(), valor: Number(document.getElementById("finValor").value) });
       salvarEstado(state, true);
       e.target.reset();
-      showToast("Dado adicionado no financeiro!");
       renderizarTudo();
     });
 
     function renderizarVitrineECarrinho() {
       const vitrine = document.getElementById("vitrineProdutos");
       vitrine.innerHTML = "";
-
-      if (state.produtos.length === 0) {
-        vitrine.innerHTML = `<p style="color:#6b7280;font-size:13px;">Nenhum produto cadastrado ainda.</p>`;
-      } else {
-        state.produtos.forEach((p) => {
-          const semEstoque = Number(p.estoque) <= 0;
-          const imgCardHtml = p.foto
-            ? `<img class="prod-card-img prod-clicavel" src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" title="Clique para ver detalhes do produto" onclick="abrirDetalheProduto(${p.id})" />`
-            : `<div class="prod-card-noimg prod-clicavel" title="Clique para ver detalhes do produto" onclick="abrirDetalheProduto(${p.id})">🍯</div>`;
-          const card = document.createElement("div");
-          card.className = "prod-card";
-          card.innerHTML = `
-            <div>
-              ${imgCardHtml}
-              <span class="prod-titulo-link" title="Clique para ver detalhes do produto" onclick="abrirDetalheProduto(${p.id})">${escapeHtml(p.nome)}</span>
-              <div class="prod-meta">${escapeHtml(p.embalagem)} • Estoque: ${p.estoque} un</div>
-              <div class="prod-preco">${fmtBRL(p.preco)}</div>
-            </div>
-            <div class="prod-card-btns">
-              <button class="btn btn-primary" style="margin-top:0;" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;margin-top:0;'" : ""} onclick="adicionarAoCarrinho(${p.id})">
-                ${semEstoque ? "Esgotado" : "+ Adicionar ao Carrinho"}
-              </button>
-              <button class="btn-comprar-card" ${semEstoque ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="comprarProdutoDireto(${p.id})">
-                ⚡ Comprar Agora
-              </button>
-            </div>
-          `;
-          vitrine.appendChild(card);
-        });
-      }
+      state.produtos.forEach((p) => {
+        const semEstoque = Number(p.estoque) <= 0;
+        const imgCardHtml = p.foto
+          ? `<img class="prod-card-img prod-clicavel" src="${escapeHtml(p.foto)}" alt="${escapeHtml(p.nome)}" onclick="abrirDetalheProduto(${p.id})" />`
+          : `<div class="prod-card-noimg prod-clicavel" onclick="abrirDetalheProduto(${p.id})">🍯</div>`;
+        const card = document.createElement("div");
+        card.className = "prod-card";
+        card.innerHTML = `
+          <div>
+            ${imgCardHtml}
+            <span class="prod-titulo-link" onclick="abrirDetalheProduto(${p.id})">${escapeHtml(p.nome)}</span>
+            <div class="prod-meta">${escapeHtml(p.embalagem)} • Estoque: ${p.estoque} un</div>
+            <div class="prod-preco">${fmtBRL(p.preco)}</div>
+          </div>
+          <div class="prod-card-btns">
+            <button class="btn btn-primary" style="margin-top:0;" ${semEstoque ? "disabled" : ""} onclick="adicionarAoCarrinho(${p.id})">${semEstoque ? "Esgotado" : "+ Adicionar ao Carrinho"}</button>
+            <button class="btn-comprar-card" ${semEstoque ? "disabled" : ""} onclick="comprarProdutoDireto(${p.id})">⚡ Comprar Agora</button>
+          </div>
+        `;
+        vitrine.appendChild(card);
+      });
 
       renderizarDetalheProduto();
 
-      const selectAf = document.getElementById("chkAfiliado");
-      const valorAtualSelect = selectAf.value || refDetectadoCodigo;
-      selectAf.innerHTML = `<option value="">Venda direta (sem afiliado)</option>`;
-      state.afiliados.forEach((a) => {
-        const opt = document.createElement("option");
-        opt.value = a.codigo;
-        opt.textContent = `${a.nomeCompleto} (${a.codigo} - ${a.percentualComissao}%)`;
-        if (valorAtualSelect && valorAtualSelect.toLowerCase() === a.codigo.toLowerCase()) {
-          opt.selected = true;
-        }
-        selectAf.appendChild(opt);
-      });
+      const afTravado = obterAfiliadoTravadoAtivo();
+      document.getElementById("refAtivoBadge").textContent = afTravado ? `Indicação: ${afTravado.codigo}` : "Venda direta";
 
-      const badgeRef = document.getElementById("refAtivoBadge");
-      badgeRef.textContent = selectAf.value ? `Afiliado: ${selectAf.value}` : "Venda direta";
+      const selectAf = document.getElementById("chkAfiliado");
+      if (selectAf) {
+        selectAf.innerHTML = `<option value="">Automático pelo link (?ref=)</option>`;
+        state.afiliados.forEach((a) => {
+          const opt = document.createElement("option");
+          opt.value = a.codigo;
+          opt.textContent = `${a.nomeCompleto} (${a.codigo} - ${a.percentualComissao}%)`;
+          if (afTravado && afTravado.codigo === a.codigo) opt.selected = true;
+          selectAf.appendChild(opt);
+        });
+      }
 
       const lista = document.getElementById("listaCarrinho");
       const btnIniciarCompra = document.getElementById("btnIniciarCompra");
@@ -2970,10 +2512,7 @@
           const row = document.createElement("div");
           row.className = "cart-item";
           row.innerHTML = `
-            <div>
-              <strong>${escapeHtml(item.nome)}</strong><br/>
-              <small style="color:#6b7280">${item.qtd} x ${fmtBRL(item.preco)} = <strong>${fmtBRL(subtotal)}</strong></small>
-            </div>
+            <div><strong>${escapeHtml(item.nome)}</strong><br/><small style="color:#6b7280">${item.qtd} x ${fmtBRL(item.preco)} = <strong>${fmtBRL(subtotal)}</strong></small></div>
             <div class="actions">
               <button class="btn btn-copy" onclick="alterarQtdCarrinho(${item.produtoId}, -1)">-</button>
               <button class="btn btn-copy" onclick="alterarQtdCarrinho(${item.produtoId}, 1)">+</button>
@@ -2982,14 +2521,9 @@
           `;
           lista.appendChild(row);
         });
-
         document.getElementById("totalCarrinho").textContent = fmtBRL(total);
-        if (usuarioLogado) {
-          btnIniciarCompra.style.display = "none";
-          formCheckout.style.display = "flex";
-        } else {
-          btnIniciarCompra.style.display = "block";
-        }
+        if (usuarioLogado) { btnIniciarCompra.style.display = "none"; formCheckout.style.display = "flex"; }
+        else btnIniciarCompra.style.display = "block";
         atualizarInstrucaoPagamento(total);
       }
 
@@ -2997,87 +2531,40 @@
       if (boxMeusPedidos && usuarioLogado) {
         const emailUser = (usuarioLogado.email || "").toLowerCase();
         const meus = state.conversoes.filter((c) => (c.clienteEmail || "").toLowerCase() === emailUser);
-        if (meus.length === 0) {
-          boxMeusPedidos.innerHTML = `<p style="color:#6b7280;">Nenhum pedido registrado nesta conta ainda.</p>`;
-        } else {
-          boxMeusPedidos.innerHTML = meus.map((m) => `
-            <div style="padding:6px 0;border-bottom:1px solid #f3f4f6;">
-              <strong>${escapeHtml(m.pedido)}</strong> • ${fmtBRL(m.valor)} (${escapeHtml(m.pagamento || "Mercado Pago")})<br/>
-              <small style="color:#6b7280;">${escapeHtml(m.dataHora)}</small>
-            </div>
-          `).join("");
-        }
+        boxMeusPedidos.innerHTML = meus.length === 0
+          ? `<p style="color:#6b7280;">Nenhum pedido registrado nesta conta ainda.</p>`
+          : meus.map((m) => `<div style="padding:6px 0;border-bottom:1px solid #f3f4f6;"><strong>${escapeHtml(m.pedido)}</strong> • ${fmtBRL(m.valor)}<br/><small style="color:#6b7280;">${escapeHtml(m.dataHora)}</small></div>`).join("");
       }
     }
 
     function atualizarInstrucaoPagamento(totalOverride) {
       const box = document.getElementById("instrucaoPagamento");
-      const mpLink = obterLinkMercadoPago();
-      const apiUrl = obterApiMercadoPago();
       if (!box) return;
       const forma = document.getElementById("chkPagamento").value;
-      const total = typeof totalOverride === "number"
-        ? totalOverride
-        : obterTotalCarrinhoNumero();
+      const total = typeof totalOverride === "number" ? totalOverride : obterTotalCarrinhoNumero();
       const valorColar = formatarValorParaColar(total);
-      const chavePix = state.config.pix || "Não configurada";
-
-      const botaoCopiarHtml = `
-        <div style="margin-top:6px;">
-          <button type="button" class="btn-copiar-valor" onclick="copiarValorExatoCarrinho()">
-            📋 Copiar Valor Exato (${escapeHtml(valorColar)})
-          </button>
-        </div>
-      `;
-
+      const mpLink = obterLinkMercadoPago();
+      const apiUrl = obterApiMercadoPago();
+      const botaoCopiarHtml = `<div style="margin-top:6px;"><button type="button" class="btn-copiar-valor" onclick="copiarValorExatoCarrinho()">📋 Copiar Valor Exato (${escapeHtml(valorColar)})</button></div>`;
       if (forma === "Mercado Pago") {
-        if (apiUrl) {
-          box.innerHTML = `
-            <strong>Mercado Pago (Checkout Automático):</strong> Valor exato de <strong>${fmtBRL(total)}</strong> será enviado automaticamente para a tela do Mercado Pago ao clicar em <strong>Pagar no Mercado Pago</strong>.
-          `;
-        } else {
-          box.innerHTML = `
-            <strong>Mercado Pago:</strong> Valor exato: <strong>${fmtBRL(total)}</strong>.<br/>
-            Ao clicar em <strong>Pagar no Mercado Pago</strong>, o valor <strong>${escapeHtml(valorColar)}</strong> é copiado automaticamente para colar na tela de pagamento.<br/>
-            Link: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>
-            ${botaoCopiarHtml}
-          `;
-        }
+        box.innerHTML = apiUrl
+          ? `<strong>Mercado Pago:</strong> Valor exato de <strong>${fmtBRL(total)}</strong> será enviado ao clicar em <strong>Pagar no Mercado Pago</strong>.`
+          : `<strong>Mercado Pago:</strong> ${fmtBRL(total)} • <a href="${escapeHtml(mpLink)}" target="_blank">${escapeHtml(mpLink)}</a>${botaoCopiarHtml}`;
       } else if (forma === "Pix") {
-        box.innerHTML = `
-          <strong>Pix:</strong> <code>${escapeHtml(chavePix)}</code> • Valor: <strong>${fmtBRL(total)}</strong>.<br/>
-          Link Mercado Pago: <a href="${escapeHtml(mpLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(mpLink)}</a>
-          ${botaoCopiarHtml}
-        `;
-      } else if (forma === "Cartão") {
-        box.innerHTML = `
-          <strong>Cartão:</strong> Valor exato de <strong>${fmtBRL(total)}</strong> via Mercado Pago.
-          ${botaoCopiarHtml}
-        `;
-      } else if (forma === "Dinheiro") {
-        box.innerHTML = `<strong>Dinheiro:</strong> Valor exato de <strong>${fmtBRL(total)}</strong>.`;
+        box.innerHTML = `<strong>Pix:</strong> <code>${escapeHtml(state.config.pix || "Não configurada")}</code> • <strong>${fmtBRL(total)}</strong>.${botaoCopiarHtml}`;
       } else {
-        box.innerHTML = `<strong>WhatsApp:</strong> Pedido de <strong>${fmtBRL(total)}</strong>.${botaoCopiarHtml}`;
+        box.innerHTML = `<strong>${escapeHtml(forma)}:</strong> <strong>${fmtBRL(total)}</strong>.`;
       }
     }
 
     function adicionarAoCarrinho(produtoId) {
       const prod = state.produtos.find((p) => p.id === produtoId);
-      if (!prod || prod.estoque <= 0) {
-        showToast("Produto sem estoque disponível.");
-        return;
-      }
+      if (!prod || prod.estoque <= 0) return showToast("Produto sem estoque disponível.");
       const existente = carrinho.find((c) => c.produtoId === produtoId);
-      const qtdAtual = existente ? existente.qtd : 0;
-      if (qtdAtual + 1 > prod.estoque) {
-        showToast("Quantidade máxima em estoque atingida para este produto.");
-        return;
-      }
       if (existente) {
+        if (existente.qtd + 1 > prod.estoque) return showToast("Quantidade máxima em estoque atingida.");
         existente.qtd += 1;
-      } else {
-        carrinho.push({ produtoId: prod.id, nome: prod.nome, preco: prod.preco, comissao: prod.comissao, qtd: 1 });
-      }
+      } else carrinho.push({ produtoId: prod.id, nome: prod.nome, preco: prod.preco, comissao: prod.comissao, qtd: 1 });
       showToast(`${prod.nome} adicionado ao carrinho.`);
       renderizarTudo();
     }
@@ -3087,37 +2574,19 @@
       if (idx === -1) return;
       const prod = state.produtos.find((p) => p.id === produtoId);
       const novaQtd = carrinho[idx].qtd + delta;
-      if (novaQtd <= 0) {
-        carrinho.splice(idx, 1);
-      } else if (prod && novaQtd > prod.estoque) {
-        showToast("Sem estoque suficiente para aumentar mais.");
-        return;
-      } else {
-        carrinho[idx].qtd = novaQtd;
-      }
+      if (novaQtd <= 0) carrinho.splice(idx, 1);
+      else if (prod && novaQtd > prod.estoque) return showToast("Sem estoque suficiente.");
+      else carrinho[idx].qtd = novaQtd;
       renderizarTudo();
     }
 
-    function removerDoCarrinho(produtoId) {
-      carrinho = carrinho.filter((c) => c.produtoId !== produtoId);
-      renderizarTudo();
-    }
+    function removerDoCarrinho(produtoId) { carrinho = carrinho.filter((c) => c.produtoId !== produtoId); renderizarTudo(); }
 
     function excluirProduto(id) {
-      if (!exigirAdmin()) return;
-      const prod = state.produtos.find((p) => p.id === id);
-      if (!prod) return;
-      if (!confirm(`Excluir ${prod.nome}?`)) return;
-      if (produtoEmEdicaoId === id) {
-        prepararNovoProduto();
-      }
-      if (produtoDetalheId === id) {
-        produtoDetalheId = null;
-      }
+      if (!exigirAdmin() || !confirm("Excluir este produto?")) return;
       state.produtos = state.produtos.filter((p) => p.id !== id);
       carrinho = carrinho.filter((c) => c.produtoId !== id);
       salvarEstado(state, true);
-      showToast(`Item ${prod.nome} excluído.`);
       renderizarTudo();
     }
 
@@ -3130,66 +2599,26 @@
       const estoque = Number(document.getElementById("prodEstoque").value);
       const comissao = Number(document.getElementById("prodComissao").value) || state.config.comissaoPadrao;
       const status = document.getElementById("prodStatus").value;
-      const fotoUrl = document.getElementById("prodFotoUrl").value.trim();
-      const fotoInformada = fotoProdutoBase64 || fotoUrl;
-
-      if (!nome || !embalagem || preco <= 0 || estoque < 0) return;
-
+      const fotoInformada = fotoProdutoBase64 || document.getElementById("prodFotoUrl").value.trim();
       if (produtoEmEdicaoId !== null) {
         const prod = state.produtos.find((p) => p.id === produtoEmEdicaoId);
         if (prod) {
-          prod.nome = nome;
-          prod.embalagem = embalagem;
-          prod.preco = preco;
-          prod.estoque = estoque;
-          prod.comissao = comissao;
-          prod.status = status;
-          if (fotoInformada) {
-            prod.foto = fotoInformada;
-          }
-          carrinho.forEach((item) => {
-            if (item.produtoId === prod.id) {
-              item.nome = prod.nome;
-              item.preco = prod.preco;
-              item.comissao = prod.comissao;
-            }
-          });
-          salvarEstado(state, true);
-          prepararNovoProduto();
-          showToast(`Produto "${nome}" atualizado!`);
-          renderizarTudo();
-          return;
+          prod.nome = nome; prod.embalagem = embalagem; prod.preco = preco; prod.estoque = estoque; prod.comissao = comissao; prod.status = status;
+          if (fotoInformada) prod.foto = fotoInformada;
         }
+      } else {
+        state.produtos.push({ id: state.nextProdId++, nome, embalagem, preco, estoque, foto: fotoInformada || "", comissao, status });
       }
-
-      state.produtos.push({
-        id: state.nextProdId++,
-        nome,
-        embalagem,
-        preco,
-        estoque,
-        foto: fotoInformada || "",
-        comissao,
-        status
-      });
-
       salvarEstado(state, true);
       prepararNovoProduto();
-      showToast(`Produto "${nome}" cadastrado!`);
+      showToast("Produto salvo!");
       renderizarTudo();
     });
 
     document.getElementById("formCheckout").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!usuarioLogado) {
-        abrirCheckoutAposLogin = true;
-        abrirModalLogin("FAÇA LOGIN PARA FINALIZAR SUA COMPRA");
-        return;
-      }
-      if (carrinho.length === 0) {
-        showToast("Adicione pelo menos 1 produto ao carrinho antes de finalizar.");
-        return;
-      }
+      if (!usuarioLogado) { abrirCheckoutAposLogin = true; abrirModalLogin("ENTRE COM GOOGLE PARA FINALIZAR"); return; }
+      if (carrinho.length === 0) return showToast("Adicione pelo menos 1 produto ao carrinho.");
 
       const clienteNome = document.getElementById("chkClienteNome").value.trim();
       const clienteFone = document.getElementById("chkClienteFone").value.trim();
@@ -3199,60 +2628,32 @@
       const clienteCidade = document.getElementById("chkClienteCidade").value.trim();
       const uf = document.getElementById("chkClienteUf").value.trim().toUpperCase();
       const tipoEnvio = document.getElementById("chkTipoEnvio").value;
-      const codigoAf = document.getElementById("chkAfiliado").value.trim();
       const pagamento = document.getElementById("chkPagamento").value;
 
       const cidadeUf = [clienteCidade, uf].filter(Boolean).join(" - ");
-      const enderecoEntrega = [endereco, complemento, cidadeUf, cep ? `CEP ${cep}` : ""]
-        .filter(Boolean)
-        .join(" - ");
+      const enderecoEntrega = [endereco, complemento, cidadeUf, cep ? `CEP ${cep}` : ""].filter(Boolean).join(" - ");
 
-      // Salva o perfil de entrega da conta para as próximas compras
-      salvarPerfilEntregaCliente(usuarioLogado.uid, {
-        nome: clienteNome,
-        fone: clienteFone,
-        cep,
-        endereco,
-        complemento,
-        cidade: clienteCidade,
-        uf,
-        tipoEnvio
-      });
+      salvarPerfilEntregaCliente(usuarioLogado.uid, { nome: clienteNome, fone: clienteFone, cep, endereco, complemento, cidade: clienteCidade, uf, tipoEnvio });
 
       let totalPedido = 0;
-      let comissaoPedido = 0;
-
       carrinho.forEach((item) => {
+        totalPedido += item.preco * item.qtd;
         const prod = state.produtos.find((p) => p.id === item.produtoId);
-        const subtotal = item.preco * item.qtd;
-        totalPedido += subtotal;
-        if (prod) {
-          prod.estoque = Math.max(0, Number(prod.estoque) - item.qtd);
-        }
+        if (prod) prod.estoque = Math.max(0, Number(prod.estoque) - item.qtd);
       });
 
-      const af = codigoAf ? state.afiliados.find((a) => a.codigo === codigoAf) : null;
-      if (af) {
-        comissaoPedido = totalPedido * (Number(af.percentualComissao) / 100);
-        af.vendasQtd = Number(af.vendasQtd || 0) + 1;
-        af.vendasValor = Number(af.vendasValor || 0) + totalPedido;
-        af.comissaoAcumulada = Number(af.comissaoAcumulada || 0) + comissaoPedido;
-      }
+      const af = obterAfiliadoTravadoAtivo();
+      const compradorEmail = (usuarioLogado.email || "").trim().toLowerCase();
+      const afiliadoEmail = (af?.email || "").trim().toLowerCase();
+      const elegivelComissao = Boolean(af && (!compradorEmail || compradorEmail !== afiliadoEmail));
+      const comissaoPedido = elegivelComissao ? totalPedido * (Number(af.percentualComissao) / 100) : 0;
 
       const clienteExistente = state.clientes.find((c) => c.nome.toLowerCase() === clienteNome.toLowerCase());
       if (clienteExistente) {
         clienteExistente.compras += 1;
         clienteExistente.totalGasto = Number(clienteExistente.totalGasto || 0) + totalPedido;
-        if (clienteFone) clienteExistente.telefone = clienteFone;
-        if (cidadeUf) clienteExistente.cidade = cidadeUf;
       } else {
-        state.clientes.unshift({
-          nome: clienteNome,
-          telefone: clienteFone || "-",
-          cidade: cidadeUf || "-",
-          compras: 1,
-          totalGasto: totalPedido
-        });
+        state.clientes.unshift({ nome: clienteNome, telefone: clienteFone || "-", cidade: cidadeUf || "-", compras: 1, totalGasto: totalPedido });
       }
 
       const agora = new Date();
@@ -3261,27 +2662,20 @@
 
       state.conversoes.unshift({
         dataHora,
-        afiliadoNome: af ? af.nomeCompleto : "Venda Direta",
-        clienteNome,
-        clienteFone,
-        clienteCidade: cidadeUf,
-        cep,
-        uf,
-        tipoEnvio,
-        enderecoEntrega,
+        afiliadoNome: elegivelComissao ? af.nomeCompleto : "Venda Direta",
+        afiliadoCodigo: elegivelComissao ? af.codigo : "",
+        statusComissao: elegivelComissao ? "Pendente" : "Sem comissão",
+        clienteNome, clienteFone, clienteCidade: cidadeUf, cep, uf, tipoEnvio, enderecoEntrega,
         clienteEmail: usuarioLogado.email || "",
         clienteUid: usuarioLogado.uid || "",
-        pagamento,
-        pedido: numPedido,
-        valor: totalPedido,
-        comissao: comissaoPedido
+        pagamento, pedido: numPedido, valor: totalPedido, comissao: comissaoPedido
       });
 
       carrinho = [];
       salvarEstado(state, true);
       document.getElementById("formCheckout").style.display = "none";
       document.getElementById("btnIniciarCompra").style.display = "block";
-      showToast(`Pedido ${numPedido} registrado! Endereço salvo na sua conta.`);
+      showToast(`Pedido ${numPedido} registrado!`);
       renderizarTudo();
     });
 
@@ -3289,96 +2683,75 @@
       if (!ehAdmin) return;
       const busca = document.getElementById("buscaInput").value.trim().toLowerCase();
       const status = document.getElementById("statusSelect").value;
-
-      const lista = state.afiliados.filter((a) => {
-        const matchBusca =
-          !busca ||
-          a.nomeCompleto.toLowerCase().includes(busca) ||
-          a.codigo.toLowerCase().includes(busca) ||
-          a.email.toLowerCase().includes(busca);
-        const matchStatus = status === "Todos os status" || a.status === status;
-        return matchBusca && matchStatus;
-      });
-
+      const lista = state.afiliados.filter((a) => (!busca || a.nomeCompleto.toLowerCase().includes(busca) || a.codigo.toLowerCase().includes(busca) || a.email.toLowerCase().includes(busca)) && (status === "Todos os status" || a.status === status));
       const tbody = document.getElementById("tabelaAfiliados");
       tbody.innerHTML = "";
-
       if (lista.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#6b7280;padding:18px;">Nenhum afiliado cadastrado.</td></tr>`;
         return;
       }
-
       lista.forEach((a) => {
-        const badgeClass =
-          a.status === "Ativo" ? "badge-ativo" : a.status === "Pendente" ? "badge-pendente" : "badge-inativo";
-
+        const linkLimpo = construirLinkAfiliadoLimpo(a.codigo);
+        const badgeClass = a.status === "Ativo" ? "badge-ativo" : a.status === "Pendente" ? "badge-pendente" : "badge-inativo";
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>
-            <div class="af-cell">
-              <div class="avatar">${iniciais(a.nomeCompleto)}</div>
-              <div>
-                <strong>${escapeHtml(a.nomeCompleto)}</strong><br/>
-                <small style="color:#6b7280">${escapeHtml(a.codigo)} • ${a.percentualComissao}%</small>
-              </div>
-            </div>
-          </td>
-          <td>
-            <div class="link-box">
-              <span class="link-text" title="${escapeHtml(a.linkExclusivo)}">${escapeHtml(a.linkExclusivo)}</span>
-              <button class="btn btn-copy" title="Copiar link" onclick="copiarLink('${escapeJs(a.linkExclusivo)}')">📋</button>
-            </div>
-          </td>
+          <td><div class="af-cell"><div class="avatar">${iniciais(a.nomeCompleto)}</div><div><strong>${escapeHtml(a.nomeCompleto)}</strong><br/><small style="color:#6b7280">${escapeHtml(a.codigo)} • ${a.percentualComissao}%</small></div></div></td>
+          <td><div class="link-box"><span class="link-text" title="${escapeHtml(linkLimpo)}">${escapeHtml(linkLimpo)}</span><button class="btn btn-copy" onclick="copiarLink('${escapeJs(linkLimpo)}')">📋</button></div></td>
           <td>${Number(a.cliques).toLocaleString("pt-BR")}</td>
           <td><strong>${a.vendasQtd}</strong></td>
           <td><strong>${fmtBRL(a.comissaoAcumulada)}</strong></td>
           <td><span class="badge ${badgeClass}">${escapeHtml(a.status)}</span></td>
-          <td>
-            <div class="actions">
-              <button class="btn btn-edit" title="Alternar status" onclick="alternarStatus(${a.id})">Status</button>
-              <button class="btn btn-del" title="Excluir afiliado" onclick="excluirAfiliado(${a.id})">✕</button>
-            </div>
-          </td>
+          <td><div class="actions"><button class="btn btn-edit" onclick="alternarStatus(${a.id})">Status</button><button class="btn btn-del" onclick="excluirAfiliado(${a.id})">✕</button></div></td>
         `;
         tbody.appendChild(tr);
       });
     }
 
+    function aprovarComissaoPedido(idx) {
+      if (!exigirAdmin()) return;
+      const p = state.conversoes[idx];
+      if (!p || p.statusComissao === "Aprovada" || Number(p.comissao || 0) <= 0) return;
+      const af = state.afiliados.find((a) => a.codigo === p.afiliadoCodigo);
+      if (af) {
+        af.vendasQtd = Number(af.vendasQtd || 0) + 1;
+        af.vendasValor = Number(af.vendasValor || 0) + Number(p.valor || 0);
+        af.comissaoAcumulada = Number(af.comissaoAcumulada || 0) + Number(p.comissao || 0);
+      }
+      p.statusComissao = "Aprovada";
+      const agora = new Date();
+      const dataHora = `${String(agora.getDate()).padStart(2, "0")}/${String(agora.getMonth() + 1).padStart(2, "0")}/${agora.getFullYear()} ${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
+      state.lancamentosFin.unshift({ id: state.nextFinId++, dataHora, tipo: "Comissão Paga", descricao: `Comissão ${p.pedido} — ${p.afiliadoNome}`, valor: Number(p.comissao || 0) });
+      salvarEstado(state, true);
+      showToast(`Comissão do pedido ${p.pedido} aprovada!`);
+      renderizarTudo();
+    }
+
     function renderizarPedidos() {
       if (!ehAdmin) return;
       const tbody = document.getElementById("tabelaPedidos");
-      if (!tbody) return;
       tbody.innerHTML = "";
-
       if (state.conversoes.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#6b7280;padding:18px;">Nenhum pedido realizado.</td></tr>`;
         return;
       }
-
       state.conversoes.forEach((c, idx) => {
         const ehFora = (c.uf && c.uf.toUpperCase() !== UF_BASE_LOJA) || c.tipoEnvio === "Envio interestadual";
-        const seloEnvio = ehFora
-          ? `<span class="badge badge-pendente">Interestadual ${escapeHtml(c.uf || "")}</span>`
-          : `<span class="badge badge-ativo">${escapeHtml(c.tipoEnvio || "Entrega local")}</span>`;
-
+        const seloEnvio = ehFora ? `<span class="badge badge-pendente">Interestadual ${escapeHtml(c.uf || "")}</span>` : `<span class="badge badge-ativo">${escapeHtml(c.tipoEnvio || "Entrega local")}</span>`;
+        const podeAprovar = c.statusComissao === "Pendente" && Number(c.comissao || 0) > 0;
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${escapeHtml(c.pedido)}</strong></td>
           <td>${escapeHtml(c.dataHora)}</td>
-          <td>
-            <strong>${escapeHtml(c.clienteNome || "-")}</strong> (${escapeHtml(c.afiliadoNome)}) ${seloEnvio}<br/>
-            <small style="color:#4b5563;">📍 ${escapeHtml(c.enderecoEntrega || c.clienteCidade || "Endereço não informado")}</small>
-          </td>
+          <td><strong>${escapeHtml(c.clienteNome || "-")}</strong> (${escapeHtml(c.afiliadoNome)}) ${seloEnvio}<br/><small style="color:#4b5563;">📍 ${escapeHtml(c.enderecoEntrega || c.clienteCidade || "Endereço não informado")}</small></td>
           <td>${escapeHtml(c.pagamento || "Mercado Pago")}</td>
           <td>${fmtBRL(c.valor)}</td>
-          <td style="color:#166534;font-weight:700;">${fmtBRL(c.comissao)}</td>
-          <td>
-            <div class="actions">
-              <button class="btn btn-edit" title="Gerar etiqueta de entrega" onclick="imprimirEtiquetaPedido(${idx})">🏷️ Etiqueta</button>
-              <button class="btn btn-copy" title="Copiar endereço" onclick="copiarLink('${escapeJs(c.enderecoEntrega || c.clienteCidade || "")}')">📍</button>
-              <button class="btn btn-del" title="Excluir pedido" onclick="excluirPedido(${idx})">✕</button>
-            </div>
-          </td>
+          <td><strong style="color:#166534;">${fmtBRL(c.comissao)}</strong><br/><small>${escapeHtml(c.statusComissao || "Pendente")}</small></td>
+          <td><div class="actions">
+            ${podeAprovar ? `<button class="btn btn-sale" onclick="aprovarComissaoPedido(${idx})">✓ Aprovar</button>` : ""}
+            <button class="btn btn-edit" onclick="imprimirEtiquetaPedido(${idx})">🏷️ Etiqueta</button>
+            <button class="btn btn-copy" onclick="copiarLink('${escapeJs(c.enderecoEntrega || c.clienteCidade || "")}')">📍</button>
+            <button class="btn btn-del" onclick="excluirPedido(${idx})">✕</button>
+          </div></td>
         `;
         tbody.appendChild(tr);
       });
@@ -3388,124 +2761,21 @@
       if (!exigirAdmin()) return;
       const p = state.conversoes[idx];
       if (!p) return;
-
       const remetenteNome = (state.config && state.config.empresa) || "CARBOMEL | Mel Puro";
-      const remetenteCidade = "Salvador - BA";
-      const destNome = p.clienteNome || "Cliente não informado";
-      const destFone = p.clienteFone || p.telefone || "-";
-      const destEndereco = p.enderecoEntrega || p.clienteCidade || "Endereço não informado";
-      const destCep = p.cep || "-";
-      const tipoEnvio = p.tipoEnvio || "Entrega / Envio";
-      const uf = p.uf || "";
-
       const win = window.open("", "_blank", "width=460,height=640");
-      if (!win) {
-        showToast("Pop-up bloqueado! Permita pop-ups para imprimir a etiqueta.");
-        return;
-      }
-
+      if (!win) return showToast("Pop-up bloqueado! Permita pop-ups para imprimir.");
       win.document.write(`
-        <!DOCTYPE html>
-        <html lang="pt-BR">
-        <head>
-          <meta charset="UTF-8" />
-          <title>Etiqueta ${escapeHtml(p.pedido)}</title>
-          <style>
-            @page { size: 100mm 150mm; margin: 5mm; }
-            * { box-sizing: border-box; font-family: Arial, sans-serif; }
-            body { margin: 0; padding: 10px; background: #fff; color: #000; }
-            .etiqueta {
-              width: 100%;
-              border: 2px solid #000;
-              border-radius: 6px;
-              padding: 12px;
-            }
-            .topo {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              border-bottom: 2px solid #000;
-              padding-bottom: 8px;
-              margin-bottom: 10px;
-            }
-            .marca { font-size: 18px; font-weight: 900; }
-            .pedido { font-size: 14px; font-weight: 800; background: #000; color: #fff; padding: 4px 8px; border-radius: 4px; }
-            .bloco {
-              border: 1px solid #000;
-              border-radius: 4px;
-              padding: 10px;
-              margin-bottom: 10px;
-            }
-            .titulo-bloco {
-              font-size: 11px;
-              font-weight: 900;
-              text-transform: uppercase;
-              letter-spacing: 0.5px;
-              margin-bottom: 5px;
-              color: #333;
-            }
-            .nome-dest { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
-            .texto { font-size: 13px; line-height: 1.4; }
-            .cep { font-size: 15px; font-weight: 900; margin-top: 6px; }
-            .rodape {
-              font-size: 11px;
-              display: flex;
-              justify-content: space-between;
-              border-top: 1px dashed #000;
-              padding-top: 8px;
-            }
-            .no-print {
-              margin-top: 14px;
-              text-align: center;
-            }
-            .no-print button {
-              background: #f5b700;
-              border: none;
-              padding: 10px 18px;
-              font-size: 14px;
-              font-weight: 800;
-              border-radius: 6px;
-              cursor: pointer;
-            }
-            @media print {
-              .no-print { display: none; }
-              body { padding: 0; }
-            }
-          </style>
-        </head>
+        <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><title>Etiqueta ${escapeHtml(p.pedido)}</title>
+        <style>@page{size:100mm 150mm;margin:5mm;}*{box-sizing:border-box;font-family:Arial,sans-serif;}body{margin:0;padding:10px;}.etiqueta{border:2px solid #000;border-radius:6px;padding:12px;}.topo{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px;}.marca{font-size:18px;font-weight:900;}.pedido{font-size:14px;font-weight:800;background:#000;color:#fff;padding:4px 8px;border-radius:4px;}.bloco{border:1px solid #000;border-radius:4px;padding:10px;margin-bottom:10px;}.titulo-bloco{font-size:11px;font-weight:900;color:#333;margin-bottom:5px;}.nome-dest{font-size:16px;font-weight:900;margin-bottom:4px;}.texto{font-size:13px;line-height:1.4;}.cep{font-size:15px;font-weight:900;margin-top:6px;}.rodape{font-size:11px;display:flex;justify-content:space-between;border-top:1px dashed #000;padding-top:8px;}@media print{.no-print{display:none;}}</style></head>
         <body>
           <div class="etiqueta">
-            <div class="topo">
-              <div class="marca">${escapeHtml(remetenteNome)}</div>
-              <div class="pedido">PEDIDO ${escapeHtml(p.pedido)}</div>
-            </div>
-
-            <div class="bloco">
-              <div class="titulo-bloco">DESTINATÁRIO</div>
-              <div class="nome-dest">${escapeHtml(destNome)}</div>
-              <div class="texto">${escapeHtml(destEndereco)}</div>
-              ${uf ? `<div class="texto"><strong>Estado (UF):</strong> ${escapeHtml(uf)}</div>` : ""}
-              <div class="texto"><strong>Tel / WhatsApp:</strong> ${escapeHtml(destFone)}</div>
-              <div class="cep">CEP: ${escapeHtml(destCep)}</div>
-            </div>
-
-            <div class="bloco">
-              <div class="titulo-bloco">REMETENTE</div>
-              <div class="texto"><strong>${escapeHtml(remetenteNome)}</strong></div>
-              <div class="texto">${escapeHtml(remetenteCidade)}</div>
-            </div>
-
-            <div class="rodape">
-              <span><strong>Envio:</strong> ${escapeHtml(tipoEnvio)}</span>
-              <span><strong>Data:</strong> ${escapeHtml(p.dataHora)}</span>
-            </div>
+            <div class="topo"><div class="marca">${escapeHtml(remetenteNome)}</div><div class="pedido">PEDIDO ${escapeHtml(p.pedido)}</div></div>
+            <div class="bloco"><div class="titulo-bloco">DESTINATÁRIO</div><div class="nome-dest">${escapeHtml(p.clienteNome || "-")}</div><div class="texto">${escapeHtml(p.enderecoEntrega || p.clienteCidade || "-")}</div>${p.uf ? `<div class="texto"><strong>UF:</strong> ${escapeHtml(p.uf)}</div>` : ""}<div class="texto"><strong>Tel:</strong> ${escapeHtml(p.clienteFone || "-")}</div><div class="cep">CEP: ${escapeHtml(p.cep || "-")}</div></div>
+            <div class="bloco"><div class="titulo-bloco">REMETENTE</div><div class="texto"><strong>${escapeHtml(remetenteNome)}</strong></div><div class="texto">Salvador - BA</div></div>
+            <div class="rodape"><span><strong>Envio:</strong> ${escapeHtml(p.tipoEnvio || "Entrega local")}</span><span><strong>Data:</strong> ${escapeHtml(p.dataHora)}</span></div>
           </div>
-
-          <div class="no-print">
-            <button onclick="window.print()">🖨️ Imprimir Etiqueta</button>
-          </div>
-        </body>
-        </html>
+          <div class="no-print" style="margin-top:14px;text-align:center;"><button onclick="window.print()" style="background:#f5b700;border:none;padding:10px 18px;font-weight:800;border-radius:6px;cursor:pointer;">🖨️ Imprimir Etiqueta</button></div>
+        </body></html>
       `);
       win.document.close();
       win.focus();
@@ -3513,31 +2783,21 @@
     }
 
     function excluirPedido(idx) {
-      if (!exigirAdmin()) return;
-      const ped = state.conversoes[idx];
-      if (!ped) return;
-      if (!confirm(`Excluir o pedido ${ped.pedido}?`)) return;
+      if (!exigirAdmin() || !confirm("Excluir este pedido?")) return;
       state.conversoes.splice(idx, 1);
       salvarEstado(state, true);
-      showToast(`Pedido ${ped.pedido} excluído.`);
       renderizarTudo();
     }
 
     function excluirTodosPedidos() {
-      if (!exigirAdmin()) return;
-      if (state.conversoes.length === 0) return;
-      if (!confirm("Excluir todos os pedidos realizados?")) return;
+      if (!exigirAdmin() || !confirm("Excluir todos os pedidos realizados?")) return;
       state.conversoes = [];
       salvarEstado(state, true);
-      showToast("Todos os pedidos foram excluídos.");
       renderizarTudo();
     }
 
     function copiarLink(link) {
-      if (!link) {
-        showToast("Nada para copiar.");
-        return;
-      }
+      if (!link) return showToast("Nada para copiar.");
       navigator.clipboard?.writeText(link);
       showToast("Copiado: " + link);
     }
@@ -3548,18 +2808,13 @@
       if (!af) return;
       af.status = af.status === "Ativo" ? "Pendente" : af.status === "Pendente" ? "Inativo" : "Ativo";
       salvarEstado(state, true);
-      showToast(`Status de ${af.nomeCompleto} alterado para ${af.status}.`);
       renderizarTudo();
     }
 
     function excluirAfiliado(id) {
-      if (!exigirAdmin()) return;
-      const af = state.afiliados.find((a) => a.id === id);
-      if (!af) return;
-      if (!confirm(`Deseja remover o afiliado ${af.nomeCompleto}?`)) return;
+      if (!exigirAdmin() || !confirm("Remover este afiliado?")) return;
       state.afiliados = state.afiliados.filter((a) => a.id !== id);
       salvarEstado(state, true);
-      showToast(`Afiliado ${af.nomeCompleto} removido.`);
       renderizarTudo();
     }
 
@@ -3568,44 +2823,35 @@
       if (!exigirAdmin()) return;
       const id = state.nextId++;
       const pct = Number(document.getElementById("percentualComissao").value) || state.config.comissaoPadrao;
-      const codDigitado = document.getElementById("codigo").value.trim().toUpperCase();
-      const codigo = codDigitado || ("AF" + String(id).padStart(3, "0"));
-      const baseLink = window.location.href.split("?")[0].split("#")[0];
-
+      const codigo = document.getElementById("codigo").value.trim().toUpperCase() || ("AF" + String(id).padStart(3, "0"));
       state.afiliados.push({
         id,
         nomeCompleto: document.getElementById("nomeCompleto").value.trim(),
         telefone: document.getElementById("telefone").value.trim(),
-        email: document.getElementById("email").value.trim(),
+        email: document.getElementById("email").value.trim().toLowerCase(),
         percentualComissao: pct,
         codigo,
-        linkExclusivo: `${baseLink}?ref=${encodeURIComponent(codigo)}`,
-        cliques: 0,
-        vendasQtd: 0,
-        vendasValor: 0,
-        comissaoAcumulada: 0,
-        status: "Ativo"
+        linkExclusivo: construirLinkAfiliadoLimpo(codigo),
+        cliques: 0, vendasQtd: 0, vendasValor: 0, comissaoAcumulada: 0, status: "Ativo"
       });
-
       salvarEstado(state, true);
       e.target.reset();
-      showToast("Afiliado cadastrado com sucesso!");
+      showToast("Afiliado cadastrado!");
       renderizarTudo();
     });
 
     document.getElementById("formConfig")?.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!exigirAdmin()) return;
-      const empresa = document.getElementById("cfgEmpresa").value.trim();
-      const slogan = document.getElementById("cfgSlogan").value.trim();
-      const apiMercadoPago = document.getElementById("cfgApiMercadoPago").value.trim() || API_MERCADO_PAGO_PADRAO;
-      const linkMercadoPago = document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO;
-      const pix = document.getElementById("cfgPix").value.trim();
-      const comissaoPadrao = Number(document.getElementById("cfgComissaoPadrao").value);
-
-      state.config = { empresa, slogan, apiMercadoPago, linkMercadoPago, pix, comissaoPadrao };
-      document.getElementById("sidebarSlogan").textContent = slogan;
-      document.getElementById("percentualComissao").value = String(comissaoPadrao);
+      state.config = {
+        empresa: document.getElementById("cfgEmpresa").value.trim(),
+        slogan: document.getElementById("cfgSlogan").value.trim(),
+        apiMercadoPago: document.getElementById("cfgApiMercadoPago").value.trim() || API_MERCADO_PAGO_PADRAO,
+        linkMercadoPago: document.getElementById("cfgMercadoPago").value.trim() || LINK_MERCADO_PAGO_PADRAO,
+        pix: document.getElementById("cfgPix").value.trim(),
+        comissaoPadrao: Number(document.getElementById("cfgComissaoPadrao").value)
+      };
+      document.getElementById("sidebarSlogan").textContent = state.config.slogan || "";
       salvarEstado(state, true);
       atualizarInstrucaoPagamento();
       showToast("Configurações salvas!");
@@ -3614,84 +2860,37 @@
     document.getElementById("formSuporte")?.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!exigirAdmin()) return;
-      const assunto = document.getElementById("supAssunto").value.trim();
-      const mensagem = document.getElementById("supMsg").value.trim();
-      if (window.firestoreSync && typeof window.firestoreSync.registrarSuporteNuvem === "function") {
-        window.firestoreSync.registrarSuporteNuvem({ assunto, mensagem });
-      }
+      window.firestoreSync?.registrarSuporteNuvem?.({ assunto: document.getElementById("supAssunto").value.trim(), mensagem: document.getElementById("supMsg").value.trim() });
       showToast("Mensagem registrada!");
       e.target.reset();
     });
 
-    document.querySelectorAll(".menu-btn").forEach((btn) => {
-      btn.addEventListener("click", () => abrirAba(btn.dataset.tab));
-    });
+    document.querySelectorAll(".menu-btn").forEach((btn) => btn.addEventListener("click", () => abrirAba(btn.dataset.tab)));
 
     function desenharGrafico(totalAtual) {
       const canvas = document.getElementById("graficoVendas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
-
       const padL = 56, padR = 20, padT = 18, padB = 28;
-      const plotW = w - padL - padR;
-      const plotH = h - padT - padB;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
       const maxVal = Math.max(Number(totalAtual || 0), 100) * 1.15;
-
-      ctx.strokeStyle = "#e5e7eb";
-      ctx.lineWidth = 1;
-      ctx.font = "11px sans-serif";
-      ctx.fillStyle = "#6b7280";
+      ctx.strokeStyle = "#e5e7eb"; ctx.font = "11px sans-serif"; ctx.fillStyle = "#6b7280";
       for (let i = 0; i <= 4; i++) {
         const y = padT + (plotH * i) / 4;
-        ctx.beginPath();
-        ctx.moveTo(padL, y);
-        ctx.lineTo(w - padR, y);
-        ctx.stroke();
-
-        const val = maxVal * (1 - i / 4);
-        ctx.fillText("R$" + Math.round(val), 4, y + 4);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillText("R$" + Math.round(maxVal * (1 - i / 4)), 4, y + 4);
       }
-
-      const serie = state.afiliados.length > 0
-        ? state.afiliados.map((a) => Number(a.vendasValor || 0))
-        : [0, 0];
-
-      const coords = serie.map((v, idx) => {
-        const divisor = Math.max(serie.length - 1, 1);
-        const x = padL + (plotW * idx) / divisor;
-        const y = padT + plotH - (v / maxVal) * plotH;
-        return { x, y };
-      });
-
-      ctx.beginPath();
-      coords.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-      ctx.strokeStyle = "#f5b700";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      coords.forEach((p) => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = "#d99b00";
-        ctx.fill();
-      });
-
-      ctx.fillStyle = "#6b7280";
-      ctx.fillText("Histórico real de afiliados", padL, h - 8);
+      const serie = state.afiliados.length > 0 ? state.afiliados.map((a) => Number(a.vendasValor || 0)) : [0, 0];
+      const coords = serie.map((v, idx) => ({ x: padL + (plotW * idx) / Math.max(serie.length - 1, 1), y: padT + plotH - (v / maxVal) * plotH }));
+      ctx.beginPath(); coords.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.strokeStyle = "#f5b700"; ctx.lineWidth = 3; ctx.stroke();
+      coords.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fillStyle = "#d99b00"; ctx.fill(); });
     }
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function escapeJs(s) {
-      return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
+    const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const escapeJs = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 
     function renderizarTudo() {
       renderizarKpis();
@@ -3708,7 +2907,6 @@
 
     document.getElementById("buscaInput").addEventListener("input", renderizarAfiliados);
     document.getElementById("statusSelect").addEventListener("change", renderizarAfiliados);
-    document.getElementById("chkAfiliado").addEventListener("change", renderizarVitrineECarrinho);
 
     let appIniciado = false;
     function iniciarApp() {
@@ -3717,19 +2915,15 @@
       atualizarData();
       sincronizarCamposConfig();
       registrarCliquePorQuery();
+      atualizarEstadoLembreteGoogle();
       window.atualizarSessaoUsuario(null, false);
       renderizarTudo();
-      if (window.firestoreSync && typeof window.firestoreSync.iniciarSincronizacao === "function") {
-        window.firestoreSync.iniciarSincronizacao();
-      }
+      window.firestoreSync?.iniciarSincronizacao?.();
     }
     window.iniciarApp = iniciarApp;
 
-    if (window.firestoreSync) {
-      iniciarApp();
-    } else {
-      window.addEventListener("DOMContentLoaded", iniciarApp);
-    }
+    if (window.firestoreSync) iniciarApp();
+    else window.addEventListener("DOMContentLoaded", iniciarApp);
   </script>
 </body>
 </html>
