@@ -497,6 +497,21 @@
     .code-row { display: flex; gap: 6px; }
     .code-row input { flex: 1; }
 
+    .perfil-salvo-box {
+      display: none;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .perfil-salvo-box.show { display: flex; }
+
     /* Vitrine da Loja / Carrinho */
     .vitrine-grid {
       display: grid;
@@ -899,17 +914,46 @@
               </button>
 
               <form id="formCheckout" class="form" style="display:none;margin-top:10px;">
+                <div class="perfil-salvo-box" id="perfilSalvoBox">
+                  <span>✓ Endereço salvo na sua conta</span>
+                  <button type="button" class="btn btn-copy" style="padding:4px 8px;font-size:11px;" onclick="limparFormularioEntrega()">Novo endereço</button>
+                </div>
+
                 <label>Nome do Cliente *
                   <input type="text" id="chkClienteNome" placeholder="Nome completo do cliente" required />
                 </label>
                 <div class="form-row-2">
-                  <label>Telefone / WhatsApp
-                    <input type="text" id="chkClienteFone" placeholder="(71) 90000-0000" />
+                  <label>Telefone / WhatsApp *
+                    <input type="text" id="chkClienteFone" placeholder="(71) 90000-0000" required />
                   </label>
-                  <label>Cidade / Endereço
-                    <input type="text" id="chkClienteCidade" placeholder="Cidade - UF ou endereço" />
+                  <label>CEP *
+                    <input type="text" id="chkClienteCep" placeholder="40000-000" maxlength="9" required />
                   </label>
                 </div>
+                <label>Rua, Número e Bairro *
+                  <input type="text" id="chkClienteEndereco" placeholder="Ex.: Rua das Flores, 120 - Pirajá" required />
+                </label>
+                <div class="form-row-2">
+                  <label>Complemento / Referência
+                    <input type="text" id="chkClienteComplemento" placeholder="Apto, bloco, ponto de ref." />
+                  </label>
+                  <label>Cidade *
+                    <input type="text" id="chkClienteCidade" placeholder="Ex.: Salvador" required />
+                  </label>
+                </div>
+                <div class="form-row-2">
+                  <label>UF (Estado) *
+                    <input type="text" id="chkClienteUf" maxlength="2" placeholder="Ex.: BA, SP" required oninput="atualizarAvisoInterestadual()" />
+                  </label>
+                  <label>Tipo de Envio
+                    <select id="chkTipoEnvio" onchange="atualizarAvisoInterestadual()">
+                      <option value="Entrega local">Entrega local</option>
+                      <option value="Envio interestadual">Outro estado (Correios / Transportadora)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="pay-box" id="avisoInterestadual" style="display:none;"></div>
+
                 <label>Afiliado (opcional)
                   <select id="chkAfiliado">
                     <option value="">Venda direta (sem afiliado)</option>
@@ -1104,7 +1148,7 @@
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr><th>Pedido</th><th>Data</th><th>Cliente / Origem</th><th>Pagamento</th><th>Valor</th><th>Comissão</th><th>Ação</th></tr>
+                  <tr><th>Pedido</th><th>Data</th><th>Cliente / Entrega</th><th>Pagamento</th><th>Valor</th><th>Comissão</th><th>Ações</th></tr>
                 </thead>
                 <tbody id="tabelaPedidos"></tbody>
               </table>
@@ -1414,7 +1458,11 @@
       appId: "1:187208761271:web:d7f894ebb42d290588b232"
     };
 
-    const ADMIN_EMAIL = "tiagofagundessantana@gmail.com";
+    const ADMIN_EMAILS = [
+      "tiagofagundessantana@gmail.com",
+      "alexandremattos93@hotmail.com",
+      "oreidocarbomel@gmail.com"
+    ];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1510,13 +1558,8 @@
     };
 
     onAuthStateChanged(auth, (user) => {
-      const emailConfigurado = ADMIN_EMAIL.trim().toLowerCase();
-      const isAdmin = Boolean(
-        user &&
-        user.email &&
-        emailConfigurado !== "seu_email_admin@gmail.com" &&
-        user.email.trim().toLowerCase() === emailConfigurado
-      );
+      const emailUsuario = (user && user.email ? user.email : "").trim().toLowerCase();
+      const isAdmin = Boolean(emailUsuario && ADMIN_EMAILS.includes(emailUsuario));
       if (typeof window.atualizarSessaoUsuario === "function") {
         window.atualizarSessaoUsuario(user, isAdmin);
       }
@@ -1544,6 +1587,31 @@
           });
         } catch (err) {
           console.error("Erro ao salvar suporte no Firestore:", err);
+        }
+      },
+
+      async buscarPerfilCliente(uid) {
+        if (!uid) return null;
+        try {
+          const perfilRef = doc(db, "sistema_mel_perfis", uid);
+          const snap = await getDoc(perfilRef);
+          return snap.exists() ? snap.data() : null;
+        } catch (err) {
+          console.error("Erro ao ler perfil do cliente:", err);
+          return null;
+        }
+      },
+
+      async salvarPerfilCliente(uid, perfilObj) {
+        if (!uid) return;
+        try {
+          const perfilRef = doc(db, "sistema_mel_perfis", uid);
+          await setDoc(perfilRef, {
+            ...perfilObj,
+            atualizadoEm: new Date().toISOString()
+          }, { merge: true });
+        } catch (err) {
+          console.error("Erro ao salvar perfil do cliente:", err);
         }
       },
 
@@ -1581,6 +1649,7 @@
     const STORAGE_KEY = "carbomel_catalogo_10_produtos_v8";
     const API_MERCADO_PAGO_PADRAO = "https://mel-nu-one.vercel.app/api/criarPreferenciaMP";
     const LINK_MERCADO_PAGO_PADRAO = "https://link.mercadopago.com.br/carbomel";
+    const UF_BASE_LOJA = "BA";
     const ABAS_ADMIN = ["Dashboard", "Pedidos", "Produtos", "Estoque", "Clientes", "Financeiro", "Afiliados", "Relatórios", "Configurações", "Suporte"];
 
     const produtosIniciaisCarbomel = () => ([
@@ -1775,6 +1844,84 @@
 
     function formatarValorParaColar(valor) {
       return Number(valor || 0).toFixed(2).replace(".", ",");
+    }
+
+    function chavePerfilLocal(uid) {
+      return `carbomel_perfil_${uid}`;
+    }
+
+    function preencherInputsPerfil(perfil) {
+      if (!perfil) return;
+      if (perfil.nome) document.getElementById("chkClienteNome").value = perfil.nome;
+      if (perfil.fone) document.getElementById("chkClienteFone").value = perfil.fone;
+      if (perfil.cep) document.getElementById("chkClienteCep").value = perfil.cep;
+      if (perfil.endereco) document.getElementById("chkClienteEndereco").value = perfil.endereco;
+      if (perfil.complemento !== undefined) document.getElementById("chkClienteComplemento").value = perfil.complemento;
+      if (perfil.cidade) document.getElementById("chkClienteCidade").value = perfil.cidade;
+      if (perfil.uf) document.getElementById("chkClienteUf").value = perfil.uf;
+      if (perfil.tipoEnvio) document.getElementById("chkTipoEnvio").value = perfil.tipoEnvio;
+      document.getElementById("perfilSalvoBox")?.classList.add("show");
+      atualizarAvisoInterestadual();
+    }
+
+    function limparFormularioEntrega() {
+      document.getElementById("chkClienteCep").value = "";
+      document.getElementById("chkClienteEndereco").value = "";
+      document.getElementById("chkClienteComplemento").value = "";
+      document.getElementById("chkClienteCidade").value = "";
+      document.getElementById("chkClienteUf").value = "";
+      document.getElementById("chkTipoEnvio").value = "Entrega local";
+      document.getElementById("perfilSalvoBox")?.classList.remove("show");
+      atualizarAvisoInterestadual();
+      document.getElementById("chkClienteCep").focus();
+    }
+
+    async function carregarPerfilEntregaCliente(user) {
+      if (!user || !user.uid) {
+        document.getElementById("perfilSalvoBox")?.classList.remove("show");
+        return;
+      }
+      try {
+        const localRaw = localStorage.getItem(chavePerfilLocal(user.uid));
+        if (localRaw) {
+          preencherInputsPerfil(JSON.parse(localRaw));
+        }
+      } catch (e) {}
+
+      if (window.firestoreSync && typeof window.firestoreSync.buscarPerfilCliente === "function") {
+        const remoto = await window.firestoreSync.buscarPerfilCliente(user.uid);
+        if (remoto) {
+          localStorage.setItem(chavePerfilLocal(user.uid), JSON.stringify(remoto));
+          preencherInputsPerfil(remoto);
+        }
+      }
+    }
+
+    function salvarPerfilEntregaCliente(uid, perfilObj) {
+      if (!uid) return;
+      try {
+        localStorage.setItem(chavePerfilLocal(uid), JSON.stringify(perfilObj));
+      } catch (e) {}
+      if (window.firestoreSync && typeof window.firestoreSync.salvarPerfilCliente === "function") {
+        window.firestoreSync.salvarPerfilCliente(uid, perfilObj);
+      }
+    }
+
+    function atualizarAvisoInterestadual() {
+      const uf = (document.getElementById("chkClienteUf")?.value || "").trim().toUpperCase();
+      const tipo = document.getElementById("chkTipoEnvio")?.value || "";
+      const box = document.getElementById("avisoInterestadual");
+      if (!box) return;
+
+      const foraDoEstado = (uf && uf !== UF_BASE_LOJA) || tipo === "Envio interestadual";
+      if (!foraDoEstado) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      box.style.display = "block";
+      box.innerHTML = `<strong>Pedido fora do estado (${escapeHtml(uf || "UF")}):</strong> confirme o frete por Correios ou transportadora antes do despacho para não assumir o custo de envio.`;
     }
 
     async function copiarTextoAreaTransferencia(texto) {
@@ -2036,6 +2183,7 @@
         btnTop.textContent = "Sair";
 
         meusPedidosBox.style.display = "block";
+        carregarPerfilEntregaCliente(usuarioLogado);
 
         if (carrinho.length > 0) {
           btnIniciarCompra.style.display = "none";
@@ -2056,6 +2204,7 @@
         btnIniciarCompra.style.display = "block";
         formCheckout.style.display = "none";
         meusPedidosBox.style.display = "none";
+        document.getElementById("perfilSalvoBox")?.classList.remove("show");
         infoSair.textContent = "Você está navegando como visitante. O login é solicitado apenas na hora da compra.";
       }
 
@@ -2191,7 +2340,7 @@
     const metaAbas = {
       Dashboard: { titulo: "🏠 Dashboard", subtitulo: "Resumo real de vendas, estoque, clientes e afiliados." },
       Loja: { titulo: "🛍️ Loja / Comprar", subtitulo: "Clique na foto do produto para ver os detalhes ou adicione direto ao carrinho." },
-      Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie e exclua pedidos realizados." },
+      Pedidos: { titulo: "📦 Pedidos", subtitulo: "Gerencie pedidos, endereços de entrega e imprima etiquetas." },
       Produtos: { titulo: "🍯 Produtos", subtitulo: "Cadastre, edite, adicione fotos e gerencie produtos para venda." },
       Estoque: { titulo: "📋 Estoque", subtitulo: "Adicione, ajuste e exclua itens do estoque." },
       Clientes: { titulo: "👤 Clientes", subtitulo: "Adicione e exclua clientes da base." },
@@ -3044,9 +3193,31 @@
 
       const clienteNome = document.getElementById("chkClienteNome").value.trim();
       const clienteFone = document.getElementById("chkClienteFone").value.trim();
+      const cep = document.getElementById("chkClienteCep").value.trim();
+      const endereco = document.getElementById("chkClienteEndereco").value.trim();
+      const complemento = document.getElementById("chkClienteComplemento").value.trim();
       const clienteCidade = document.getElementById("chkClienteCidade").value.trim();
+      const uf = document.getElementById("chkClienteUf").value.trim().toUpperCase();
+      const tipoEnvio = document.getElementById("chkTipoEnvio").value;
       const codigoAf = document.getElementById("chkAfiliado").value.trim();
       const pagamento = document.getElementById("chkPagamento").value;
+
+      const cidadeUf = [clienteCidade, uf].filter(Boolean).join(" - ");
+      const enderecoEntrega = [endereco, complemento, cidadeUf, cep ? `CEP ${cep}` : ""]
+        .filter(Boolean)
+        .join(" - ");
+
+      // Salva o perfil de entrega da conta para as próximas compras
+      salvarPerfilEntregaCliente(usuarioLogado.uid, {
+        nome: clienteNome,
+        fone: clienteFone,
+        cep,
+        endereco,
+        complemento,
+        cidade: clienteCidade,
+        uf,
+        tipoEnvio
+      });
 
       let totalPedido = 0;
       let comissaoPedido = 0;
@@ -3073,12 +3244,12 @@
         clienteExistente.compras += 1;
         clienteExistente.totalGasto = Number(clienteExistente.totalGasto || 0) + totalPedido;
         if (clienteFone) clienteExistente.telefone = clienteFone;
-        if (clienteCidade) clienteExistente.cidade = clienteCidade;
+        if (cidadeUf) clienteExistente.cidade = cidadeUf;
       } else {
         state.clientes.unshift({
           nome: clienteNome,
           telefone: clienteFone || "-",
-          cidade: clienteCidade || "-",
+          cidade: cidadeUf || "-",
           compras: 1,
           totalGasto: totalPedido
         });
@@ -3092,6 +3263,12 @@
         dataHora,
         afiliadoNome: af ? af.nomeCompleto : "Venda Direta",
         clienteNome,
+        clienteFone,
+        clienteCidade: cidadeUf,
+        cep,
+        uf,
+        tipoEnvio,
+        enderecoEntrega,
         clienteEmail: usuarioLogado.email || "",
         clienteUid: usuarioLogado.uid || "",
         pagamento,
@@ -3102,10 +3279,9 @@
 
       carrinho = [];
       salvarEstado(state, true);
-      e.target.reset();
       document.getElementById("formCheckout").style.display = "none";
       document.getElementById("btnIniciarCompra").style.display = "block";
-      showToast(`Pedido ${numPedido} registrado!`);
+      showToast(`Pedido ${numPedido} registrado! Endereço salvo na sua conta.`);
       renderizarTudo();
     });
 
@@ -3180,18 +3356,160 @@
       }
 
       state.conversoes.forEach((c, idx) => {
+        const ehFora = (c.uf && c.uf.toUpperCase() !== UF_BASE_LOJA) || c.tipoEnvio === "Envio interestadual";
+        const seloEnvio = ehFora
+          ? `<span class="badge badge-pendente">Interestadual ${escapeHtml(c.uf || "")}</span>`
+          : `<span class="badge badge-ativo">${escapeHtml(c.tipoEnvio || "Entrega local")}</span>`;
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${escapeHtml(c.pedido)}</strong></td>
           <td>${escapeHtml(c.dataHora)}</td>
-          <td>${escapeHtml(c.clienteNome || "-")} (${escapeHtml(c.afiliadoNome)})</td>
+          <td>
+            <strong>${escapeHtml(c.clienteNome || "-")}</strong> (${escapeHtml(c.afiliadoNome)}) ${seloEnvio}<br/>
+            <small style="color:#4b5563;">📍 ${escapeHtml(c.enderecoEntrega || c.clienteCidade || "Endereço não informado")}</small>
+          </td>
           <td>${escapeHtml(c.pagamento || "Mercado Pago")}</td>
           <td>${fmtBRL(c.valor)}</td>
           <td style="color:#166534;font-weight:700;">${fmtBRL(c.comissao)}</td>
-          <td><button class="btn btn-del" onclick="excluirPedido(${idx})">✕</button></td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-edit" title="Gerar etiqueta de entrega" onclick="imprimirEtiquetaPedido(${idx})">🏷️ Etiqueta</button>
+              <button class="btn btn-copy" title="Copiar endereço" onclick="copiarLink('${escapeJs(c.enderecoEntrega || c.clienteCidade || "")}')">📍</button>
+              <button class="btn btn-del" title="Excluir pedido" onclick="excluirPedido(${idx})">✕</button>
+            </div>
+          </td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function imprimirEtiquetaPedido(idx) {
+      if (!exigirAdmin()) return;
+      const p = state.conversoes[idx];
+      if (!p) return;
+
+      const remetenteNome = (state.config && state.config.empresa) || "CARBOMEL | Mel Puro";
+      const remetenteCidade = "Salvador - BA";
+      const destNome = p.clienteNome || "Cliente não informado";
+      const destFone = p.clienteFone || p.telefone || "-";
+      const destEndereco = p.enderecoEntrega || p.clienteCidade || "Endereço não informado";
+      const destCep = p.cep || "-";
+      const tipoEnvio = p.tipoEnvio || "Entrega / Envio";
+      const uf = p.uf || "";
+
+      const win = window.open("", "_blank", "width=460,height=640");
+      if (!win) {
+        showToast("Pop-up bloqueado! Permita pop-ups para imprimir a etiqueta.");
+        return;
+      }
+
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Etiqueta ${escapeHtml(p.pedido)}</title>
+          <style>
+            @page { size: 100mm 150mm; margin: 5mm; }
+            * { box-sizing: border-box; font-family: Arial, sans-serif; }
+            body { margin: 0; padding: 10px; background: #fff; color: #000; }
+            .etiqueta {
+              width: 100%;
+              border: 2px solid #000;
+              border-radius: 6px;
+              padding: 12px;
+            }
+            .topo {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              border-bottom: 2px solid #000;
+              padding-bottom: 8px;
+              margin-bottom: 10px;
+            }
+            .marca { font-size: 18px; font-weight: 900; }
+            .pedido { font-size: 14px; font-weight: 800; background: #000; color: #fff; padding: 4px 8px; border-radius: 4px; }
+            .bloco {
+              border: 1px solid #000;
+              border-radius: 4px;
+              padding: 10px;
+              margin-bottom: 10px;
+            }
+            .titulo-bloco {
+              font-size: 11px;
+              font-weight: 900;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              margin-bottom: 5px;
+              color: #333;
+            }
+            .nome-dest { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+            .texto { font-size: 13px; line-height: 1.4; }
+            .cep { font-size: 15px; font-weight: 900; margin-top: 6px; }
+            .rodape {
+              font-size: 11px;
+              display: flex;
+              justify-content: space-between;
+              border-top: 1px dashed #000;
+              padding-top: 8px;
+            }
+            .no-print {
+              margin-top: 14px;
+              text-align: center;
+            }
+            .no-print button {
+              background: #f5b700;
+              border: none;
+              padding: 10px 18px;
+              font-size: 14px;
+              font-weight: 800;
+              border-radius: 6px;
+              cursor: pointer;
+            }
+            @media print {
+              .no-print { display: none; }
+              body { padding: 0; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="etiqueta">
+            <div class="topo">
+              <div class="marca">${escapeHtml(remetenteNome)}</div>
+              <div class="pedido">PEDIDO ${escapeHtml(p.pedido)}</div>
+            </div>
+
+            <div class="bloco">
+              <div class="titulo-bloco">DESTINATÁRIO</div>
+              <div class="nome-dest">${escapeHtml(destNome)}</div>
+              <div class="texto">${escapeHtml(destEndereco)}</div>
+              ${uf ? `<div class="texto"><strong>Estado (UF):</strong> ${escapeHtml(uf)}</div>` : ""}
+              <div class="texto"><strong>Tel / WhatsApp:</strong> ${escapeHtml(destFone)}</div>
+              <div class="cep">CEP: ${escapeHtml(destCep)}</div>
+            </div>
+
+            <div class="bloco">
+              <div class="titulo-bloco">REMETENTE</div>
+              <div class="texto"><strong>${escapeHtml(remetenteNome)}</strong></div>
+              <div class="texto">${escapeHtml(remetenteCidade)}</div>
+            </div>
+
+            <div class="rodape">
+              <span><strong>Envio:</strong> ${escapeHtml(tipoEnvio)}</span>
+              <span><strong>Data:</strong> ${escapeHtml(p.dataHora)}</span>
+            </div>
+          </div>
+
+          <div class="no-print">
+            <button onclick="window.print()">🖨️ Imprimir Etiqueta</button>
+          </div>
+        </body>
+        </html>
+      `);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 300);
     }
 
     function excluirPedido(idx) {
@@ -3216,8 +3534,12 @@
     }
 
     function copiarLink(link) {
+      if (!link) {
+        showToast("Nada para copiar.");
+        return;
+      }
       navigator.clipboard?.writeText(link);
-      showToast("Link copiado: " + link);
+      showToast("Copiado: " + link);
     }
 
     function alternarStatus(id) {
